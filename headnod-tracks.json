@@ -132226,6 +132226,711 @@
       "h": 1,
       "g": "Hip-Hop/Rap",
       "y": 2006
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Dekoder",
+      "artist": "Zbigniew Gorny & Poznańska Orkiestra Rozrywkowa PRiTV",
+      "album": "Dekoder",
+      "start": {
+        "utc": "2026-11-28T02:00:00Z",
+        "local": "2026-11-27T18:00:00-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2024-01-26T12:00:00Z",
+      "t": 1726938027,
+      "c": 1726937804,
+      "r": 183146918,
+      "a": "Music116/v4/ac/90/96/ac9096d7-af42-b88a-8302-1b77f5fc7e25/5903068126079.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2024
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Out of Many People, One",
+      "artist": "Monty Alexander",
+      "album": "Cobilimbo",
+      "start": {
+        "utc": "2026-11-28T02:03:55Z",
+        "local": "2026-11-27T18:03:55-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1977-01-01T12:00:00Z",
+      "t": 890861797,
+      "c": 890861795,
+      "r": 2987018,
+      "a": "Music122/v4/41/52/9a/41529a71-780a-29e5-18f0-c8bf49b22245/cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1977
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Oh Medaase!",
+      "artist": "El Michels Affair & Ahemaa Nwomkro",
+      "album": "Oh Medaase! - Single",
+      "start": {
+        "utc": "2026-11-28T02:09:02Z",
+        "local": "2026-11-27T18:09:02-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-28T12:00:00Z",
+      "t": 6819812634,
+      "c": 6819812632,
+      "r": 79343988,
+      "a": "Music221/v4/74/68/ae/7468ae12-56f5-4f67-191f-5bca170004c9/69388.jpg",
+      "h": 1,
+      "g": "Alternative",
+      "y": 2026
+    },
+    {
+      "date": "2026-11-27",
+      "title": "So I Can Love You",
+      "artist": "The Emotions",
+      "album": "The Complete Stax / Volt Soul Singles, Vol. 2: 1968-1971",
+      "start": {
+        "utc": "2026-11-28T02:12:32Z",
+        "local": "2026-11-27T18:12:32-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1993-09-30T12:00:00Z",
+      "t": 1444184358,
+      "c": 1444184103,
+      "r": 802037,
+      "a": "Music114/v4/bd/d4/c4/bdd4c4f2-0b30-c651-4d8a-bdf92c4ff69f/00025218412124.rgb.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1979
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Dewrit! (Instrumental)",
+      "artist": "People Under the Stairs",
+      "album": "Highlighter - EP",
+      "start": {
+        "utc": "2026-11-28T02:15:13Z",
+        "local": "2026-11-27T18:15:13-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2011-12-02T12:00:00Z",
+      "t": 486424920,
+      "c": 486424207,
+      "r": 434933975,
+      "a": "Music/2a/14/4f/mzi.xdnkifnz.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2011
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Oops Here I Go Again",
+      "artist": "Edna Wright",
+      "album": "Oops! Here I Go Again",
+      "start": {
+        "utc": "2026-11-28T02:17:51Z",
+        "local": "2026-11-27T18:17:51-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-01-01T12:00:00Z",
+      "t": 399222262,
+      "c": 399222259,
+      "r": 2474402,
+      "a": "Music/54/05/e6/mzi.ahrtfmke.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1976
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Honey (ft. Lady Wray)",
+      "artist": "P-Money",
+      "album": "Gratitude",
+      "start": {
+        "utc": "2026-11-28T02:21:27Z",
+        "local": "2026-11-27T18:21:27-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Little Birdie",
+      "artist": "Vince Guaraldi Quintet",
+      "album": "A Charlie Brown Thanksgiving (50th Anniversary Edition)",
+      "start": {
+        "utc": "2026-11-28T02:23:03Z",
+        "local": "2026-11-27T18:23:03-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2023-10-20T12:00:00Z",
+      "t": 1703790047,
+      "c": 1703789860,
+      "r": 1703788367,
+      "a": "Music126/v4/01/8a/f2/018af268-6ab4-9ae8-8de6-ad20ad04f26a/760137135159.png",
+      "h": 1,
+      "g": "Soundtrack",
+      "y": 2023
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Light At the End of the Tunnel",
+      "artist": "Billy Cobham",
+      "album": "A Funky Thide of Sings",
+      "start": {
+        "utc": "2026-11-28T02:26:11Z",
+        "local": "2026-11-27T18:26:11-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1975-01-01T12:00:00Z",
+      "t": 31108740,
+      "c": 31108652,
+      "r": 460080,
+      "a": "Music/y2004/m11/d21/h17/s06.yvwhoqmx.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1975
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Gas Tank",
+      "artist": "Adam Deitch",
+      "album": "Wolf Moon",
+      "start": {
+        "utc": "2026-11-28T02:29:57Z",
+        "local": "2026-11-27T18:29:57-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-09T12:00:00Z",
+      "t": 6805738896,
+      "c": 6805738892,
+      "r": 15151707,
+      "a": "Music221/v4/e7/52/fc/e752fca5-5a93-d892-eb7d-bed644d511f3/823375405023_Cover.jpg",
+      "h": 1,
+      "g": "Electronic",
+      "y": 2026
+    },
+    {
+      "date": "2026-11-27",
+      "title": "M-12 (Three female bees) (三匹の牝蜂) ",
+      "artist": "Yuji Ohno",
+      "album": "東映傑作シリーズ アダルト篇 Vol.1",
+      "start": {
+        "utc": "2026-11-28T02:33:00Z",
+        "local": "2026-11-27T18:33:00-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Sister Serene",
+      "artist": "George Duke",
+      "album": "I Love the Blues, She Heard Me Cry",
+      "start": {
+        "utc": "2026-11-28T02:34:10Z",
+        "local": "2026-11-27T18:34:10-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2014-02-14T12:00:00Z",
+      "t": 985983423,
+      "c": 985983106,
+      "r": 11094,
+      "a": "Music112/v4/c7/f4/53/c7f453f4-981d-c3f9-3345-fb597d640613/cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2014
+    },
+    {
+      "date": "2026-11-27",
+      "title": "There's No Time",
+      "artist": "Gino Vannelli",
+      "album": "Crazy Life",
+      "start": {
+        "utc": "2026-11-28T02:38:16Z",
+        "local": "2026-11-27T18:38:16-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1973-10-01T12:00:00Z",
+      "t": 1503427324,
+      "c": 1503427321,
+      "r": 93241,
+      "a": "Music113/v4/8e/f1/10/8ef11021-599e-4046-b307-54aa89d441f5/20UMGIM17133.rgb.jpg",
+      "h": 1,
+      "g": "Pop",
+      "y": 1973
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Song to My Father",
+      "artist": "Luiz Carlos Vinhas",
+      "album": "O Som Psicodélico De L. C. V.",
+      "start": {
+        "utc": "2026-11-28T02:41:08Z",
+        "local": "2026-11-27T18:41:08-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2025-05-07T12:00:00Z",
+      "t": 1814032555,
+      "c": 1814032160,
+      "r": 1814031919,
+      "a": "Music221/v4/db/b8/c9/dbb8c9bb-eea4-3c5e-9de4-c6eeb24c3624/199199725556.jpg",
+      "h": 1,
+      "g": "Brazilian",
+      "y": 2025
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Strzeż się szczeżui",
+      "artist": "Wojciech Karolak",
+      "album": "Easy!",
+      "start": {
+        "utc": "2026-11-28T02:44:10Z",
+        "local": "2026-11-27T18:44:10-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Dingelingbingbong",
+      "artist": "Knowsum",
+      "album": "Loops Are My Religion",
+      "start": {
+        "utc": "2026-11-28T02:47:51Z",
+        "local": "2026-11-27T18:47:51-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-09-25T12:00:00Z",
+      "t": 6811126603,
+      "c": 6811125616,
+      "r": 575737570,
+      "a": "Music211/v4/da/76/42/da7642d5-6382-f010-3058-15a6e9412c13/4064946808539_3000.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2026
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Tadpoles",
+      "artist": "Surprise Chef",
+      "album": "Frogs In A Pond",
+      "start": {
+        "utc": "2026-11-28T02:49:41Z",
+        "local": "2026-11-27T18:49:41-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-23T12:00:00Z",
+      "t": 6789769758,
+      "c": 6789769614,
+      "r": 1337924455,
+      "a": "Music221/v4/f1/ff/4f/f1ff4ffe-5898-6903-15a6-2c2a19c18494/26CRGIM55338.rgb.jpg",
+      "h": 1,
+      "g": "Jazz"
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Root Down and Get It (Alternate Take)",
+      "artist": "Jimmy Smith",
+      "album": "Root Down",
+      "start": {
+        "utc": "2026-11-28T02:51:47Z",
+        "local": "2026-11-27T18:51:47-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1972-01-01T12:00:00Z",
+      "t": 1442940484,
+      "c": 1442939892,
+      "r": 119650,
+      "a": "Music128/v4/71/04/1e/71041eb9-7b85-064c-9416-80b80e80be0c/00731455980523.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1972
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Sloppy (feat. Antoine Katz & Kiefer)",
+      "artist": "Efajemue",
+      "album": "FLOW",
+      "start": {
+        "utc": "2026-11-28T02:58:57Z",
+        "local": "2026-11-27T18:58:57-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-11-05T12:00:00Z",
+      "t": 6807602426,
+      "c": 6807602424,
+      "r": 1222166444,
+      "a": "Music211/v4/3b/d8/9d/3bd89dc4-8f8f-0f0d-bd3b-ba7c7f50464e/artwork.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2026
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Where Is the Love",
+      "artist": "O'Donel Levy",
+      "album": "Dawn of a New Day",
+      "start": {
+        "utc": "2026-11-28T03:01:38Z",
+        "local": "2026-11-27T19:01:38-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T12:00:00Z",
+      "t": 276264672,
+      "c": 276264579,
+      "r": 196083655,
+      "a": "Music/5f/fa/69/mzi.jiovzuzo.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1974
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Flying High, Pt. 1",
+      "artist": "Cloud One",
+      "album": "Spaced Out: The Very Best of Cloud One",
+      "start": {
+        "utc": "2026-11-28T03:03:59Z",
+        "local": "2026-11-27T19:03:59-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1981-02-02T12:00:00Z",
+      "t": 1464628655,
+      "c": 1464627696,
+      "r": 150450003,
+      "a": "Music123/v4/35/c6/07/35c6073f-8b5a-26cf-0574-4bcf3e001aac/26656402524.jpg",
+      "h": 1,
+      "g": "Disco",
+      "y": 1981
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Running Away (12-Inch Long Version)",
+      "artist": "Roy Ayers Ubiquity",
+      "album": "Lifeline",
+      "start": {
+        "utc": "2026-11-28T03:06:18Z",
+        "local": "2026-11-27T19:06:18-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1977-01-01T08:00:00Z",
+      "t": 1443156261,
+      "c": 1443156084,
+      "r": 51261,
+      "a": "Music128/v4/6d/d6/26/6dd626ab-d3c1-5a14-2479-18a3f815f164/00602517448230.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1977
+    },
+    {
+      "date": "2026-11-27",
+      "title": "I'll Give You My Love",
+      "artist": "Sue Ann Jones",
+      "album": "Dave Hamilton's Detroit Dancers, Vol. 2",
+      "start": {
+        "utc": "2026-11-28T03:12:02Z",
+        "local": "2026-11-27T19:12:02-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1999-11-29T12:00:00Z",
+      "t": 1621422966,
+      "c": 1621422209,
+      "r": 285755868,
+      "a": "Music122/v4/30/fb/21/30fb216b-e096-bc9c-7a4d-a6d98ff3ff31/29667811385.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1999
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Que Se Puede Hacer Salvo Ver Peliculas",
+      "artist": "La Maquina De Hacer Pájaros",
+      "album": "Peliculas",
+      "start": {
+        "utc": "2026-11-28T03:15:01Z",
+        "local": "2026-11-27T19:15:01-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 321800204,
+      "c": 321800016,
+      "r": 321580349,
+      "a": "Music/92/a4/48/mzi.rtastdwx.jpg",
+      "h": 1,
+      "g": "Pop Latino",
+      "y": 1992
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Angel",
+      "artist": "Wes Montgomery",
+      "album": "A Day in the Life",
+      "start": {
+        "utc": "2026-11-28T03:18:27Z",
+        "local": "2026-11-27T19:18:27-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1967-01-01T12:00:00Z",
+      "t": 1434899615,
+      "c": 1434899402,
+      "r": 119646,
+      "a": "Music126/v4/8e/3d/27/8e3d277f-84a8-4493-f89c-5df2104416b7/06UMGIM06731.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1967
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Next Level (Show's Instrumental Version)",
+      "artist": "Show & A.G.",
+      "album": "12\" single",
+      "start": {
+        "utc": "2026-11-28T03:21:03Z",
+        "local": "2026-11-27T19:21:03-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1567326688,
+      "c": 1567326687,
+      "r": 1540251304,
+      "a": "Music125/v4/60/8d/ac/608dacc2-d6d6-462d-26f0-d693e4364751/artwork.jpg",
+      "h": 1,
+      "g": "K-Pop",
+      "y": 2021
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Funky Fanfare",
+      "artist": "Keith Mansfield",
+      "album": "Kpm 1000 Series: Flamboyant Themes - Volume II",
+      "start": {
+        "utc": "2026-11-28T03:22:46Z",
+        "local": "2026-11-27T19:22:46-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1968-07-01T12:00:00Z",
+      "t": 1154115618,
+      "c": 1154115405,
+      "r": 41404629,
+      "a": "Music124/v4/34/ca/92/34ca92eb-a7bb-9eda-15e8-466ba6cfb3eb/191018168681.jpg",
+      "h": 1,
+      "g": "Easy Listening",
+      "y": 2006
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Tumbleweed (short)",
+      "artist": "Geoff Bastow",
+      "album": "Music To Varnish Owls By",
+      "start": {
+        "utc": "2026-11-28T03:25:09Z",
+        "local": "2026-11-27T19:25:09-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Harlequin",
+      "artist": "Weather Report",
+      "album": "Heavy Weather",
+      "start": {
+        "utc": "2026-11-28T03:25:46Z",
+        "local": "2026-11-27T19:25:46-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1977-03-01T12:00:00Z",
+      "t": 170410043,
+      "c": 170409940,
+      "r": 499809,
+      "a": "Music221/v4/93/6e/c2/936ec2d4-1cc1-f60a-ff6c-4ba6f9ffcdb5/074646510827.jpg",
+      "h": 1,
+      "g": "Fusion",
+      "y": 1977
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Twin Kitchen",
+      "artist": "Brainstory",
+      "album": "Shoebox Days",
+      "start": {
+        "utc": "2026-11-28T03:29:41Z",
+        "local": "2026-11-27T19:29:41-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-26T12:00:00Z",
+      "t": 6798829616,
+      "c": 6798829456,
+      "r": 1043991920,
+      "a": "Music221/v4/75/5d/97/755d9724-e8a0-bc91-a8c0-f55fa3bdef95/68172.jpg",
+      "h": 1,
+      "g": "Alternative",
+      "y": 2026
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Pretty Lady",
+      "artist": "George Semper",
+      "album": "Themes for Television, Sports & Aerobics",
+      "start": {
+        "utc": "2026-11-28T03:31:22Z",
+        "local": "2026-11-27T19:31:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1983-01-01T12:00:00Z",
+      "t": 1512667288,
+      "c": 1512667021,
+      "r": 280507687,
+      "a": "Music123/v4/2b/b5/97/2bb597f1-c659-07fe-8833-d5af1610b839/artwork.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 1983
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Soul Puppets",
+      "artist": "Peter Herbolzheimer",
+      "album": "Soul Puppets - Unreleased Jazz Funk Library 1970-75",
+      "start": {
+        "utc": "2026-11-28T03:33:52Z",
+        "local": "2026-11-27T19:33:52-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "BILLY BREAK RMX [INST]",
+      "artist": "Headnodic",
+      "album": "nODDynstrumentyls",
+      "start": {
+        "utc": "2026-11-28T03:37:02Z",
+        "local": "2026-11-27T19:37:02-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "title": "One Mint Julep",
+      "artist": "Bob James",
+      "album": "Three",
+      "start": {
+        "utc": "2026-11-28T03:39:17Z",
+        "local": "2026-11-27T19:39:17-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-09-03T12:00:00Z",
+      "t": 1406256010,
+      "c": 1406255049,
+      "r": 368630,
+      "a": "Music125/v4/3f/6b/28/3f6b289c-1dd5-69b7-3e6c-91600ac9afd3/4897012133712_3000.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1976
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Keep Running",
+      "artist": "Eddie Warner, Roger Roger",
+      "album": "Progressive Percussions, Vol. 2",
+      "start": {
+        "utc": "2026-11-28T03:48:05Z",
+        "local": "2026-11-27T19:48:05-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1809200810,
+      "c": 1809200614,
+      "r": 1809194971,
+      "a": "Music221/v4/29/52/12/295212d5-ad38-9b92-608b-211e93d6832a/5414166686513.png",
+      "h": 1,
+      "g": "Psychedelic",
+      "y": 2025
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Thanksgiving Interlude (Alternate Take 14)",
+      "artist": "Vince Guaraldi Quintet",
+      "album": "A Charlie Brown Thanksgiving (50th Anniversary Edition)",
+      "start": {
+        "utc": "2026-11-28T03:50:09Z",
+        "local": "2026-11-27T19:50:09-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2023-10-20T12:00:00Z",
+      "t": 1703790059,
+      "c": 1703789860,
+      "r": 1703788367,
+      "a": "Music126/v4/01/8a/f2/018af268-6ab4-9ae8-8de6-ad20ad04f26a/760137135159.png",
+      "h": 1,
+      "g": "Soundtrack",
+      "y": 2023
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Poo-Jo",
+      "artist": "Hysear Don Walker",
+      "album": "Complete Expressions, Vol. 2",
+      "start": {
+        "utc": "2026-11-28T03:50:36Z",
+        "local": "2026-11-27T19:50:36-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1973-01-01T12:00:00Z",
+      "t": 1361703542,
+      "c": 1361703527,
+      "r": 318585805,
+      "a": "Music118/v4/23/a9/a5/23a9a5ec-fbb6-9024-c0be-2f1f80c46c37/Hysear_Don_Walker_-_Complete_Expressions_vol_2_3000px.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1973
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Raspy",
+      "artist": "The Earl",
+      "album": "The Earl",
+      "start": {
+        "utc": "2026-11-28T03:52:41Z",
+        "local": "2026-11-27T19:52:41-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1778750837,
+      "c": 1778750823,
+      "r": 330309,
+      "a": "Music211/v4/9a/64/24/9a642469-b62f-a392-af7d-8e19431ef312/13164.jpg",
+      "h": 1,
+      "g": "Country",
+      "y": 1984
+    },
+    {
+      "date": "2026-11-27",
+      "title": "A Family Song",
+      "artist": "The Micalizzi Family",
+      "album": "The Micalizzi Family",
+      "start": {
+        "utc": "2026-11-28T03:54:40Z",
+        "local": "2026-11-27T19:54:40-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 382986587,
+      "c": 382986535,
+      "r": 258311969,
+      "a": "Music/48/59/0c/mzi.ejlmidbv.jpg",
+      "h": 1,
+      "g": "Original Score",
+      "y": 2003
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Shadowboxing Fear",
+      "artist": "Terrace Martin and Marcus Gilmore",
+      "album": "PURPOSE",
+      "start": {
+        "utc": "2026-11-28T03:59:49Z",
+        "local": "2026-11-27T19:59:49-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1871036189,
+      "c": 1871036182,
+      "r": 27522754,
+      "a": "Music211/v4/ce/0a/45/ce0a4509-ddf6-f5c8-2538-e61d1c9bc652/199316452624_cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2026
     }
   ]
 }
