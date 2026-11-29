@@ -1,0 +1,32 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-11-29",
+  "complete": true,
+  "tracks": {
+    "c.k. mann big band|fa w'akoma ma me": {"t":1613878399,"c":1613878386,"r":424605666,"a":"Music112/v4/d7/8d/0e/d78d0e1e-e0a2-b317-d709-0c613e7b47e5/4260126061705.png","h":1,"g":"Worldwide","y":2021},
+    "carlton jumel smith & cold diamond & mink|love our love affair": {"t":1728479310,"c":1728479303,"r":1330902286,"a":"Music116/v4/f9/9d/26/f99d2698-9794-bbc1-80c2-503035b331ed/44185.jpg","h":1,"g":"Soul","y":2019},
+    "charles wright & the watts 103rd street rhythm band|spreadin' honey": {"t":342414476,"c":342414465,"r":607936,"a":"Music125/v4/4c/12/92/4c1292bc-9e51-5730-5f10-b369bece2df3/093624530626.jpg","h":1,"g":"R&B/Soul","y":1993},
+    "cool rush|happiness in disguise": null,
+    "dayton sidewinders|funky in here": {"t":299437951,"c":299437883,"r":78633479,"a":"Music/4d/c1/10/mzi.ludprinv.jpg","h":1,"g":"R&B/Soul","y":2003},
+    "eddie bo and the soul finders|hook and sling": {"t":1642359066,"c":1642358685,"r":1341832809,"a":"Music112/v4/d3/f8/d8/d3f8d8d5-0297-9bcb-23e3-cc8645e5147f/6.jpg","h":1,"g":"Funk","y":1997},
+    "ernie and the top notes inc.|dap walk": {"t":358930518,"c":358930513,"r":358930519,"a":"Music/3f/c8/c8/mzi.knckpjcz.jpg","h":1,"g":"R&B/Soul","y":2001},
+    "fred williams & the jewel band|tell her": {"t":1615092930,"c":1615092918,"r":194000112,"a":"Music126/v4/18/b3/65/18b36572-0032-6b26-12de-bcfc13447e65/31879.jpg","h":1,"g":"R&B/Soul","y":1969},
+    "joe bravo|sissy strut": {"t":300653479,"c":300653432,"r":265972901,"a":"Music/8a/ce/7a/mzi.fxpzjntp.jpg","h":1,"g":"R&B/Soul","y":2002},
+    "king soloman|politician rag": {"t":1705349212,"c":1705349047,"r":131293197,"a":"Music126/v4/8b/71/02/8b7102c4-afe4-5800-4e41-880ccef17017/659457506322_Cover.jpg","h":1,"g":"R&B/Soul","y":2010},
+    "marlena shaw|woman of the ghetto": {"t":715555224,"c":715554697,"r":866154,"a":"Music124/v4/08/b7/10/08b71021-f9ff-9a6a-df82-594bd12b4f0a/00724359051956.jpg","h":1,"g":"Pop","y":2003},
+    "maynard ferguson|primal scream": {"t":337735629,"c":337735494,"r":46623,"a":"Music/75/53/e9/mzi.lpujjido.jpg","h":1,"g":"Jazz","y":1976},
+    "minnie riperton|every time he comes around": {"t":1443067812,"c":1443067528,"r":12209,"a":"Music221/v4/2e/bf/ee/2ebfee47-f66b-4655-1588-59945e833a81/13UACIM74891.rgb.jpg","h":1,"g":"R&B/Soul","y":1974},
+    "mr. chop|psycho bubble": {"t":1744540834,"c":1744540290,"r":202625970,"a":"Music211/v4/4e/25/c1/4e25c133-b0b2-05cc-de51-6ebaf6883eb0/196922962912_Cover.jpg","h":1,"g":"Electronic","y":2024},
+    "patrice rushen|the hump": {"t":1443929812,"c":1443929683,"r":652818,"a":"Music128/v4/17/3f/0b/173f0b66-bbde-244e-ae77-4d8a76aefef2/00888072394940.rgb.jpg","h":1,"g":"Jazz","y":1976},
+    "robert moore|everything's gonna be alright": {"t":1214396544,"c":1214395640,"artistViewUrl":"https://books.apple.com/us/artist/robert-moore/3978132?uo=4","a":"Music116/v4/11/46/55/11465500-d3a4-077b-0a5b-2038886598da/42222.jpg","h":1,"g":"R&B/Soul","y":2017},
+    "shirley nanette|all of your life": {"t":1633299350,"c":1633299082,"r":359600026,"a":"Music122/v4/ea/9b/72/ea9b72d0-ae0d-cdfc-cfc1-95aaf9913c64/34755.jpg","h":1,"g":"R&B/Soul","y":2022},
+    "surprise chef|velodrome": {"t":1633666309,"c":1633665943,"r":1337924455,"a":"Music122/v4/37/c7/a2/37c7a21a-00ad-ff23-e666-82b02f85d6aa/34862.jpg","h":1,"g":"R&B/Soul","y":2022},
+    "the blackbyrds|life styles": {"t":1534244405,"c":1534243967,"r":2707186,"a":"Music115/v4/ae/cb/1f/aecb1fd7-e932-9dd7-8979-8821b04a55ff/20CRGIM24160.rgb.jpg","h":1,"g":"R&B/Soul","y":1974},
+    "the diplomats of solid sound & the diplomettes|budget fro": {"t":284490404,"c":284490352,"r":41375357,"a":"Music124/v4/6e/d3/16/6ed31646-05b8-1987-f1a7-73511f5f19bd/mzi.krfzisxk.tif","h":1,"g":"R&B/Soul","y":2007},
+    "the putbacks|diamond cutter": {"t":1193930049,"c":1193929742,"r":371276037,"a":"Music91/v4/c2/c0/b9/c2c0b991-80ef-c36c-b77b-056fd7b70b18/cover.jpg","h":1,"g":"Funk","y":2009},
+    "the sonny lester orchestra|got this funky funky fever (feat. jimmy mcgriff, lonnie smith, jimmy ponder & joe thomas)": {"t":1186144166,"c":1186144007,"r":179633525,"a":"Music111/v4/f5/6b/6f/f56b6fa6-1d88-cf8e-8308-3e3186b57581/888608366021.jpg","h":1,"g":"Jazz","y":1998},
+    "tommy wills man with a horn|kansas city": {"t":4578849,"c":4578861,"r":4578840,"a":"Music/y2003/m12/d25/h13/s05.ymlfmchy.jpg","h":1,"g":"Blues","y":2001},
+    "walter bishop, jr.|coral keys": {"t":1509384236,"c":1509384223,"r":83227,"a":"Music123/v4/31/a4/79/31a4794c-d54e-76cc-07ef-eb074056aeef/195081418049.jpg","h":1,"g":"Bop","y":1971},
+    "willie mitchell|everything is gonna be alright": {"t":1185727415,"c":1185726401,"r":11052,"a":"Music111/v4/07/f5/57/07f557fb-b0d0-e31e-3e04-b7f477203f84/886446282077.jpg","h":1,"g":"R&B/Soul","y":1977}
+  }
+}
