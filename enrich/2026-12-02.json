@@ -1,0 +1,14 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-02",
+  "complete": true,
+  "tracks": {
+    "cedar walton|byrdlike (feat. freddie hubbard)": {"t":1438319915,"c":1438319906,"r":939796,"a":"Music128/v4/00/3e/9a/003e9a6c-c82a-db30-d9c2-40f14d02de6c/632375726522_cover.jpg","h":1,"g":"Jazz","y":2014},
+    "johnny griffin|low gravy": {"t":1696890081,"c":1696889950,"r":2411663,"a":"Music126/v4/c1/34/81/c13481a5-9cd1-8c9c-5c31-84d61554e9ad/21CRGIM31189.rgb.jpg","h":1,"g":"Jazz","y":1960},
+    "lalo schifrin|last dance in sausalito": {"t":205657459,"c":205656902,"r":141398,"a":"Music/ff/71/db/mzi.qkjffmbf.jpg","h":1,"g":"Soundtrack","y":1974},
+    "mccoy tyner|four by five": {"t":721274622,"c":721273864,"r":27875,"a":"Music125/v4/6c/c8/da/6cc8daf6-9882-8203-6e38-d2abfefbe363/05099972195956.rgb.jpg","h":1,"g":"Jazz","y":1967},
+    "shirley scott|can i change my mind": {"t":265609878,"c":265609717,"r":76917,"a":"Music/d8/f3/26/mzi.wgyilgev.jpg","h":1,"g":"Pop","y":1970},
+    "thad jones & mel lewis|blues in a minute": {"t":1557305653,"c":1557305652,"r":366386,"a":"Music124/v4/f9/81/de/f981ded0-e931-7e97-cf86-f5e0f1d85358/886449116089.jpg","h":1,"g":"R&B/Soul","y":1974},
+    "zimbo trio|fé cega, faca amolada": {"t":1480378281,"c":1480378130,"r":16220968,"a":"Music123/v4/da/e4/26/dae42615-363a-0da1-848b-18459cb37e48/7891430110376.jpg","h":1,"g":"Brazilian","y":1976}
+  }
+}
