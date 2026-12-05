@@ -132931,6 +132931,724 @@
       "h": 1,
       "g": "Jazz",
       "y": 2026
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Bumpin' On Young Street",
+      "artist": "Young-Holt Unlimited",
+      "album": "Oh Girl",
+      "start": {
+        "utc": "2026-12-05T02:00:00Z",
+        "local": "2026-12-04T18:00:00-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1972-05-25T07:00:00Z",
+      "t": 204722115,
+      "c": 204721713,
+      "r": 15162445,
+      "a": "Music/80/b4/9b/mzi.rytrrrfx.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1972
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Greedy G",
+      "artist": "Brentford All-Stars / Dub Specialist",
+      "album": "Better Dub From Studio One",
+      "start": {
+        "utc": "2026-12-05T02:05:09Z",
+        "local": "2026-12-04T18:05:09-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Funk It",
+      "artist": "Funk Factory",
+      "album": "Funk Factory (feat. Michal Urbaniak & Urszula Dudziak)",
+      "start": {
+        "utc": "2026-12-05T02:08:43Z",
+        "local": "2026-12-04T18:08:43-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1975-01-01T08:00:00Z",
+      "t": 276978555,
+      "c": 276978543,
+      "r": 79547477,
+      "a": "Music124/v4/dd/71/c4/dd71c4dd-25a5-afd4-4937-88c8a309387e/mzi.goeezqgt.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1975
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Rhythm and Blues: The Peacemaker",
+      "artist": "Nate Smith",
+      "album": "Light and Shadow - EP",
+      "start": {
+        "utc": "2026-12-05T02:12:23Z",
+        "local": "2026-12-04T18:12:23-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2020-04-10T12:00:00Z",
+      "t": 1503933772,
+      "c": 1503933768,
+      "r": 1215724,
+      "a": "Music113/v4/d8/66/b6/d866b637-4eda-7170-8cb3-e5247355804f/artwork.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2020
+    },
+    {
+      "date": "2026-12-04",
+      "title": "How Nice I Am",
+      "artist": "World Renown",
+      "album": "Only for the Real DJ - A Premier Selection of Hip Hop Inspired By the Boom Bap Sound, Vol. 3",
+      "start": {
+        "utc": "2026-12-05T02:14:48Z",
+        "local": "2026-12-04T18:14:48-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2001-01-01T12:00:00Z",
+      "t": 450089134,
+      "c": 450089052,
+      "r": 266054934,
+      "a": "Music124/v4/69/b2/ee/69b2ee7b-8810-b317-922a-bda49be2879a/mzi.fgyhlfvj.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2001
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Funky Birthday",
+      "artist": "Bobby Love",
+      "album": "Rare Herbs",
+      "start": {
+        "utc": "2026-12-05T02:16:56Z",
+        "local": "2026-12-04T18:16:56-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2005-01-01T12:00:00Z",
+      "t": 1641994064,
+      "c": 1641994058,
+      "r": 206563712,
+      "a": "Music112/v4/3b/de/d5/3bded5c7-0477-8b45-4878-efa5e8929c7b/151.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 2005
+    },
+    {
+      "date": "2026-12-04",
+      "title": "The Rhythm of Life",
+      "artist": "Mike Lundy",
+      "album": "The Rhythm of Life",
+      "start": {
+        "utc": "2026-12-05T02:19:32Z",
+        "local": "2026-12-04T18:19:32-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2003-07-21T12:00:00Z",
+      "t": 1069733790,
+      "c": 1069733783,
+      "r": 440677111,
+      "a": "Music115/v4/69/85/57/698557b6-f41d-39cb-8dc3-620e83ded2cb/artwork.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2003
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Sabah El-Kheir (Good Morning)",
+      "artist": "Omer Avital",
+      "album": "New Song",
+      "start": {
+        "utc": "2026-12-05T02:23:21Z",
+        "local": "2026-12-04T18:23:21-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2014-11-04T12:00:00Z",
+      "t": 1249074166,
+      "c": 1249073608,
+      "r": 7423061,
+      "a": "Music127/v4/3a/ab/09/3aab09e6-288a-4ffd-be76-ae352f85c92b/886446438061.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2014
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Accadde a Bali",
+      "artist": "Arawak",
+      "album": "Accadde a…",
+      "start": {
+        "utc": "2026-12-05T02:29:08Z",
+        "local": "2026-12-04T18:29:08-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1970-01-01T12:00:00Z",
+      "t": 1264699332,
+      "c": 1264698458,
+      "r": 464526564,
+      "a": "Music118/v4/0b/e8/29/0be82915-9107-4e41-9837-36d94c8f67f1/8055748089864_cover.jpg",
+      "h": 1,
+      "g": "Soundtrack",
+      "y": 1970
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Left Brain",
+      "artist": "Dirty Art Club",
+      "album": "Gardens",
+      "start": {
+        "utc": "2026-12-05T02:31:32Z",
+        "local": "2026-12-04T18:31:32-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2020-05-22T07:00:00Z",
+      "t": 1515450243,
+      "c": 1515450231,
+      "r": 418681050,
+      "a": "Music113/v4/54/18/74/54187464-a43b-146d-71e6-4f7164722c71/5576.jpg",
+      "h": 1,
+      "g": "Electronic",
+      "y": 2020
+    },
+    {
+      "date": "2026-12-04",
+      "title": "The Red Gate",
+      "artist": "Janne Schaffer",
+      "album": "Katharsis",
+      "start": {
+        "utc": "2026-12-05T02:33:46Z",
+        "local": "2026-12-04T18:33:46-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1977-01-01T12:00:00Z",
+      "t": 1022205345,
+      "c": 1022205022,
+      "r": 318897057,
+      "a": "Music118/v4/b5/db/6f/b5db6f72-0c77-52cc-1cd5-1f707ecc905c/886445394696.jpg",
+      "h": 1,
+      "g": "Pop",
+      "y": 1977
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Walk On By",
+      "artist": "Living Jazz",
+      "album": "Hot Butter and Soul",
+      "start": {
+        "utc": "2026-12-05T02:36:51Z",
+        "local": "2026-12-04T18:36:51-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1970-10-01T12:00:00Z",
+      "t": 1545708338,
+      "c": 1545708336,
+      "r": 1391213722,
+      "a": "Music124/v4/de/a1/bd/dea1bd48-0a9b-5d3b-f3e9-cb74e8a3dd3d/886448235439.jpg",
+      "h": 1,
+      "g": "Pop",
+      "y": 1970
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Nuthin' To Do",
+      "artist": "COMMON",
+      "album": "Resurrection",
+      "start": {
+        "utc": "2026-12-05T02:38:55Z",
+        "local": "2026-12-04T18:38:55-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Motion 8",
+      "artist": "Trevor Bastow",
+      "album": "Bruton BRB6: Jingles, Vol. 6",
+      "start": {
+        "utc": "2026-12-05T02:40:25Z",
+        "local": "2026-12-04T18:40:25-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1979-01-31T12:00:00Z",
+      "t": 1725478136,
+      "c": 1725477477,
+      "r": 205384775,
+      "a": "Music116/v4/f3/37/78/f33778d0-53bb-bfb0-1503-c4f602235fbe/196922793929_Cover.jpg",
+      "h": 1,
+      "g": "Easy Listening",
+      "y": 1979
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Main Awara Hi Sahi",
+      "artist": "R.D. Burman & Abhijeet",
+      "album": "Anand Aur Anand (Original Motion Picture Soundtrack)",
+      "start": {
+        "utc": "2026-12-05T02:40:55Z",
+        "local": "2026-12-04T18:40:55-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1983-01-01T12:00:00Z",
+      "t": 1105373658,
+      "c": 1105373514,
+      "r": 14291605,
+      "a": "Music20/v4/ae/56/92/ae56926d-1866-cece-9c41-81b4053f870c/dj.ljsxgdtd.jpg",
+      "h": 1,
+      "g": "Bollywood",
+      "y": 1983
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Bicho No Cio",
+      "artist": "Marcos Valle",
+      "album": "Vontade de Rever Você",
+      "start": {
+        "utc": "2026-12-05T02:44:08Z",
+        "local": "2026-12-04T18:44:08-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1980-01-01T12:00:00Z",
+      "t": 379529723,
+      "c": 379529450,
+      "r": 138939,
+      "a": "Music/d0/9c/9a/mzi.ebtptyze.jpg",
+      "h": 1,
+      "g": "Brazilian",
+      "y": 1980
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Ghetto Rhyme Story (Instrumental)",
+      "artist": "Percee P",
+      "album": "Perseverance: The Instrumentals",
+      "start": {
+        "utc": "2026-12-05T02:48:22Z",
+        "local": "2026-12-04T18:48:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2008-01-01T12:00:00Z",
+      "t": 366398606,
+      "c": 366398533,
+      "r": 40948288,
+      "a": "Music/6c/8a/0f/mzi.qcyafidf.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2008
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Cross-Way",
+      "artist": "Gianni Mazza",
+      "album": "Crate Diggers, Vol. 3: Stone Cold Rare Beats & Vinyl Oddities 1965-1978",
+      "start": {
+        "utc": "2026-12-05T02:50:25Z",
+        "local": "2026-12-04T18:50:25-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1971-01-01T12:00:00Z",
+      "t": 1741660559,
+      "c": 1741660550,
+      "r": 201494114,
+      "a": "Music211/v4/b7/20/01/b72001a3-6a43-ce8c-a208-6ebc352f1fd8/196922941467_Cover.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 1971
+    },
+    {
+      "date": "2026-12-04",
+      "title": "My Sweet Baby",
+      "artist": "Jimmy Nunya",
+      "album": "7” (b-Side of) Find Someone That You Love",
+      "start": {
+        "utc": "2026-12-05T02:52:45Z",
+        "local": "2026-12-04T18:52:45-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Where Else (feat. Edward Blankman)",
+      "artist": "Brendan Eder Ensemble",
+      "album": "Cape Cod Cottage (feat. Edward Blankman)",
+      "start": {
+        "utc": "2026-12-05T02:57:01Z",
+        "local": "2026-12-04T18:57:01-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2021-09-10T12:00:00Z",
+      "t": 1585707114,
+      "c": 1585707110,
+      "r": 1089768572,
+      "a": "Music115/v4/5b/d3/cf/5bd3cf33-2a91-a77f-f1cf-5525ad8bc9e0/artwork.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2021
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Having fun",
+      "artist": "Stefano Torossi",
+      "album": "Feelings",
+      "start": {
+        "utc": "2026-12-05T02:58:58Z",
+        "local": "2026-12-04T18:58:58-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T08:00:00Z",
+      "t": 1329251868,
+      "c": 1329251698,
+      "r": 42170449,
+      "a": "Music126/v4/cb/40/a5/cb40a563-bddc-7b87-f3fb-7f7deda2fd8b/8034125841974.jpg",
+      "h": 1,
+      "g": "Ambient",
+      "y": 1974
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Fantomaniac",
+      "artist": "Claude Vasori",
+      "album": "Melodie en soul sol - Paris 70's",
+      "start": {
+        "utc": "2026-12-05T03:02:52Z",
+        "local": "2026-12-04T19:02:52-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2002-01-01T12:00:00Z",
+      "t": 299502463,
+      "c": 299502418,
+      "r": 294755341,
+      "a": "Music/d0/c7/42/mzi.okvalveh.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2002
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Samosa",
+      "artist": "Flammer Dance Band",
+      "album": "Dedikasjon Til Inspirasjon",
+      "start": {
+        "utc": "2026-12-05T03:04:46Z",
+        "local": "2026-12-04T19:04:46-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2023-04-14T12:00:00Z",
+      "t": 1679525704,
+      "c": 1679525693,
+      "r": 1524321777,
+      "a": "Music126/v4/36/c8/b6/36c8b609-e25d-235f-0cd5-4bf2c49fe707/116500.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 2023
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Never Let You Go",
+      "artist": "Savanna",
+      "album": "Ain't Nothing Stronger Than Love - Single",
+      "start": {
+        "utc": "2026-12-05T03:06:26Z",
+        "local": "2026-12-04T19:06:26-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1982-01-06T12:00:00Z",
+      "t": 1440661553,
+      "c": 1440661543,
+      "r": 320569549,
+      "a": "Music116/v4/b9/0a/b4/b90ab45a-07b1-0bcc-331c-c496a21d07e4/10UMGIM01134.rgb.jpg",
+      "h": 1,
+      "g": "Pop",
+      "y": 2010
+    },
+    {
+      "date": "2026-12-04",
+      "title": "הליכה מזרחית",
+      "artist": "Sheshet",
+      "album": "Shem Tov Levi* Played By: Sheshet Group* Theme Song: Gidi Gov – מסע האלונקות = The Stretcher March",
+      "start": {
+        "utc": "2026-12-05T03:10:12Z",
+        "local": "2026-12-04T19:10:12-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Con todos los hierros (Remasterizado)",
+      "artist": "Juan Pablo Torres",
+      "album": "Con todos los hierros (Remasterizado)",
+      "start": {
+        "utc": "2026-12-05T03:12:35Z",
+        "local": "2026-12-04T19:12:35-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2018-08-16T12:00:00Z",
+      "t": 1435454061,
+      "c": 1435454054,
+      "r": 57627695,
+      "a": "Music128/v4/c2/1e/d1/c21ed127-4394-f60f-9291-a9365f5286b9/192562881842.jpg",
+      "h": 1,
+      "g": "Latin",
+      "y": 2018
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Brasilian Gangsta",
+      "artist": "Karriem Riggins",
+      "album": "To The Jungle",
+      "start": {
+        "utc": "2026-12-05T03:14:48Z",
+        "local": "2026-12-04T19:14:48-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2024-02-02T12:00:00Z",
+      "t": 1724049300,
+      "c": 1724049054,
+      "r": 5421197,
+      "a": "Music116/v4/48/e6/22/48e6226e-f559-5ac3-d15a-23c5866a36e4/196922772047_Cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2024
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Hargrove",
+      "artist": "Kenny Garrett",
+      "album": "Sounds from the Ancestors",
+      "start": {
+        "utc": "2026-12-05T03:15:25Z",
+        "local": "2026-12-04T19:15:25-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2021-08-27T12:00:00Z",
+      "t": 1850052763,
+      "c": 1850052761,
+      "r": 161155,
+      "a": "Music221/v4/88/cd/52/88cd529f-7a4c-ff55-e379-deec7e4d5fc6/118135.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2021
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Most Likely",
+      "artist": "Afta-1",
+      "album": "The B_4 Tape",
+      "start": {
+        "utc": "2026-12-05T03:20:33Z",
+        "local": "2026-12-04T19:20:33-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2017-05-10T12:00:00Z",
+      "t": 1326207692,
+      "c": 1326207323,
+      "r": 275044620,
+      "a": "Music118/v4/85/1a/d3/851ad317-ac5a-965e-0106-d0bb9f65c873/191924660446.jpg",
+      "h": 1,
+      "g": "Electronic",
+      "y": 2017
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Let Me Be the One",
+      "artist": "Joe Thomas",
+      "album": "Make Your Move",
+      "start": {
+        "utc": "2026-12-05T03:22:41Z",
+        "local": "2026-12-04T19:22:41-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1979-01-01T12:00:00Z",
+      "t": 99446406,
+      "c": 99446942,
+      "r": 6788027693,
+      "a": "Music/57/dd/af/mzi.ayuflard.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1979
+    },
+    {
+      "date": "2026-12-04",
+      "title": "We Love Roll Call Y-All",
+      "artist": "Bill Lee & The Natural Spiritual Orchestra",
+      "album": "Do The Right Thing (Original Motion Picture Soundtrack)",
+      "start": {
+        "utc": "2026-12-05T03:27:25Z",
+        "local": "2026-12-04T19:27:25-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1989-08-10T12:00:00Z",
+      "t": 203793616,
+      "c": 203793538,
+      "r": 468723,
+      "a": "Music125/v4/37/3f/13/373f1390-88ac-706d-ac3a-f7eda01bc9c8/mzi.afsgiftv.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1989
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Lost On 23rd Street",
+      "artist": "Johnny Hammond",
+      "album": "Gears",
+      "start": {
+        "utc": "2026-12-05T03:29:01Z",
+        "local": "2026-12-04T19:29:01-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1975-09-01T12:00:00Z",
+      "t": 1535122673,
+      "c": 1535122521,
+      "r": 649741,
+      "a": "Music114/v4/ca/e5/bb/cae5bbda-5dd4-2933-af6f-ebbd6485dcb8/20CRGIM24161.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1975
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Baby, You're My Kind (Work Lead)",
+      "artist": "Blossom Dearie",
+      "album": "Blossom Dearie Sings (45th Anniversary Edition)",
+      "start": {
+        "utc": "2026-12-05T03:33:30Z",
+        "local": "2026-12-04T19:33:30-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T12:00:00Z",
+      "t": 1248970236,
+      "c": 1248969644,
+      "r": 83107,
+      "a": "Music124/v4/85/b4/7e/85b47e1e-6991-7380-cc2d-0ffd852db77e/191061295600.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1974
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Planet Nine",
+      "artist": "ATA Records",
+      "album": "The Library Archive, Vol. 1",
+      "start": {
+        "utc": "2026-12-05T03:36:37Z",
+        "local": "2026-12-04T19:36:37-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2020-07-03T12:00:00Z",
+      "t": 1788885031,
+      "c": 1788885020,
+      "r": 1515456878,
+      "a": "Music221/v4/1c/b4/f8/1cb4f817-6f68-a3e7-90a4-badea477877f/5050580736641.png",
+      "h": 1,
+      "g": "Soul",
+      "y": 2020
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Ojos de Rojo",
+      "artist": "Blue Mitchell",
+      "album": "African Violet",
+      "start": {
+        "utc": "2026-12-05T03:38:45Z",
+        "local": "2026-12-04T19:38:45-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1977-01-01T12:00:00Z",
+      "t": 1438775956,
+      "c": 1438775755,
+      "r": 3007072,
+      "a": "Music128/v4/34/82/ee/3482eee9-7fce-2e64-fd41-2bfc9384f8e4/00602577059247.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1977
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Rio Das Pedras",
+      "artist": "Boca Livre & Edu Lobo",
+      "album": "Tempo Presente",
+      "start": {
+        "utc": "2026-12-05T03:42:38Z",
+        "local": "2026-12-04T19:42:38-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1980-02-01T12:00:00Z",
+      "t": 1444087466,
+      "c": 1444087456,
+      "r": 3438089,
+      "a": "Music128/v4/e2/6f/ac/e26fac09-d662-cbe7-689a-87cf6249ef12/00602537521692.rgb.jpg",
+      "h": 1,
+      "g": "Pop",
+      "y": 1980
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Sir Boastful",
+      "artist": "Aldorande",
+      "album": "Aldorande",
+      "start": {
+        "utc": "2026-12-05T03:47:26Z",
+        "local": "2026-12-04T19:47:26-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2019-06-14T12:00:00Z",
+      "t": 1460862267,
+      "c": 1460861754,
+      "r": 1460861972,
+      "a": "Music123/v4/df/2e/30/df2e30ff-d485-e109-b5a5-12c7c446b0c8/3760179355062.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2019
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Square One (instrumental)",
+      "artist": "I.N.I (prod. Pete rock)",
+      "album": "Center of Attention (Instrumental LP)",
+      "start": {
+        "utc": "2026-12-05T03:52:28Z",
+        "local": "2026-12-04T19:52:28-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 217509850,
+      "c": 217508870,
+      "r": 3450395,
+      "a": "Music115/v4/f4/af/9e/f4af9e48-72fc-3a4b-eec2-3e49cc812f1f/mzi.fftpsysp.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 1992
+    },
+    {
+      "date": "2026-12-04",
+      "title": "A Lovely Day",
+      "artist": "Gil Scott-Heron & Brian Jackson",
+      "album": "From South Africa to South Carolina",
+      "start": {
+        "utc": "2026-12-05T03:54:31Z",
+        "local": "2026-12-04T19:54:31-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 391725492,
+      "c": 391725408,
+      "r": 339834,
+      "a": "Music125/v4/3a/93/40/3a9340a1-73f7-5bbb-86a2-15a4ba20acea/884977735840.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1977
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Not Like \"Them\"",
+      "artist": "Jazz Playaz Quartet",
+      "album": "International Jazz PLayaz",
+      "start": {
+        "utc": "2026-12-05T03:58:48Z",
+        "local": "2026-12-04T19:58:48-08:00",
+        "timezone": "America/Los_Angeles"
+      }
     }
   ]
 }
