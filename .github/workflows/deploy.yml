@@ -1,6 +1,9 @@
 name: Deploy to DreamHost
 
-# Push to main -> run unit tests -> publish to teedlo.com/kmhd/.
+# Push to main -> run unit tests -> publish to playlist.teedlo.com
+# (DreamHost subdomain; its web directory is ~/playlist.teedlo.com/).
+# The old teedlo.com/kmhd/ path gets a 301 to the new host -- see
+# REDIRECT_OLD_PATH below.
 # Tests gate the deploy: if `node --test` fails, nothing is uploaded.
 #
 # Also callable from another workflow (enrich.yml, which commits new
@@ -57,7 +60,13 @@ jobs:
       # this list is extended to include it, or rsync fails looking for a
       # file that isn't in the checkout yet.
       FILES: .htaccess index.html headnod.html headnod-tracklist.html headnod-stats.html headnod-tracks.json relations.json playlist-utils.js shows-schedule.js enrich
-      REMOTE_DIR: teedlo.com/kmhd/
+      REMOTE_DIR: playlist.teedlo.com/
+      # 'true' replaces teedlo.com/kmhd/.htaccess with redirect/kmhd.htaccess,
+      # which 301s every /kmhd/ URL to the same page on playlist.teedlo.com.
+      # Leave 'false' until the new host serves the site over https AND the
+      # Cloudflare Worker allows https://playlist.teedlo.com, or /kmhd/
+      # visitors get bounced to a page that can't load playlists.
+      REDIRECT_OLD_PATH: 'false'
     steps:
       - uses: actions/checkout@v5
         with:
@@ -83,8 +92,8 @@ jobs:
 
       # No --delete: the file list is explicit, and /1/ also holds a stray site/
       # directory left by an old sftp nesting bug that is not this repo's to remove.
-      # rsync does not create a missing destination directory, and /kmhd/
-      # is new, so ensure it exists before the first deploy lands.
+      # rsync does not create a missing destination directory, so ensure it
+      # exists before the first deploy lands.
       - name: Ensure remote directory exists
         run: |
           # Same DreamHost SSH resets as the Deploy step; mkdir -p is idempotent.
@@ -93,7 +102,7 @@ jobs:
             if \
               ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
                 "${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}" \
-                'mkdir -p teedlo.com/kmhd'; then exit 0; fi
+                'mkdir -p playlist.teedlo.com'; then exit 0; fi
             echo "attempt $attempt failed; retrying in ${delay}s"
             sleep "$delay"; delay=$((delay * 2))
           done
@@ -102,6 +111,11 @@ jobs:
 
       - name: Deploy
         run: |
+          # Until the redirect is switched on, keep /kmhd/ updated too so
+          # the current site doesn't go stale during the move.
+          dests="$REMOTE_DIR"
+          if [ "$REDIRECT_OLD_PATH" != 'true' ]; then dests="$dests teedlo.com/kmhd/"; fi
+          for dest in $dests; do
           # DreamHost intermittently resets SSH from GitHub runners
           # ("Connection closed/reset by 173.236.194.30 port 22", exit 255) --
           # seen across every teedlo repo on 2026-09-19, interleaved with
@@ -115,7 +129,27 @@ jobs:
               rsync -az --itemize-changes \
                 -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
                 $FILES \
-                "${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}:$REMOTE_DIR"; then exit 0; fi
+                "${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}:$dest"; then continue 2; fi
+            echo "attempt $attempt failed for $dest; retrying in ${delay}s"
+            sleep "$delay"; delay=$((delay * 2))
+          done
+          echo "::error::deploy host unreachable after 4 attempts ($dest)"
+          exit 1
+          done
+
+      - name: Redirect old teedlo.com/kmhd/ path
+        if: env.REDIRECT_OLD_PATH == 'true'
+        run: |
+          # The old pages stay on disk under /kmhd/ (no --delete here), but
+          # this .htaccess sends every request there to the new host first,
+          # so they are never served. Same retry as the Deploy step.
+          delay=15
+          for attempt in 1 2 3 4; do
+            if \
+              rsync -az --itemize-changes \
+                -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
+                redirect/kmhd.htaccess \
+                "${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}:teedlo.com/kmhd/.htaccess"; then exit 0; fi
             echo "attempt $attempt failed; retrying in ${delay}s"
             sleep "$delay"; delay=$((delay * 2))
           done
