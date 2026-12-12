@@ -347,7 +347,7 @@
 <!-- Cache-busting query param: bump whenever these files change (see the
      same note in index.html — a stale cached copy silently breaks any
      function the old copy doesn't have yet). -->
-<script src="playlist-utils.js?v=20260917"></script>
+<script src="playlist-utils.js?v=20261212"></script>
 <script src="shows-schedule.js?v=20260914"></script>
 <script>
     // ------------------------------------------------------------------
@@ -460,7 +460,7 @@
         head.className = 'ep-head';
 
         // Artwork (Mixcloud's, when there is an upload for this Friday)
-        const art = cloudcast && cloudcast.pictures && (cloudcast.pictures['320wx320h'] || cloudcast.pictures.large);
+        const art = PlaylistUtils.safeImageUrl(cloudcast && cloudcast.pictures && (cloudcast.pictures['320wx320h'] || cloudcast.pictures.large));
         if (art) {
             const img = document.createElement('img');
             img.className = 'ep-art';
@@ -837,9 +837,9 @@
         const artCell = document.createElement('td');
         const albumCoverContainer = document.createElement('div');
         albumCoverContainer.className = 'album-cover-container';
-        if (item.artworkUrl) {
+        if (PlaylistUtils.safeImageUrl(item.artworkUrl)) {
             const img = document.createElement('img');
-            img.src = item.artworkUrl;
+            img.src = PlaylistUtils.safeImageUrl(item.artworkUrl);
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             albumCoverContainer.appendChild(img);
@@ -1153,10 +1153,10 @@
     function applyEnrichment(job, info) {
         const { row, coverContainer } = job;
 
-        if (info.artworkUrl100) {
+        if (PlaylistUtils.safeImageUrl(info.artworkUrl100)) {
             coverContainer.innerHTML = '';
             const img = document.createElement('img');
-            img.src = info.artworkUrl100;
+            img.src = PlaylistUtils.safeImageUrl(info.artworkUrl100);
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             coverContainer.appendChild(img);

@@ -39,3 +39,13 @@
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE application/json
 </IfModule>
+
+# Image safety: browsers may only load images from this site, inline data:
+# URIs, and the album-art hosts in PlaylistUtils.IMAGE_HOSTS (keep in sync).
+# Belt and braces with safeImageUrl(): even if a bad URL slipped through the
+# code, the browser itself refuses to fetch it. Only img-src is restricted.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Content-Security-Policy "img-src 'self' data: https://*.mzstatic.com https://*.mixcloud.com https://*.kmhd.org https://kmhd.org https://*.opb.org https://opb.org"
+    </FilesMatch>
+</IfModule>

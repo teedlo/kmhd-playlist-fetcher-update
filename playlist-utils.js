@@ -305,9 +305,26 @@
     // on where the archive starts.
     const HEADNOD_KNOWN_START = '2022-06-03';
 
+    // Image safety: album art is only ever hotlinked from a short list of
+    // known catalog/station hosts (Apple's CDN, Mixcloud, KMHD/OPB). Any
+    // other URL -- from a changed upstream feed, an old localStorage entry,
+    // anything -- is dropped and the row shows the placeholder instead.
+    // Nothing is downloaded or rehosted by this site. The same list is
+    // enforced by the browser via the Content-Security-Policy img-src in
+    // .htaccess; keep the two in sync.
+    const IMAGE_HOSTS = ['mzstatic.com', 'mixcloud.com', 'kmhd.org', 'opb.org'];
+    function safeImageUrl(url) {
+        if (typeof url !== 'string' || url.length > 2048) return null;
+        let u;
+        try { u = new URL(url); } catch (e) { return null; }
+        if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+        const host = u.hostname.toLowerCase();
+        return IMAGE_HOSTS.some(h => host === h || host.endsWith('.' + h)) ? u.href : null;
+    }
+
     return {
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS
     };
 }));
