@@ -357,3 +357,17 @@ test('expandEntry: a verbose entry (older file, localStorage) passes through wit
     assert.equal(e.artistViewUrl, VERBOSE.artistViewUrl);
     assert.equal(e.releaseDate, VERBOSE.releaseDate);
 });
+
+test('safeImageUrl: allows only https album-art hosts', () => {
+    const { safeImageUrl } = require('./playlist-utils.js');
+    assert.equal(safeImageUrl('https://is1-ssl.mzstatic.com/image/thumb/a/100x100bb.jpg'), 'https://is1-ssl.mzstatic.com/image/thumb/a/100x100bb.jpg');
+    assert.equal(safeImageUrl('https://thumbnailer.mixcloud.com/unsafe/320x320/x.jpg'), 'https://thumbnailer.mixcloud.com/unsafe/320x320/x.jpg');
+    assert.equal(safeImageUrl('http://is1-ssl.mzstatic.com/x.jpg'), null);
+    assert.equal(safeImageUrl('https://evil.example.com/x.jpg'), null);
+    assert.equal(safeImageUrl('https://mzstatic.com.evil.example/x.jpg'), null);
+    assert.equal(safeImageUrl('https://evilmzstatic.com/x.jpg'), null);
+    assert.equal(safeImageUrl('https://user@is1-ssl.mzstatic.com/x.jpg'), null);
+    assert.equal(safeImageUrl('javascript:alert(1)'), null);
+    assert.equal(safeImageUrl(null), null);
+    assert.equal(safeImageUrl(''), null);
+});

@@ -282,7 +282,7 @@
      silently breaks any function the old copy doesn't have yet). This page
      doesn't need shows-schedule.js: slot filtering already happened when
      headnod-tracks.json was built. -->
-<script src="playlist-utils.js?v=20260917"></script>
+<script src="playlist-utils.js?v=20261212"></script>
 <script>
     // ------------------------------------------------------------------
     // Every track logged on The Headnod Show, across every Friday we have
@@ -822,9 +822,9 @@
         const artCell = document.createElement('td');
         const albumCoverContainer = document.createElement('div');
         albumCoverContainer.className = 'album-cover-container';
-        if (item.artworkUrl) {
+        if (PlaylistUtils.safeImageUrl(item.artworkUrl)) {
             const img = document.createElement('img');
-            img.src = item.artworkUrl;
+            img.src = PlaylistUtils.safeImageUrl(item.artworkUrl);
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             albumCoverContainer.appendChild(img);
@@ -922,10 +922,10 @@
     function applyEnrichment(job, info) {
         const { row, coverContainer } = job;
 
-        if (info.artworkUrl100) {
+        if (PlaylistUtils.safeImageUrl(info.artworkUrl100)) {
             coverContainer.innerHTML = '';
             const img = document.createElement('img');
-            img.src = info.artworkUrl100;
+            img.src = PlaylistUtils.safeImageUrl(info.artworkUrl100);
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             coverContainer.appendChild(img);
