@@ -49,3 +49,13 @@
         Header set Content-Security-Policy "img-src 'self' data: https://*.mzstatic.com https://*.mixcloud.com https://*.kmhd.org https://kmhd.org https://*.opb.org https://opb.org"
     </FilesMatch>
 </IfModule>
+
+# playlist.teedlo.com: always serve over https. The Cloudflare Worker only
+# allows https origins, so a plain-http visit would render an empty page.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} ^playlist\.teedlo\.com$ [NC]
+    RewriteRule ^ https://playlist.teedlo.com%{REQUEST_URI} [R=301,L]
+</IfModule>

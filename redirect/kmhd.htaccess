@@ -1,0 +1,8 @@
+# Deployed as teedlo.com/kmhd/.htaccess once the site lives at
+# playlist.teedlo.com. Sends every old /kmhd/ URL to the same page on the
+# new host, keeping the path and query string:
+#   /kmhd/                     -> https://playlist.teedlo.com/
+#   /kmhd/headnod.html?x=1     -> https://playlist.teedlo.com/headnod.html?x=1
+# Not used by the new host itself.
+RewriteEngine On
+RewriteRule ^(.*)$ https://playlist.teedlo.com/$1 [R=301,L,QSA]
