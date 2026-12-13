@@ -1,0 +1,1604 @@
+{
+ "station": "KSDS Jazz 88.3 San Diego",
+ "source": "https://www.jazz88.org/rss/playlist/",
+ "note": "Private test, not published.",
+ "count": 100,
+ "tracks": [
+  {
+   "local": "2026-12-12T16:45",
+   "title": "Cheryl Ann",
+   "artist": "Buddy Collette",
+   "album": "Man Of Many Parts",
+   "stationArt": "http://img.liveradiolog.com/s/7446.jpg",
+   "rawKey": "buddy collette|cheryl ann",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ea/b8/b2/eab8b243-3588-22c1-620f-1ce9951313c1/24CRGIM43070.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/cheryl-ann/1760373786?i=1760373989&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/buddy-collette/2753958?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/cheryl-ann/1760373786?i=1760373989&uo=4",
+    "collectionName": "Man Of Many Parts (Remastered 1992)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1956-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:36",
+   "title": "The Stolen Moment (Stolen Moments)",
+   "artist": "Oliver Nelson",
+   "album": "Blues And The Abstract Truth",
+   "stationArt": "http://img.liveradiolog.com/s/20477.jpg",
+   "rawKey": "oliver nelson|the stolen moment (stolen moments)",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/bc/f4/8c/bcf48c5c-5d5c-076d-fb5d-3807faabdf27/21UMGIM51202.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/stolen-moments/1571406209?i=1571406413&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/oliver-nelson/71934?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/stolen-moments/1571406209?i=1571406413&uo=4",
+    "collectionName": "The Blues And The Abstract Truth",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1961-08-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:27",
+   "title": "JoySpring",
+   "artist": "Clifford Brown & Max Roach Quintet",
+   "album": "Brown & Roach",
+   "stationArt": null,
+   "rawKey": "clifford brown & max roach quintet|joyspring",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/cd/2a/64/cd2a64bd-ddec-bf69-76cc-99852bdc1b56/00602567828495.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/joy-spring-alternate-take/1434920027?i=1434920370&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/clifford-brown/117948?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/joy-spring-alternate-take/1434920027?i=1434920370&uo=4",
+    "collectionName": "Clifford Brown And Max Roach",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1954-12-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:22",
+   "title": "Sunset Eyes",
+   "artist": "Teddy Edwards",
+   "album": "Sunset Eyes",
+   "stationArt": "http://img.liveradiolog.com/s/3743.jpg",
+   "rawKey": "teddy edwards|sunset eyes",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/a6/1f/3fa61fe9-e1ff-1597-ff2f-12c96a581895/125316.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/sunset-eyes/1886612194?i=1886612195&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/teddy-edwards/2744497?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/sunset-eyes/1886612194?i=1886612195&uo=4",
+    "collectionName": "The Legacy Lives On",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2000-10-04T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:15",
+   "title": "Oleo",
+   "artist": "Phineas Newborn Jr.",
+   "album": "A World of Piano!",
+   "stationArt": null,
+   "rawKey": "phineas newborn jr.|oleo",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/88/a8/e3/88a8e3fc-0ec8-fd23-8073-ef146a58bbb7/22CRGIM35319.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/oleo/1718162356?i=1718162497&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/phineas-newborn-jr/68734902?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/oleo/1718162356?i=1718162497&uo=4",
+    "collectionName": "A World Of Piano!",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1962-06-01T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:10",
+   "title": "Cabu",
+   "artist": "Phineas Newborn Jr.",
+   "album": "A World of Piano!",
+   "stationArt": null,
+   "rawKey": "phineas newborn jr.|cabu",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/88/a8/e3/88a8e3fc-0ec8-fd23-8073-ef146a58bbb7/22CRGIM35319.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/cabu/1718162356?i=1718162502&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/phineas-newborn-jr/68734902?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/cabu/1718162356?i=1718162502&uo=4",
+    "collectionName": "A World Of Piano!",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1962-06-01T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T16:02",
+   "title": "The Turnaround",
+   "artist": "Ornette Coleman",
+   "album": "Tomrrow is the Question!",
+   "stationArt": null,
+   "rawKey": "ornette coleman|the turnaround",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/80/02/5c/80025c30-aa8f-d12a-7381-44c7f6cf73fe/20CRGIM23919.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/turnaround/1532293185?i=1532293202&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/ornette-coleman/461909?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/turnaround/1532293185?i=1532293202&uo=4",
+    "collectionName": "Tomorrow Is The Question! (The New Music of Ornette Coleman!)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1959-05-15T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:57",
+   "title": "Sweet Georgia Brown",
+   "artist": "Clora Bryant",
+   "album": "Gal with a Horn",
+   "stationArt": "http://img.liveradiolog.com/s/24647.jpg",
+   "rawKey": "clora bryant|sweet georgia brown",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d12/h11/s05.aaysdcfs.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/sweet-georgia-brown/63590174?i=63590146&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/clora-bryant/63590089?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/sweet-georgia-brown/63590174?i=63590146&uo=4",
+    "collectionName": "...Gal With a Horn",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1957-06-01T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:43",
+   "title": "Landslide",
+   "artist": "Curtis Counce",
+   "album": "Sonority",
+   "stationArt": "http://img.liveradiolog.com/s/1018.jpg",
+   "rawKey": "curtis counce|landslide",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/6a/63/5f/6a635f37-3646-f305-3597-470fefaca798/00025218660624.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/landslide-instrumental/1442891821?i=1442892039&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/the-curtis-counce-group/2888115?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/landslide-instrumental/1442891821?i=1442892039&uo=4",
+    "collectionName": "Landslide, Vol. 1",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1956-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:36",
+   "title": "Eastern Lights",
+   "artist": "Lenny McBrowne & The 4 Souls",
+   "album": "Eastern Lights",
+   "stationArt": null,
+   "rawKey": "lenny mcbrowne & the 4 souls|eastern lights",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T15:28",
+   "title": "Hackensack (Rifftide)",
+   "artist": "Howard McGhee",
+   "album": "the return of howard mcghee",
+   "stationArt": null,
+   "rawKey": "howard mcghee|hackensack (rifftide)",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T15:18",
+   "title": "For Real!",
+   "artist": "Hampton Hawes",
+   "album": "For Real!",
+   "stationArt": "http://img.liveradiolog.com/s/1996.jpg",
+   "rawKey": "hampton hawes|for real!",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/08/91/5a/08915a69-895b-69a9-beb1-b9627a1a4d10/00025218671323.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/for-real-feat-harold-land-scott-lafaro-frank-butler/1442851504?i=1442851938&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/hampton-hawes/2743244?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/for-real-feat-harold-land-scott-lafaro-frank-butler/1442851504?i=1442851938&uo=4",
+    "collectionName": "For Real! (feat. Harold Land, Scott Lafaro & Frank Butler)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1956-01-25T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:07",
+   "title": "Please, Send Me Someone to Love",
+   "artist": "Red Garland",
+   "album": "Red Garland's Piano",
+   "stationArt": "http://img.liveradiolog.com/s/18060.jpg",
+   "rawKey": "red garland|please, send me someone to love",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d0/2d/95/d02d9597-4d92-a110-57e8-2134e55bd164/00888072349612.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/please-send-me-someone-to-love-feat-paul-chambers-art-taylor/1440954506?i=1440954514&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/red-garland/2773198?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/please-send-me-someone-to-love-feat-paul-chambers-art-taylor/1440954506?i=1440954514&uo=4",
+    "collectionName": "Red Garland's Piano (Rudy Van Gelder Remaster) [feat. Paul Chambers & Art Taylor]",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1957-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:03",
+   "title": "Jumpin` At  Capitol",
+   "artist": "Nat King Cole",
+   "album": "Jumpin` At  Capitol",
+   "stationArt": null,
+   "rawKey": "nat king cole|jumpin` at  capitol",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/62/12/74/62127449-a912-5b5a-744f-b9cf8fbf42c4/13ULAIM54980.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/jumpin-at-capitol/715579496?i=715579692&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/the-nat-king-cole-trio/40371?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/jumpin-at-capitol/715579496?i=715579692&uo=4",
+    "collectionName": "Nat King Cole",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1992-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T15:00",
+   "title": "The Christmas Song",
+   "artist": "Nat King Cole",
+   "album": "The Christmas Song",
+   "stationArt": "http://img.liveradiolog.com/s/11338.jpg",
+   "rawKey": "nat king cole|the christmas song",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0f/19/eb/0f19eb0e-1d72-9b00-6e3b-4a8a6fca817d/18UMGIM52342.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-christmas-song-merry-christmas-to-you/1435551048?i=1435551062&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/nat-king-cole/42616562?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-christmas-song-merry-christmas-to-you/1435551048?i=1435551062&uo=4",
+    "collectionName": "The Christmas Song (Expanded Edition)",
+    "primaryGenreName": "Holiday",
+    "releaseDate": "1955-11-15T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:54",
+   "title": "Sky Dance",
+   "artist": "Benny Carter/The American Jazz Orchestra",
+   "album": "Central City Sketches",
+   "stationArt": null,
+   "rawKey": "benny carter/the american jazz orchestra|sky dance",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/4d/4c/e1/mzi.liscqrjk.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/spike-hughes/193106847?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "collectionName": "1933: The Complete Set",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1996-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:51",
+   "title": "March Wind",
+   "artist": "Benny Carter",
+   "album": "Aspects",
+   "stationArt": "http://img.liveradiolog.com/s/51214.jpg",
+   "rawKey": "benny carter|march wind",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/be/f7/7fbef7a5-f57f-f95a-4c35-afdcd152a0dd/20UMGIM02863.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/march-wind/1497226093?i=1497226110&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter/2984502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/march-wind/1497226093?i=1497226110&uo=4",
+    "collectionName": "Aspects",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:51",
+   "title": "March Wind",
+   "artist": "Benny Carter",
+   "album": "Aspects",
+   "stationArt": "http://img.liveradiolog.com/s/53877.jpg",
+   "rawKey": "benny carter|march wind",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/be/f7/7fbef7a5-f57f-f95a-4c35-afdcd152a0dd/20UMGIM02863.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/march-wind/1497226093?i=1497226110&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter/2984502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/march-wind/1497226093?i=1497226110&uo=4",
+    "collectionName": "Aspects",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:48",
+   "title": "Melancholy Lullaby",
+   "artist": "Glenn Miller",
+   "album": "The Complete Glenn Miller And His Orchestra",
+   "stationArt": null,
+   "rawKey": "glenn miller|melancholy lullaby",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T14:45",
+   "title": "Firebird-Spike Hughes",
+   "artist": "Spike Hughes And His Negro Orchestra",
+   "album": "1933",
+   "stationArt": null,
+   "rawKey": "spike hughes and his negro orchestra|firebird-spike hughes/spike hughes - spike hughes and his negro orchestra|firebird",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/4d/4c/e1/mzi.liscqrjk.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/spike-hughes/193106847?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "collectionName": "1933: The Complete Set",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1996-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:42",
+   "title": "I Can't Escape From You",
+   "artist": "Benny Carter",
+   "album": "1943-46",
+   "stationArt": null,
+   "rawKey": "benny carter|i can't escape from you",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/da/c2/20/dac220e7-bc48-71e0-474b-4a8c385983f4/Benny_Carter_His_Orchestra_-_I_Can_t_Escape_From_You.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/i-cant-escape-from-you-remastered/514286631?i=514286733&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter-and-his-orchestra/810777?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/i-cant-escape-from-you-remastered/514286631?i=514286733&uo=4",
+    "collectionName": "I Can't Escape from You (Remastered) - Single",
+    "primaryGenreName": "Vocal",
+    "releaseDate": "2012-03-27T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:37",
+   "title": "Lonesome Nights",
+   "artist": "Benny Carter/The American Jazz Orchestra",
+   "album": "Central City Sketches",
+   "stationArt": null,
+   "rawKey": "benny carter/the american jazz orchestra|lonesome nights",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/4d/4c/e1/mzi.liscqrjk.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/lonesome-nights/254122540?i=254126213&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/spike-hughes/193106847?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/lonesome-nights/254122540?i=254126213&uo=4",
+    "collectionName": "1933: The Complete Set",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1996-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:33",
+   "title": "Midnight",
+   "artist": "Benny Carter",
+   "album": "1940-41",
+   "stationArt": null,
+   "rawKey": "benny carter|midnight",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/db/69/cf/db69cf86-d099-0f77-df9b-957ed899af8b/cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/midnight/523589108?i=523590044&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter/2984502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/midnight/523589108?i=523590044&uo=4",
+    "collectionName": "All of Me (1940 - 1941)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1955-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:31",
+   "title": "Roses In December",
+   "artist": "Benny Carter",
+   "album": "Aspects",
+   "stationArt": "http://img.liveradiolog.com/s/51214.jpg",
+   "rawKey": "benny carter|roses in december",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/be/f7/7fbef7a5-f57f-f95a-4c35-afdcd152a0dd/20UMGIM02863.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/roses-in-december-digitally-remastered/1497226093?i=1497226350&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter/2984502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/roses-in-december-digitally-remastered/1497226093?i=1497226350&uo=4",
+    "collectionName": "Aspects",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:31",
+   "title": "Roses In December",
+   "artist": "Benny Carter",
+   "album": "Aspects",
+   "stationArt": "http://img.liveradiolog.com/s/53877.jpg",
+   "rawKey": "benny carter|roses in december",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/be/f7/7fbef7a5-f57f-f95a-4c35-afdcd152a0dd/20UMGIM02863.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/roses-in-december-digitally-remastered/1497226093?i=1497226350&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/benny-carter/2984502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/roses-in-december-digitally-remastered/1497226093?i=1497226350&uo=4",
+    "collectionName": "Aspects",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:24",
+   "title": "The Way I Feel Today",
+   "artist": "Spike Hughes",
+   "album": "Volumes 3 & 4",
+   "stationArt": null,
+   "rawKey": "spike hughes|the way i feel today",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/4d/4c/e1/mzi.liscqrjk.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/spike-hughes/193106847?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/firebird/254122540?i=254124373&uo=4",
+    "collectionName": "1933: The Complete Set",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1996-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:19",
+   "title": "Come On Baby",
+   "artist": "Fletcher Henderson",
+   "album": "A Study In Frustration (The Fletcher Henderson Story)",
+   "stationArt": null,
+   "rawKey": "fletcher henderson|come on baby",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/99/0f/d7/990fd70f-d0cc-f568-0498-1bad313bbe32/cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/come-on-baby/1450163718?i=1450163912&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/fletcher-henderson/337985?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/come-on-baby/1450163718?i=1450163912&uo=4",
+    "collectionName": "Unforgettable Fletcher",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1954-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:14",
+   "title": "Ebony Rhapsody",
+   "artist": "Count Basie",
+   "album": "At Southland 1940 And Downbeat DJ Program 1943",
+   "stationArt": null,
+   "rawKey": "count basie|ebony rhapsody",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/47/d2/0e/47d20e25-24ff-2f32-e076-ef6820cf5474/696998711020.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/ebony-rhapsody-live/200306005?i=200318851&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/count-basie-and-his-orchestra/2576225?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/ebony-rhapsody-live/200306005?i=200318851&uo=4",
+    "collectionName": "America's #1 Band",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1940-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:05",
+   "title": "Ebony Concerto",
+   "artist": "Woody Herman",
+   "album": "Blowin' Up A Storm! The Columbia Years 1945-47",
+   "stationArt": null,
+   "rawKey": "woody herman|ebony concerto",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/fc/8d/81/mzi.amyxfdxd.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/ebony-concerto-first-second-movements/193298210?i=193298880&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/woody-herman-and-his-orchestra/13409271?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/ebony-concerto-first-second-movements/193298210?i=193298880&uo=4",
+    "collectionName": "Blowin' Up A Storm: The Columbia Years 1945-1947",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1946-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T14:00",
+   "title": "Ebony Rhapsody",
+   "artist": "Duke Ellington",
+   "album": "1933-5",
+   "stationArt": null,
+   "rawKey": "duke ellington|ebony rhapsody",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/22/34/dc223493-6385-ae32-5a57-5ce4016ad135/468298.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/ebony-rhapsody/1586162015?i=1586162228&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/duke-ellington/39525?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/ebony-rhapsody/1586162015?i=1586162228&uo=4",
+    "collectionName": "The Early Duke Ellington",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1934-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:52",
+   "title": "Ebonite",
+   "artist": "Darcy James Argue",
+   "album": "Maximum Dynamic Tension",
+   "stationArt": null,
+   "rawKey": "darcy james argue|ebonite",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fb/60/dc/fb60dcd6-c78f-5b4d-1239-604f20747ebc/075597903539.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/ebonite/1693230364?i=1693231008&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/darcy-james-argues-secret-society/311651637?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/ebonite/1693230364?i=1693231008&uo=4",
+    "collectionName": "Dynamic Maximum Tension",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2023-09-08T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:46",
+   "title": "Manha De Carnival (Morning Of The Carnival)",
+   "artist": "Stan Getz",
+   "album": "Big Band Bossa Nova",
+   "stationArt": "http://img.liveradiolog.com/s/5901.jpg",
+   "rawKey": "stan getz|manha de carnival (morning of the carnival)",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c2/7d/fd/c27dfd37-e340-06ec-4314-01025cc87230/06UMGIM22871.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/manha-de-carnival-morning-of-carnival/1456309090?i=1456309401&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/stan-getz/439789905?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/manha-de-carnival-morning-of-carnival/1456309090?i=1456309401&uo=4",
+    "collectionName": "The Best of the Verve Years, Vol. 1",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1991-11-19T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:38",
+   "title": "The Trolley Song-Cecile McLorin",
+   "artist": "Salvant",
+   "album": "& Metropole Orkest",
+   "stationArt": null,
+   "rawKey": "salvant|the trolley song-cecile mclorin/cecile mclorin-salvant|the trolley song",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/b3/62/eab3628f-3e4e-7765-ec25-2aabd399625b/118026.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-trolley-song/1850028092?i=1850028374&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/c%C3%A9cile-mclorin-salvant/618794432?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-trolley-song/1850028092?i=1850028374&uo=4",
+    "collectionName": "For One to Love",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2015-09-04T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:35",
+   "title": "Tune Up",
+   "artist": "Duke Ellington",
+   "album": "The Private Collection: Volume Three, Studio Sessions, New York 1962",
+   "stationArt": null,
+   "rawKey": "duke ellington|tune up",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a7/43/0c/a7430c58-f4c6-36ff-8559-ead584472f55/0724352454754_1772x1772_300dpi.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/it-dont-mean-a-thing-if-it-aint-got-that-swing/696523069?i=696523194&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/duke-ellington/39525?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/it-dont-mean-a-thing-if-it-aint-got-that-swing/696523069?i=696523194&uo=4",
+    "collectionName": "The Great Summit: The Master Tapes (Remastered)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1961-06-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:32",
+   "title": "The Hucklebuck",
+   "artist": "Lionel Hampton",
+   "album": "1949-50",
+   "stationArt": null,
+   "rawKey": "lionel hampton|the hucklebuck",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/96/7c/1a/967c1abb-f3a5-0c48-38c2-5bbeb1cdd82d/00602577361364.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-hucklebuck/1445094401?i=1445094610&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/lionel-hampton-his-just-jazz-all-stars/1455521754?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-hucklebuck/1445094401?i=1445094610&uo=4",
+    "collectionName": "Hamp The Legendary Decca Recordings Of Lionel Hampton",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:25",
+   "title": "Along Came Betty-Clayton",
+   "artist": "Hamilton Big Band",
+   "album": "Explosive!",
+   "stationArt": null,
+   "rawKey": "hamilton big band|along came betty-clayton/clayton-hamilton big band|along came betty",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/b0/06/1c/mzi.aradeghs.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/along-came-betty/358186794?i=358186832&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/milt-jackson/50103?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/along-came-betty/358186794?i=358186832&uo=4",
+    "collectionName": "Explosive (Milt Jackson Meets the Clayton Hamilton Jazz. Orch)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1999-02-12T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:18",
+   "title": "Mystified",
+   "artist": "Cannonball Adderley",
+   "album": "Domination",
+   "stationArt": "http://img.liveradiolog.com/s/16305.jpg",
+   "rawKey": "cannonball adderley|mystified",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ac/3a/cc/ac3accdc-e43f-19f9-76a2-3fb655d7c8b0/00724347756054.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/mystified-aka-angel-face/715521755?i=715522005&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/cannonball-adderley/120183?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/mystified-aka-angel-face/715521755?i=715522005&uo=4",
+    "collectionName": "Domination",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1965-04-26T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:14",
+   "title": "Nobody Knows The Way I Feel This Morning",
+   "artist": "Joe Williams",
+   "album": "Presenting Joe Williams And Thad Jones/Mel Lewis, The Jazz Orchestra",
+   "stationArt": null,
+   "rawKey": "joe williams|nobody knows the way i feel this morning",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/e2/2a/20/e22a206b-45e0-f3de-7850-326a4d74ac2d/0724383045457_1500x1500_300dpi.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/nobody-knows-the-way-i-feel-this-morning/696928884?i=696929992&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/joe-williams/683204?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/nobody-knows-the-way-i-feel-this-morning/696928884?i=696929992&uo=4",
+    "collectionName": "Presenting Joe Williams & Thad Jones / Mel Lewis Orchestra",
+    "primaryGenreName": "Pop",
+    "releaseDate": "1966-09-30T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:11",
+   "title": "Introduction To A Latin Rhythm",
+   "artist": "Stan Kenton",
+   "album": "The Complete Capitol Studio Recordings Of Stan Kenton 1943-47",
+   "stationArt": null,
+   "rawKey": "stan kenton|introduction to a latin rhythm",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/60/d5/cd/60d5cde0-b4f7-30a0-c2b4-ca766fcdf9c3/cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/introduction-to-a-latin-rhythm/1673909292?i=1673915363&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/stan-kenton/1207983?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/introduction-to-a-latin-rhythm/1673909292?i=1673915363&uo=4",
+    "collectionName": "Favorites",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2023-03-03T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:07",
+   "title": "Some Of These Days",
+   "artist": "Jimmy Rushing",
+   "album": "The Jazz Odyssey of James Rushing, Esq.",
+   "stationArt": null,
+   "rawKey": "jimmy rushing|some of these days",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/84/2c/b4/842cb419-243c-b3f4-4da9-b6b980996062/22UMGIM67371.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/texts-go-green/1630230040?i=1630230431&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/drake/271256?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/texts-go-green/1630230040?i=1630230431&uo=4",
+    "collectionName": "Honestly, Nevermind",
+    "primaryGenreName": "Dance",
+    "releaseDate": "2022-06-17T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T13:02",
+   "title": "Introduction To A Samba",
+   "artist": "Cannonball Adderley",
+   "album": "Domination",
+   "stationArt": "http://img.liveradiolog.com/s/16305.jpg",
+   "rawKey": "cannonball adderley|introduction to a samba",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ac/3a/cc/ac3accdc-e43f-19f9-76a2-3fb655d7c8b0/00724347756054.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/introduction-to-a-samba/715521755?i=715521870&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/cannonball-adderley/120183?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/introduction-to-a-samba/715521755?i=715521870&uo=4",
+    "collectionName": "Domination",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1965-04-26T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:56",
+   "title": "I'll Be Around",
+   "artist": "Gerry Mulligan",
+   "album": "Dream A Little Dream",
+   "stationArt": "http://img.liveradiolog.com/s/43211.jpg",
+   "rawKey": "gerry mulligan|i'll be around",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/96/05/04/96050401-7277-e8f9-9315-c1d2f1d3b642/22CRGIM34797.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/ill-be-around/1651495941?i=1651495946&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/gerry-mulligan-quartet/324502?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/ill-be-around/1651495941?i=1651495946&uo=4",
+    "collectionName": "Dream A Little Dream",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1994-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:52",
+   "title": "Unbelievable",
+   "artist": "Jackie and Roy",
+   "album": "An Alec Wilder Collection",
+   "stationArt": null,
+   "rawKey": "jackie and roy|unbelievable",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/55/d8/04/55d804d9-7baf-27e9-5950-ee68aba8a17b/762247225720.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/unbelievable/932363994?i=932364066&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jackie-cain/2694530?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/unbelievable/932363994?i=932364066&uo=4",
+    "collectionName": "An Alec Wilder Collection",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1990-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:48",
+   "title": "That's My Girl",
+   "artist": "Ben Sidran",
+   "album": "Walk Pretty",
+   "stationArt": null,
+   "rawKey": "ben sidran|that's my girl",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/13/81/cd/1381cd1b-7b0d-88ec-6248-e141802062eb/3700551780518_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/thats-my-girl/1047015799?i=1047015805&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/ben-sidran/3564964?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/thats-my-girl/1047015799?i=1047015805&uo=4",
+    "collectionName": "Walk Pretty",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2002-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:42",
+   "title": "Remember My Child",
+   "artist": "Jackie and Roy",
+   "album": "An Alec Wilder Collection",
+   "stationArt": null,
+   "rawKey": "jackie and roy|remember my child",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/55/d8/04/55d804d9-7baf-27e9-5950-ee68aba8a17b/762247225720.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/remember-my-child/932363994?i=932364079&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jackie-cain/2694530?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/remember-my-child/932363994?i=932364079&uo=4",
+    "collectionName": "An Alec Wilder Collection",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1990-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:39",
+   "title": "Remember My Child",
+   "artist": "Sir Roland Hanna",
+   "album": "Plays the Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "sir roland hanna|remember my child",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8b/38/74/8b3874bf-d392-637a-a28f-c7d71aa0b881/889176563829.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/dancing-on-the-ceiling-feat-george-mraz-trio-ben-riley/967786005?i=967786073&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/sir-roland-hanna/14654015?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/dancing-on-the-ceiling-feat-george-mraz-trio-ben-riley/967786005?i=967786073&uo=4",
+    "collectionName": "This Must Be Love (feat. George Mraz Trio & Ben Riley)",
+    "primaryGenreName": "Contemporary Jazz",
+    "releaseDate": "2015-02-05T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:36",
+   "title": "I See it Now",
+   "artist": "Mel Torme",
+   "album": "That's All",
+   "stationArt": null,
+   "rawKey": "mel torme|i see it now",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/73/7a/25/mzi.dxrtfyym.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/i-see-it-now/158510120?i=158511455&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/mel-torm%C3%A9/56107?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/i-see-it-now/158510120?i=158511455&uo=4",
+    "collectionName": "That's All",
+    "primaryGenreName": "Pop",
+    "releaseDate": "1964-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:27",
+   "title": "Mimosa and Me",
+   "artist": "Bob Rockwell",
+   "album": "Bob's Wilder",
+   "stationArt": null,
+   "rawKey": "bob rockwell|mimosa and me",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bb/01/e1/bb01e1d9-bc4a-3278-2d30-6aa8a2479680/829410589352.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/mimosa-and-me/199320048?i=199320100&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/bob-rockwell/61424171?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/mimosa-and-me/199320048?i=199320100&uo=4",
+    "collectionName": "Bob's Wilder: Bob Rockwell 5 Plays the Music of Alec Wilder",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2003-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:24",
+   "title": "Mimosa and Me",
+   "artist": "Jackie and Roy",
+   "album": "An Alec Wilder Collection",
+   "stationArt": null,
+   "rawKey": "jackie and roy|mimosa and me",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fc/55/86/fc55860a-003e-6d83-6edb-b06232c260cb/20UMGIM05906.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/mimosa-and-me/1498546535?i=1498546810&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jackie-roy/14548742?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/mimosa-and-me/1498546535?i=1498546810&uo=4",
+    "collectionName": "Lovesick",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1967-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:21",
+   "title": "Where do you Go",
+   "artist": "Stan Getz",
+   "album": "And Arthur Fielder and the Boston Pops",
+   "stationArt": null,
+   "rawKey": "stan getz|where do you go",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/af/d9/14/afd914f2-ca5b-eaf6-58bf-ecbcaebe6e22/19UMGIM38250.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/where-do-you-go-live-at-the-village-gate-1961/1462200915?i=1462201241&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/stan-getz-quartet/60972630?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/where-do-you-go-live-at-the-village-gate-1961/1462200915?i=1462201241&uo=4",
+    "collectionName": "Getz at the Gate (Live)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2019-06-14T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:10",
+   "title": "Three Ballads for Stan",
+   "artist": "Stan Getz",
+   "album": "And Arthur Fielder and the Boston Pops",
+   "stationArt": null,
+   "rawKey": "stan getz|three ballads for stan",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/49/85/75/49857531-2f3b-0cb3-454a-d1fb51361a90/06UMGIM21370.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/but-beautiful/1426961017?i=1426963625&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/stan-getz/439789905?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/but-beautiful/1426961017?i=1426963625&uo=4",
+    "collectionName": "Stan Getz & Bill Evans (Previously Unreleased Recordings)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1973-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:04",
+   "title": "I Like it Here",
+   "artist": "Marlene Ver Planck",
+   "album": "Sings Alec Wilder",
+   "stationArt": null,
+   "rawKey": "marlene ver planck|i like it here",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/2c/b3/ab/2cb3ab2a-fb7c-b9d8-8762-989a0df40e02/888608080323.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/i-like-it-here/848645536?i=848645737&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/marlene-verplanck/826161048?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/i-like-it-here/848645536?i=848645737&uo=4",
+    "collectionName": "Marlene Verplanck Sings Alec Wilder",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1986-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T09:00",
+   "title": "You're Free",
+   "artist": "Sir Roland Hanna",
+   "album": "Plays the Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "sir roland hanna|you're free",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/13/e6/56/mzi.orbofyyd.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/youre-free/306230501?i=306230504&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/roland-hanna/264795039?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/youre-free/306230501?i=306230504&uo=4",
+    "collectionName": "Roland Hanna Plays the Music of Alec Wilder",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1999-10-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T08:46",
+   "title": "The Orchestration Side",
+   "artist": "Alec Wilder",
+   "album": "Since Life Began",
+   "stationArt": null,
+   "rawKey": "alec wilder|the orchestration side",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:36",
+   "title": "The Wrong Blues",
+   "artist": "Bob Brookmeyer",
+   "album": "7 X Wilder",
+   "stationArt": null,
+   "rawKey": "bob brookmeyer|the wrong blues",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/1f/6b/c0/mzi.jdhiauur.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/blues/137656241?i=137656298&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/bob-brookmeyer/407856?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/blues/137656241?i=137656298&uo=4",
+    "collectionName": "Tonite's Music Today",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1956-01-31T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T08:31",
+   "title": "The Wrong Blues",
+   "artist": "Marlene Ver Planck",
+   "album": "Sings Alec Wilder",
+   "stationArt": null,
+   "rawKey": "marlene ver planck|the wrong blues",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/2c/b3/ab/2cb3ab2a-fb7c-b9d8-8762-989a0df40e02/888608080323.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-wrong-blues/848645536?i=848645782&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/marlene-verplanck/826161048?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-wrong-blues/848645536?i=848645782&uo=4",
+    "collectionName": "Marlene Verplanck Sings Alec Wilder",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1986-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T08:27",
+   "title": "So You've Had A Change of Heart",
+   "artist": "Jackie and Roy",
+   "album": "Bits and Pieces",
+   "stationArt": "http://img.liveradiolog.com/s/49748.jpg",
+   "rawKey": "jackie and roy|so you've had a change of heart",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/98/7d/30/987d3095-4c0d-0e76-8d6d-c32aa6a56e07/21UMGIM81097.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/its-a-lovely-day-today/1586257162?i=1586257545&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jackie-roy/14548742?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/its-a-lovely-day-today/1586257162?i=1586257545&uo=4",
+    "collectionName": "Free And Easy!",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1958-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T08:22",
+   "title": "How Lovely is Christmas",
+   "artist": "Bing Crosby",
+   "album": "A Christmas Story",
+   "stationArt": null,
+   "rawKey": "bing crosby|how lovely is christmas",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9a/58/0d/9a580dcc-4223-a987-5065-d1f08425f67b/5054227032905.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/how-lovely-is-christmas/1436521162?i=1436521164&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/bing-crosby/25687?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/how-lovely-is-christmas/1436521162?i=1436521164&uo=4",
+    "collectionName": "A Christmas Story",
+    "primaryGenreName": "Holiday",
+    "releaseDate": "1957-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T08:16",
+   "title": "Tacet for Neurotics",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|tacet for neurotics",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:12",
+   "title": "An Unrelenting Memory",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|an unrelenting memory",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:09",
+   "title": "The Endless Quest",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|the endless quest",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:06",
+   "title": "Pop, What's a Passacaglia",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|pop, what's a passacaglia",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:04",
+   "title": "Mama Never Dug This Scene",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|mama never dug this scene",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T08:01",
+   "title": "Let's Get Together and Cry",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|let's get together and cry",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a6/cc/39/a6cc39f8-fccf-b84d-e8bf-72c333ea4fdc/23CRGIM36387.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/lets-fall-in-love-feat-ray-brown-mundell-lowe/1674962165?i=1674962326&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/andr%C3%A9-previn/702496?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/lets-fall-in-love-feat-ray-brown-mundell-lowe/1674962165?i=1674962326&uo=4",
+    "collectionName": "Uptown (feat. Mundell Lowe & Ray Brown)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1963-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:57",
+   "title": "She Didn't Wear Makeup",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|she didn't wear makeup",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/03/ad/34/03ad344a-67da-1c92-91fc-ef49ea43aa51/8427328607407.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/if-the-moon-turns-green/643110333?i=643110429&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/carmen-mcrae/30475?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/if-the-moon-turns-green/643110333?i=643110429&uo=4",
+    "collectionName": "Sings Lover Man and Other Billie Holiday Classics & Dave Brubeck's Compositions",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1955-11-15T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:55",
+   "title": "Suggestion for Bored Dancers",
+   "artist": "Mundell Lowe",
+   "album": "New Music of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "mundell lowe|suggestion for bored dancers",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T07:45",
+   "title": "Blue",
+   "artist": "Frank Sinatra",
+   "album": "Tone Poems of Color",
+   "stationArt": null,
+   "rawKey": "frank sinatra|blue",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/7f/1d/5f/7f1d5f8e-b1c0-d91c-f8e9-f55c36ee5b11/196589122247.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/frank-sinatra-live-at-crest-theatre-sacramento-ca-1996/1632540361?i=1632540982&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/cake/472322?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/frank-sinatra-live-at-crest-theatre-sacramento-ca-1996/1632540361?i=1632540982&uo=4",
+    "collectionName": "Fashion Nugget (Deluxe Edition)",
+    "primaryGenreName": "Rock",
+    "releaseDate": "2022-07-07T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:41",
+   "title": "Grey",
+   "artist": "Frank Sinatra",
+   "album": "Tone Poems of Color",
+   "stationArt": null,
+   "rawKey": "frank sinatra|grey",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2c/69/81/2c6981b9-332c-02a9-bbeb-5aada6a8ba97/196589122056.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/frank-sinatra/1632569206?i=1632569207&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/cake/472322?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/frank-sinatra/1632569206?i=1632569207&uo=4",
+    "collectionName": "Fashion Nugget (Deluxe Edition)",
+    "primaryGenreName": "Rock",
+    "releaseDate": "1996-09-17T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:28",
+   "title": "The Lady Sings the Blues",
+   "artist": "Jackie and Roy",
+   "album": "An Alec Wilder Collection",
+   "stationArt": null,
+   "rawKey": "jackie and roy|the lady sings the blues",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/55/d8/04/55d804d9-7baf-27e9-5950-ee68aba8a17b/762247225720.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-lady-sings-the-blues/932363994?i=932364010&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jackie-cain/2694530?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-lady-sings-the-blues/932363994?i=932364010&uo=4",
+    "collectionName": "An Alec Wilder Collection",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1990-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:19",
+   "title": "Speech",
+   "artist": "William Engvick",
+   "album": "Friends of Alec Wilder",
+   "stationArt": null,
+   "rawKey": "william engvick|speech",
+   "apple": null
+  },
+  {
+   "local": "2026-12-12T07:11",
+   "title": "The April Age",
+   "artist": "Joe LoCascio",
+   "album": "Seasons Ago",
+   "stationArt": null,
+   "rawKey": "joe locascio|the april age",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/48/aa/50/mzi.zobsoqft.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-april-age/312976045?i=312976063&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/joe-locascio-woody-witt/312976057?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-april-age/312976045?i=312976063&uo=4",
+    "collectionName": "Seasons Ago",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2009-04-09T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-12T07:07",
+   "title": "The April Age",
+   "artist": "Cleo Laine",
+   "album": "The April Age",
+   "stationArt": null,
+   "rawKey": "cleo laine|the april age",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/aa/b0/11/mzi.vyhrziwy.tif/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/cleo-laine/259615859?i=259616401&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jory-schulman/6078189?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/cleo-laine/259615859?i=259616401&uo=4",
+    "collectionName": "Soloduotrio",
+    "primaryGenreName": "New Age",
+    "releaseDate": "2007-06-11T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T16:56",
+   "title": "Long Live New Orleans",
+   "artist": "asters Of Groove",
+   "album": "The Godfathers Of Groove",
+   "stationArt": null,
+   "rawKey": "asters of groove|long live new orleans",
+   "apple": null
+  },
+  {
+   "local": "2026-12-11T16:26",
+   "title": "Fredom Sound",
+   "artist": "Poncho Sanchez",
+   "album": "Freedom Sound",
+   "stationArt": "http://img.liveradiolog.com/s/6449.jpg",
+   "rawKey": "poncho sanchez|fredom sound",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9c/c4/35/9cc43554-2628-4e5d-f09a-dad9c6dced65/00013431477822.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/transdance-feat-wilton-felder-wayne-henderson/1443000663?i=1443000855&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/poncho-sanchez/3191047?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/transdance-feat-wilton-felder-wayne-henderson/1443000663?i=1443000855&uo=4",
+    "collectionName": "Freedom Sound",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1997-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T16:17",
+   "title": "Freedom Is",
+   "artist": "Teri Lyn Carrington",
+   "album": "We Insist 2025",
+   "stationArt": null,
+   "rawKey": "teri lyn carrington|freedom is",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/c4/36/6b/c4366b04-0cbe-c49f-71b7-e5cff491f3c5/888608345736.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/words-linger-feat-teri-lyn-carrington/807095731?i=807095799&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/bill-banfields-jazz-urbane/807095784?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/words-linger-feat-teri-lyn-carrington/807095731?i=807095799&uo=4",
+    "collectionName": "Playing with Other People's Heads: Songs",
+    "primaryGenreName": "Contemporary Jazz",
+    "releaseDate": "2014-01-16T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T16:11",
+   "title": "You've Got To Have Freedom",
+   "artist": "Pharoah Sanders",
+   "album": "Journey To The One",
+   "stationArt": "http://img.liveradiolog.com/s/3311.jpg",
+   "rawKey": "pharoah sanders|you've got to have freedom",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/37/ae/13/mzi.ieitlpvj.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/youve-got-to-have-freedom/293375130?i=293375153&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/pharoah-sanders/27988?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/youve-got-to-have-freedom/293375130?i=293375153&uo=4",
+    "collectionName": "Africa",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1987-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T16:02",
+   "title": "Highway One",
+   "artist": "Bobby Hutcherson",
+   "album": "Highway One",
+   "stationArt": "http://img.liveradiolog.com/s/16611.jpg",
+   "rawKey": "bobby hutcherson|highway one",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/90/a4/85/90a48511-4aec-7cea-3be9-54b0e0a38f5f/00888072066458.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/highway-one/1427895616?i=1427895633&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/bobby-hutcherson/58090?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/highway-one/1427895616?i=1427895633&uo=4",
+    "collectionName": "Vibe Wise",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1985-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:50",
+   "title": "Highway One",
+   "artist": "Chris Potter",
+   "album": "Traveling Mercies",
+   "stationArt": "http://img.liveradiolog.com/s/39577.jpg",
+   "rawKey": "chris potter|highway one",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d3/10/ad/d310ad49-7d69-af59-a10f-8e4d4452b463/00044001824326.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/highway-one/1443140993?i=1443141517&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/chris-potter/408167?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/highway-one/1443140993?i=1443141517&uo=4",
+    "collectionName": "Traveling Mercies",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2002-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:42",
+   "title": "Highway Rider",
+   "artist": "Brad Mehldau",
+   "album": "Highway Rider",
+   "stationArt": "http://img.liveradiolog.com/s/24671.jpg",
+   "rawKey": "brad mehldau|highway rider",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/21/83/7a2183c8-0ba2-cb55-b35e-7c3150cc573a/mzi.cuvgudif.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/highway-rider/359077400?i=359077448&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/brad-mehldau/169530?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/highway-rider/359077400?i=359077448&uo=4",
+    "collectionName": "Highway Rider",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2010-03-15T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:36",
+   "title": "So Near So Far",
+   "artist": "Joe Henderson",
+   "album": "So Near So Far (Musings For Miles)",
+   "stationArt": null,
+   "rawKey": "joe henderson|so near so far",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/5c/ab/dd/5cabdd7e-8cd4-ceee-2f77-f571ee65299d/00731451767425.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/so-near-so-far/1443117139?i=1443117288&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/joe-henderson/117375?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/so-near-so-far/1443117139?i=1443117288&uo=4",
+    "collectionName": "So Near, So Far (Musings for Miles)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1992-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:29",
+   "title": "So Near So Far",
+   "artist": "Miles Davis",
+   "album": "Seven Steps to  Heaven",
+   "stationArt": null,
+   "rawKey": "miles davis|so near so far",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/1f/2b/1b/1f2b1bd6-a852-edf7-6bf4-d0da7eb0cdc8/dj.friyugtm.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/so-near-so-far/193614955?i=193615391&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/miles-davis/44984?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/so-near-so-far/193614955?i=193615391&uo=4",
+    "collectionName": "Seven Steps to Heaven",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1963-07-15T07:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:25",
+   "title": "Honeysuckle Rose",
+   "artist": "Erroll Garner",
+   "album": "Body & Soul",
+   "stationArt": "http://img.liveradiolog.com/s/20725.jpg",
+   "rawKey": "erroll garner|honeysuckle rose",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music/a0/7a/f8/mzi.hootdhqd.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/honeysuckle-rose/192752220?i=192752372&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/erroll-garner/345258?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/honeysuckle-rose/192752220?i=192752372&uo=4",
+    "collectionName": "Body & Soul",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1951-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:21",
+   "title": "Just A Gigolo",
+   "artist": "Louis Prima",
+   "album": "Just A Gigolo",
+   "stationArt": null,
+   "rawKey": "louis prima|just a gigolo",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/76/7f/9f767feb-410d-1a07-bfac-1c23d2723a4c/00077779407255.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/just-a-gigolo-i-aint-got-nobody/726136973?i=726137203&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/louis-prima/550748?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/just-a-gigolo-i-aint-got-nobody/726136973?i=726137203&uo=4",
+    "collectionName": "Capitol Collectors Series: Louis Prima",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1955-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:12",
+   "title": "The Gigolo",
+   "artist": "Harold Mabern",
+   "album": "To Love And Be Loved",
+   "stationArt": "http://img.liveradiolog.com/s/50703.jpg",
+   "rawKey": "harold mabern|the gigolo",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/9a/88/9a/9a889a57-2fd6-595d-7ad0-9b69f376ece1/886446598178.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-gigolo/1253619445?i=1253619893&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/harold-mabern/3075817?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-gigolo/1253619445?i=1253619893&uo=4",
+    "collectionName": "To Love and Be Loved",
+    "primaryGenreName": "Mainstream Jazz",
+    "releaseDate": "2017-08-25T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T15:12",
+   "title": "The Gigolo",
+   "artist": "Harold Mabern",
+   "album": "To Love And Be Loved",
+   "stationArt": "http://img.liveradiolog.com/s/50843.jpg",
+   "rawKey": "harold mabern|the gigolo",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/9a/88/9a/9a889a57-2fd6-595d-7ad0-9b69f376ece1/886446598178.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/the-gigolo/1253619445?i=1253619893&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/harold-mabern/3075817?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/the-gigolo/1253619445?i=1253619893&uo=4",
+    "collectionName": "To Love and Be Loved",
+    "primaryGenreName": "Mainstream Jazz",
+    "releaseDate": "2017-08-25T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T14:33",
+   "title": "Groovin",
+   "artist": "Ryan Kisor",
+   "album": "On The One",
+   "stationArt": "http://img.liveradiolog.com/s/2221.jpg",
+   "rawKey": "ryan kisor|groovin",
+   "apple": null
+  },
+  {
+   "local": "2026-12-11T11:37",
+   "title": "West End Blues",
+   "artist": "Stefon Harris & Blackout",
+   "album": "Legacy Dances",
+   "stationArt": null,
+   "rawKey": "stefon harris & blackout|west end blues",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/34/93/37/34933715-819a-2822-b3dc-07ea0a4285be/820233108539.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/west-end-blues-feat-casey-benjamin/1896445815?i=6767256666&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/stefon-harris/1017987?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/west-end-blues-feat-casey-benjamin/1896445815?i=6767256666&uo=4",
+    "collectionName": "Legacy Dances (feat. Casey Benjamin)",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2026-08-28T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T11:32",
+   "title": "Blues for Alice",
+   "artist": "Aaron Goldberg",
+   "album": "Bienstan",
+   "stationArt": null,
+   "rawKey": "aaron goldberg|blues for alice",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/ef/d3/a8efd3fa-b36e-ea62-0e4d-6a211a1fa1ac/mzi.lxbprhgo.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/blues-for-alice/436551915?i=436551929&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/aaron-goldberg/5421052?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/blues-for-alice/436551915?i=436551929&uo=4",
+    "collectionName": "Bienestan",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2011-06-14T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T11:23",
+   "title": "Mo'Betta Blues",
+   "artist": "Ulysses Owens Jr",
+   "album": "Around The World With You",
+   "stationArt": null,
+   "rawKey": "ulysses owens jr|mo'betta blues",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/9b/ab/f09babc5-2b71-aea5-b693-e5104e6999d6/199806494288.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/mo-betta-blues/1860712211?i=1860712295&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/ulysses-owens-jr/510686531?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/mo-betta-blues/1860712211?i=1860712295&uo=4",
+    "collectionName": "Around The World With U",
+    "primaryGenreName": "Contemporary Jazz",
+    "releaseDate": "2026-03-27T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T11:22",
+   "title": "Winter Wonderland",
+   "artist": "Chet Baker",
+   "album": "Yule Struttin'",
+   "stationArt": null,
+   "rawKey": "chet baker|winter wonderland",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/da/60/43/da60432f-00ab-0772-5582-7404e529ce1d/00602557176759.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/winter-wonderland/1444076194?i=1444077019&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/chet-baker/118257?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/winter-wonderland/1444076194?i=1444077019&uo=4",
+    "collectionName": "Lost Christmas 3 - Holiday Rarities",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1953-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T11:21",
+   "title": "Jingle Bells",
+   "artist": "Count Basie",
+   "album": "Yule Struttin'",
+   "stationArt": "http://img.liveradiolog.com/s/24446.jpg",
+   "rawKey": "count basie|jingle bells",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/18/c8/30/18c8301d-a08f-d6ed-c922-7471fa31078b/21UMGIM36257.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/jingle-bells-live-on-the-ed-sullivan-show-december-18-1966/1588589983?i=1588589984&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/count-basie-and-his-orchestra/2576225?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/jingle-bells-live-on-the-ed-sullivan-show-december-18-1966/1588589983?i=1588589984&uo=4",
+    "collectionName": "Jingle Bells (Live On The Ed Sullivan Show, December 18, 1966) - Single",
+    "primaryGenreName": "Holiday",
+    "releaseDate": "2021-10-17T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T11:05",
+   "title": "East Of The Village",
+   "artist": "Josh Lawrence",
+   "album": "Philly Twisted",
+   "stationArt": null,
+   "rawKey": "josh lawrence|east of the village",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b7/a8/3f/b7a83f10-c8f8-ed0c-62b1-8e4ece37b1dd/Josh_Lawrence_-_Philly_Twisted_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/east-of-the-village/6801682311?i=6801682496&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/josh-lawrence/409397527?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/east-of-the-village/6801682311?i=6801682496&uo=4",
+    "collectionName": "Philly Twisted",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2026-09-18T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:48",
+   "title": "Look Up",
+   "artist": "Monty Alexander",
+   "album": "A Jamarican In Paris",
+   "stationArt": null,
+   "rawKey": "monty alexander|look up",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/4c/65/e6/4c65e69e-69e6-7472-dfbb-8be2b3d0040d/196626151919.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/look-up-feat-lynn-seaton-duffy-jackson-live/1604200061?i=1604200066&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/monty-alexander/2987018?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/look-up-feat-lynn-seaton-duffy-jackson-live/1604200061?i=1604200066&uo=4",
+    "collectionName": "Live at the Cully Select Jazz Festival 1991 (Live) [feat. Lynn Seaton & Duffy Jackson]",
+    "primaryGenreName": "Contemporary Jazz",
+    "releaseDate": "1991-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:46",
+   "title": "Cloeset To The Sun",
+   "artist": "Abraham Burton",
+   "album": "Closest To The Sun",
+   "stationArt": "http://img.liveradiolog.com/s/37967.jpg",
+   "rawKey": "abraham burton|cloeset to the sun",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/32/ea/01/32ea012d-5f09-756b-5bd4-2e48f1c45fda/TI68512_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/laura/1363888528?i=1363888540&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/abraham-burton-quartet/1363888536?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/laura/1363888528?i=1363888540&uo=4",
+    "collectionName": "The Enja Heritage Collection: Closest To the Sun",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1994-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:46",
+   "title": "Cloeset To The Sun",
+   "artist": "Abraham Burton",
+   "album": "Closest To The Sun",
+   "stationArt": "http://img.liveradiolog.com/s/47575.jpg",
+   "rawKey": "abraham burton|cloeset to the sun",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/32/ea/01/32ea012d-5f09-756b-5bd4-2e48f1c45fda/TI68512_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/laura/1363888528?i=1363888540&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/abraham-burton-quartet/1363888536?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/laura/1363888528?i=1363888540&uo=4",
+    "collectionName": "The Enja Heritage Collection: Closest To the Sun",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1994-01-01T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:30",
+   "title": "Roll With It",
+   "artist": "Joey DeFrancesco",
+   "album": "Live At The Keystone Corner",
+   "stationArt": null,
+   "rawKey": "joey defrancesco|roll with it",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/b0/67/10b0673f-6619-4da6-2119-0279d433e280/118139.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/roll-with-it/1850053789?i=1850054193&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/joey-defrancesco/124091?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/roll-with-it/1850053789?i=1850054193&uo=4",
+    "collectionName": "More Music",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2021-09-03T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:29",
+   "title": "Relaxin' In Dix Hills",
+   "artist": "Jim Snidero",
+   "album": "House Of Trane",
+   "stationArt": null,
+   "rawKey": "jim snidero|relaxin' in dix hills",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/8d/90/e48d90ff-c052-a833-7319-cdf1f2c9eb66/633842223728_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/relaxin-in-dix-hills/6805981144?i=6805981521&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/jim-snidero/218375938?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/relaxin-in-dix-hills/6805981144?i=6805981521&uo=4",
+    "collectionName": "House of Trane",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2026-10-30T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:17",
+   "title": "You're Getting To Be A Habit Me",
+   "artist": "Laura Dickinson",
+   "album": "One For My Baby",
+   "stationArt": "http://img.liveradiolog.com/s/37571.jpg",
+   "rawKey": "laura dickinson|you're getting to be a habit me",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/17/76/2b/17762b03-3df1-e429-4251-3639f9e3d1fd/859713650190_cover.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/youre-getting-to-be-a-habit-with-me/940148822?i=940148837&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/laura-dickinson/213535041?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/youre-getting-to-be-a-habit-with-me/940148822?i=940148837&uo=4",
+    "collectionName": "One for My Baby - To Frank Sinatra with Love",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "2014-12-12T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:16",
+   "title": "Swing Low Sweet Cadillac",
+   "artist": "Dizzy Gillespie",
+   "album": "Swing Low Sweet Cadillac",
+   "stationArt": null,
+   "rawKey": "dizzy gillespie|swing low sweet cadillac",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/f7/c7/73/f7c77334-5565-ab2c-7538-703ebaf69bb2/00888072082380.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/swing-low-sweet-cadillac/1446654271?i=1446654739&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/dizzy-gillespie/56268?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/swing-low-sweet-cadillac/1446654271?i=1446654739&uo=4",
+    "collectionName": "The Champ",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1956-08-22T12:00:00Z"
+   }
+  },
+  {
+   "local": "2026-12-11T10:12",
+   "title": "Swingle Jingle",
+   "artist": "Lionel Hampton",
+   "album": "Yule B Swingin'",
+   "stationArt": null,
+   "rawKey": "lionel hampton|swingle jingle",
+   "apple": {
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/fc/f7/90/fcf7909a-9c68-cf7e-2cdf-0a13c39cee8a/00602465445428.rgb.jpg/100x100bb.jpg",
+    "trackViewUrl": "https://music.apple.com/us/album/swingle-jingle/1443922128?i=1443922141&uo=4",
+    "artistViewUrl": "https://music.apple.com/us/artist/lionel-hampton-his-just-jazz-all-stars/1455521754?uo=4",
+    "collectionViewUrl": "https://music.apple.com/us/album/swingle-jingle/1443922128?i=1443922141&uo=4",
+    "collectionName": "You Better Know It!!!",
+    "primaryGenreName": "Jazz",
+    "releaseDate": "1964-01-01T12:00:00Z"
+   }
+  }
+ ]
+}
