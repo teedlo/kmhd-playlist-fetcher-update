@@ -27,14 +27,14 @@ jobs:
           node-version: 22
       - run: node --test scripts/build-station-ksds.test.js
       - run: node scripts/build-station-ksds.js
-      - run: node scripts/ksds-preview.js stations/ksds/latest.json ksds-preview.html
+      - run: node scripts/ksds-preview.js stations/ksds/latest.json stations/ksds/preview.html
       - uses: actions/upload-artifact@v4
         with:
           name: ksds-preview
-          path: ksds-preview.html
+          path: stations/ksds/preview.html
       - name: Commit data to the test branch
         run: |
           git config user.name teedlo
           git config user.email 213245817+teedlo@users.noreply.github.com
-          git add stations/ksds/latest.json
-          git diff --cached --quiet || { git commit -m "KSDS test: refresh latest.json"; git push origin HEAD:ksds-test; }
+          git add stations/ksds/latest.json stations/ksds/preview.html
+          git diff --cached --quiet || { git commit -m "KSDS test: refresh data and preview"; git push origin HEAD:ksds-test; }
