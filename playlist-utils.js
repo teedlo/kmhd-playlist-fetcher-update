@@ -511,7 +511,8 @@
     }
 
     // The panel body for one relations/NN.json entry: up to three short
-    // lists, each song an Apple Music search link, plus a MusicBrainz credit.
+    // lists, each song with the same link chips as a track row (Apple Music,
+    // YouTube, Tidal, Vinyl, CD, Wikipedia), plus a MusicBrainz credit.
     function fillRelationsPanel(doc, panel, entry) {
         if (!entry) { panel.textContent = 'Nothing found.'; return; }
         const groups = [
@@ -534,19 +535,22 @@
             const ul = doc.createElement('ul');
             list.forEach(ref => {
                 const li = doc.createElement('li');
-                const a = doc.createElement('a');
-                a.href = searchLinks(ref).appleMusic;
-                a.target = '_blank';
-                a.rel = 'noopener';
+                const name = doc.createElement('div');
+                name.className = 'rel-name';
                 const t = doc.createElement('span');
                 t.className = 'rel-title';
                 t.textContent = ref.title;
                 const by = doc.createElement('span');
                 by.className = 'rel-artist';
                 by.textContent = ref.artist;
-                a.appendChild(t);
-                a.appendChild(by);
-                li.appendChild(a);
+                name.appendChild(t);
+                name.appendChild(by);
+                li.appendChild(name);
+                // Same chips as a main track row (listen, buy, read), so a
+                // sampled song is as easy to find or buy as the one on air.
+                const chips = renderTrackLinks(doc, searchLinks(ref));
+                chips.classList.add('rel-links');
+                li.appendChild(chips);
                 ul.appendChild(li);
             });
             section.appendChild(ul);

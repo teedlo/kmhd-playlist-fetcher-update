@@ -122,23 +122,31 @@
    ol.leaderboard li is a flex row with its own padding and border). */
 .relations-panel ul li {
     display: block;
-    padding: 0;
+    padding: 8px 0 2px;
     border: 0;
 }
-.relations-panel li a {
+.relations-panel ul li + li {
+    border-top: 1px solid var(--border);
+}
+.relations-panel .rel-name {
     display: flex;
     flex-wrap: wrap;
     gap: 0 8px;
-    padding: 6px 0;
-    color: var(--fg);
-    text-decoration: none;
 }
-.relations-panel li + li a {
-    border-top: 1px solid var(--border);
+/* Smaller chips inside the panel; always one swipeable row. */
+.relations-panel .track-links.rel-links {
+    margin-top: 4px;
+    font-size: 0.8em;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
-.relations-panel li a:hover .rel-title,
-.relations-panel li a:focus-visible .rel-title {
-    text-decoration: underline;
+.relations-panel .track-links.rel-links::-webkit-scrollbar {
+    display: none;
+}
+.relations-panel .track-links.rel-links a {
+    min-height: 32px;
+    padding: 0 10px;
 }
 .relations-panel .rel-artist {
     color: var(--muted);
