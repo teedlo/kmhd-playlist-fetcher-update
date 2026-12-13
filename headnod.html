@@ -295,7 +295,7 @@
             table.tracks td { padding: 10px 4px; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261213">
+    <link rel="stylesheet" href="track-rows.css?v=20261213b">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -354,7 +354,7 @@
 <!-- Cache-busting query param: bump whenever these files change (see the
      same note in index.html — a stale cached copy silently breaks any
      function the old copy doesn't have yet). -->
-<script src="playlist-utils.js?v=20261213"></script>
+<script src="playlist-utils.js?v=20261213b"></script>
 <script src="shows-schedule.js?v=20260914"></script>
 <script>
     // ------------------------------------------------------------------
@@ -906,6 +906,8 @@
             // one swipeable row on a phone, wrapping on wider screens.
             const linksRow = PlaylistUtils.renderTrackLinks(document, links);
             detailsCell.appendChild(linksRow);
+            // "Samples" chip + panel, when MusicBrainz knows any (relations/).
+            PlaylistUtils.attachRelations(document, linksRow, { title, artist });
         }
 
         row.appendChild(detailsCell);

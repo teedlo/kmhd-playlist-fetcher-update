@@ -127,19 +127,6 @@
         .entry-name { flex: 1; min-width: 0; }
         .entry-name .primary { font-weight: bold; }
         .entry-name .secondary { color: var(--muted); font-size: 0.9em; }
-        .related { margin-top: 4px; }
-        .related-toggle {
-            background: none; border: none; padding: 0; cursor: pointer;
-            color: var(--link); font-size: 0.85em; font-family: inherit;
-        }
-        .related-details { margin-top: 6px; }
-        .related-group-label {
-            font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em;
-            color: var(--muted); margin: 8px 0 2px;
-        }
-        .related-group-label:first-child { margin-top: 0; }
-        .related-details ul { list-style: none; margin: 0; padding: 0; }
-        .related-details li { font-size: 0.9em; padding: 2px 0; }
         .entry-count {
             color: var(--muted);
             font-size: 0.9em;
@@ -169,6 +156,7 @@
             .bar-label { width: 5.5em; }
         }
     </style>
+    <link rel="stylesheet" href="track-rows.css?v=20261213b">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -243,7 +231,7 @@
      the same note in index.html, headnod.html and headnod-tracklist.html —
      a stale cached copy silently breaks any function the old copy doesn't
      have yet). -->
-<script src="playlist-utils.js?v=20261212"></script>
+<script src="playlist-utils.js?v=20261213b"></script>
 <script>
     // ------------------------------------------------------------------
     // Leaderboards and breakdowns computed from headnod-tracks.json — the
@@ -285,12 +273,6 @@
             return !PlaylistUtils.isStationLegalId(title);
         });
 
-        // Apple Music link per track, keyed the same way relations.json is
-        // (PlaylistUtils.enrichKey, not the normArtist+title key below) —
-        // this is what resolves a related-track reference (from
-        // relations.json) to an exact link when we've played it ourselves.
-        const trackUrlByKey = new Map();
-
         musicEntries.forEach(item => {
             const { title, artist, album } = PlaylistUtils.mapItemFields(item);
             const normArtist = PlaylistUtils.normalizeArtistKey(artist);
@@ -308,8 +290,6 @@
                     if (!trec.url) trec.url = (info && info.trackViewUrl) || null;
                     trackCounts.set(key, trec);
 
-                    const ekey = PlaylistUtils.enrichKey({ artist, title });
-                    if (!trackUrlByKey.has(ekey) && info && info.trackViewUrl) trackUrlByKey.set(ekey, info.trackViewUrl);
                 }
                 if (album) {
                     const key = normArtist + '|' + album.trim().toLowerCase();
@@ -344,65 +324,18 @@
             genres: topOf(new Map(Array.from(genreCounts, ([label, count]) => [label, { label, count }]))),
             genreKnown, genreUnknown,
             decades: Array.from(decadeCounts.entries()).map(([decade, count]) => ({ decade, count })).sort((a, b) => a.decade - b.decade),
-            yearKnown, yearUnknown,
-            trackUrlByKey
+            yearKnown, yearUnknown
         };
     }
 
-    // Resolves one relations.json reference ({artist, title, mbid}) to an
-    // Apple Music link: our own exact match if we've played that track
-    // ourselves (trackUrlByKey), otherwise the same graceful search-link
-    // fallback used everywhere else in this codebase.
-    function relatedTrackUrl(ref, trackUrlByKey) {
-        return trackUrlByKey.get(PlaylistUtils.enrichKey(ref)) || PlaylistUtils.searchLinks(ref).appleMusic;
-    }
-
-    // Builds the "Samples" / "Sampled in" / "Other versions" toggle for one
-    // leaderboard track, or null when relations.json has nothing for it.
-    function relatedSection(relEntry, trackUrlByKey) {
-        if (!relEntry) return null;
-        const groups = [
-            ['Samples', relEntry.samples],
-            ['Sampled in', relEntry.sampledBy],
-            ['Other versions', relEntry.otherVersions]
-        ].filter(([, list]) => list && list.length);
-        if (!groups.length) return null;
-
-        const wrap = document.createElement('div');
-        wrap.className = 'related';
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'related-toggle';
-        const count = groups.reduce((n, [, list]) => n + list.length, 0);
-        toggle.textContent = `▸ Related (${count})`;
-        const details = document.createElement('div');
-        details.className = 'related-details';
-        details.hidden = true;
-        groups.forEach(([label, list]) => {
-            const h = document.createElement('div');
-            h.className = 'related-group-label';
-            h.textContent = label;
-            details.appendChild(h);
-            const ul = document.createElement('ul');
-            list.slice(0, 5).forEach(ref => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = relatedTrackUrl(ref, trackUrlByKey);
-                a.target = '_blank';
-                a.rel = 'noopener';
-                a.textContent = `${ref.title} by ${ref.artist}`;
-                li.appendChild(a);
-                ul.appendChild(li);
-            });
-            details.appendChild(ul);
-        });
-        toggle.addEventListener('click', () => {
-            details.hidden = !details.hidden;
-            toggle.textContent = `${details.hidden ? '▸' : '▾'} Related (${count})`;
-        });
-        wrap.appendChild(toggle);
-        wrap.appendChild(details);
-        return wrap;
+    // The Samples chip + panel for one leaderboard track: the same one every
+    // track row on the other pages gets (PlaylistUtils.attachRelations,
+    // data from relations/). The chip only appears when there's data.
+    function relatedSection(track) {
+        const row = document.createElement('div');
+        row.className = 'track-links';
+        PlaylistUtils.attachRelations(document, row, track);
+        return row;
     }
 
     // ---------------- rendering ----------------
@@ -493,13 +426,14 @@
         });
     }
 
-    // True when relations.json has an actual sample relationship for this
-    // track (it samples something, or something samples it) — deliberately
-    // excludes otherVersions, which is cover/alternate-recording data, not
-    // sampling.
+    // True when relations/index.json has an actual sample relationship for
+    // this track (it samples something, or something samples it) —
+    // deliberately excludes other versions, which is cover/alternate-
+    // recording data, not sampling. Index values are [samples, sampledBy,
+    // otherVersions] counts.
     function trackHasSampleData(track, relations) {
-        const rel = (relations || {})[PlaylistUtils.enrichKey(track)];
-        return !!(rel && (rel.samples.length || rel.sampledBy.length));
+        const counts = (relations || {})[PlaylistUtils.enrichKey(track)];
+        return !!(counts && (counts[0] || counts[1]));
     }
 
     function renderStats(stats, relations) {
@@ -516,7 +450,7 @@
             samplesOnly ? stats.tracks.filter(t => trackHasSampleData(t, relations)) : stats.tracks,
             t => nameCell(
                 t.title, `by ${t.artist}`, t.url || PlaylistUtils.searchLinks(t).appleMusic,
-                relatedSection((relations || {})[PlaylistUtils.enrichKey(t)], stats.trackUrlByKey)
+                relatedSection(t)
             )
         );
         renderTopTracks(false);
@@ -583,17 +517,14 @@
                 if (!r.ok) throw new Error(`headnod-tracks.json responded ${r.status}`);
                 return r.json();
             }),
-            // relations.json (samples/sampled-in/other-versions, from
-            // scripts/build-relations.js) is optional — the page must
-            // still work before the first backfill run has landed, or if
-            // the fetch fails for any other reason.
-            fetch('relations.json')
-                .then(r => r.ok ? r.json() : { tracks: {} })
-                .catch(() => ({ tracks: {} }))
+            // relations/index.json (which tracks have samples/versions, from
+            // scripts/build-relations.js) is optional — loadRelationsIndex
+            // resolves to {} if it's missing or the fetch fails.
+            PlaylistUtils.loadRelationsIndex()
         ])
             .then(([data, relationsData]) => {
                 const allEntries = data.tracks || [];
-                const relations = relationsData.tracks || {};
+                const relations = relationsData || {};
                 document.getElementById('loading').style.display = 'none';
                 if (allEntries.length === 0) {
                     const err = document.getElementById('error');

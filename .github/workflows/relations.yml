@@ -1,6 +1,9 @@
 name: Update sample/cover relations
 
-# Builds relations.json: for every unique Headnod track, what it samples,
+# Builds relations.json (the full cache, not served) and relations/ (what
+# the pages load: index.json + 64 detail shards): for every unique Headnod
+# track, and every track in enrich/ (the daily playlist, newest day first),
+# what it samples,
 # what samples it, and other recordings of the same underlying work (a
 # heuristic "cover versions" cluster), looked up from MusicBrainz — see
 # scripts/build-relations.js for why MusicBrainz (free, no auth, CC0 core
@@ -70,7 +73,7 @@ jobs:
       - name: Commit any changes
         id: commit
         run: |
-          git add relations.json
+          git add relations.json relations
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"

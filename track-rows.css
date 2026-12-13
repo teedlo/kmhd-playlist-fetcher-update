@@ -70,6 +70,86 @@
     font-size: 0.85em;
 }
 
+/* "Samples" chip (PlaylistUtils.attachRelations): a <button>, not a link,
+   since it opens a panel in place. Same chip shape as the links; outlined
+   in the link color so it reads as "opens something here". */
+.track-links button.relations-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 4px 0;
+    padding: 0 12px;
+    border: 1px solid var(--link);
+    border-radius: 18px;
+    background: none;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.track-links button.relations-chip[aria-expanded="true"] {
+    background: var(--badge-bg);
+}
+
+/* The panel it opens, right under the chip row. */
+.relations-panel {
+    margin: 4px 0 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9em;
+}
+.relations-panel section + section {
+    margin-top: 10px;
+}
+.relations-panel h4 {
+    margin: 0 0 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.relations-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/* Reset list-item styles a host page may set on every li (headnod-stats'
+   ol.leaderboard li is a flex row with its own padding and border). */
+.relations-panel ul li {
+    display: block;
+    padding: 0;
+    border: 0;
+}
+.relations-panel li a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 6px 0;
+    color: var(--fg);
+    text-decoration: none;
+}
+.relations-panel li + li a {
+    border-top: 1px solid var(--border);
+}
+.relations-panel li a:hover .rel-title,
+.relations-panel li a:focus-visible .rel-title {
+    text-decoration: underline;
+}
+.relations-panel .rel-artist {
+    color: var(--muted);
+}
+.relations-panel .rel-source {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.85em;
+    color: var(--muted);
+}
+
 @media (max-width: 600px) {
     #playlistTable, #playlistTable > tbody,
     table.tracks, table.tracks > tbody {
@@ -155,5 +235,9 @@
     }
     tr.track-row .track-links::-webkit-scrollbar {
         display: none;
+    }
+    tr.track-row .column-details > .relations-panel {
+        grid-column: 1 / -1;
+        margin-right: 12px;
     }
 }
