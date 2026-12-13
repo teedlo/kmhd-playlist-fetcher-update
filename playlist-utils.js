@@ -322,9 +322,69 @@
         return IMAGE_HOSTS.some(h => host === h || host.endsWith('.' + h)) ? u.href : null;
     }
 
+    // The row of link "chips" under each track (Apple Music, YouTube, ...),
+    // in display order. Pure data: label, an optional muted sub-label (the
+    // store behind Vinyl/CD), a 24x24 stroke-icon path, and the className /
+    // tooltip the pages rely on (applyEnrichment finds the Apple Music chip
+    // by .apple-music-link to swap in the exact track URL). Links that
+    // searchLinks() couldn't build (null) are left out.
+    const LINK_ICONS = {
+        apple: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+        video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+        tidal: 'M3 9l3 3 3-3 3 3 3-3 3 3 3-3M9 15l3 3 3-3',
+        disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+        book: 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'
+    };
+    function trackLinkChips(links) {
+        const l = links || {};
+        return [
+            { url: l.appleMusic, label: 'Apple Music', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
+            { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
+            { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
+            { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
+            { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
+            { url: l.wiki, label: 'Wikipedia', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
+        ].filter(c => c.url);
+    }
+
+    // Builds the chip row for trackLinkChips(links) as a <div class="track-links">.
+    // The one helper here that makes elements: it takes the document as an
+    // argument (never the global), so it still loads fine in Node.
+    function renderTrackLinks(doc, links) {
+        const SVG = 'http://www.w3.org/2000/svg';
+        const row = doc.createElement('div');
+        row.className = 'track-links';
+        for (const c of trackLinkChips(links)) {
+            const a = doc.createElement('a');
+            a.href = c.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            if (c.className) a.className = c.className;
+            if (c.title) a.title = c.title;
+            const svg = doc.createElementNS(SVG, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('aria-hidden', 'true');
+            const path = doc.createElementNS(SVG, 'path');
+            path.setAttribute('d', c.icon);
+            svg.appendChild(path);
+            a.appendChild(svg);
+            const label = doc.createElement('span');
+            label.textContent = c.label;
+            a.appendChild(label);
+            if (c.sub) {
+                const sub = doc.createElement('span');
+                sub.className = 'chip-sub';
+                sub.textContent = c.sub;
+                a.appendChild(sub);
+            }
+            row.appendChild(a);
+        }
+        return row;
+    }
+
     return {
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks
     };
 }));
