@@ -361,3 +361,17 @@ a.top-back {
     white-space: nowrap;
 }
 a.top-back:hover, a.top-back:focus-visible { text-decoration: underline; }
+
+/* Playlist page: the show a track aired on, under its time. */
+td.start-time a.row-show {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8em;
+    line-height: 1.25;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: normal;
+    white-space: normal;
+}
+td.start-time a.row-show:hover,
+td.start-time a.row-show:focus-visible { text-decoration: underline; }
