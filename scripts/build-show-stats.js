@@ -119,8 +119,10 @@ function computeShowStats(show, days, known) {
     const airDates = [];
 
     days.forEach(day => {
-        const daySlots = slots.get(weekdayOf(day.date));
-        if (!daySlots) return;
+        // A slot's optional `since` (shows-schedule.js) drops days before
+        // the show is known to have been in it.
+        const daySlots = (slots.get(weekdayOf(day.date)) || []).filter(s => !s.since || day.date >= s.since);
+        if (!daySlots.length) return;
         let any = false;
         day.plays.forEach(([time, artist, title, album, kmhdYear]) => {
             const fake = { start: { local: `${day.date}T${time}:00` } };

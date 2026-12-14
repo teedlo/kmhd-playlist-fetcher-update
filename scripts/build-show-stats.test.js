@@ -64,3 +64,19 @@ test('showSlug', () => {
     assert.strictEqual(KmhdShows.showSlug("Steppin' Out"), 'steppin-out');
     assert.strictEqual(KmhdShows.showSlug('Allen "The Ambassador"'), 'allen-the-ambassador');
 });
+
+test('a slot ignores days before its since date', () => {
+    const show = { name: 'X', host: null, slots: [{ weekday: 6, start: '22:00', end: '24:00', since: '2026-12-12' }] };
+    const days = [
+        { date: '2026-12-05', plays: [['22:00', 'Old', 'Before', '', null]] },
+        { date: '2026-12-12', plays: [['22:00', 'New', 'After', '', null]] }
+    ];
+    const s = S.computeShowStats(show, days, new Map());
+    assert.strictEqual(s.total, 1);
+    assert.strictEqual(s.firstDate, '2026-12-12');
+});
+
+test('uniqueShows carries since through to slots', () => {
+    const drop = KmhdShows.uniqueShows().find(s => s.name === 'The Drop Shop');
+    assert.ok(drop.slots.every(sl => /^\d{4}-\d{2}-\d{2}$/.test(sl.since)));
+});
