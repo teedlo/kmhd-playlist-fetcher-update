@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const PlaylistUtils = require('../playlist-utils.js');
 const buildEnrich = require('./build-enrich.js');
-const { vote, withId } = require('./build-show-stats.js');
+const { vote, withId, addDecadeTrack, decadeFile } = require('./build-show-stats.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const PLAYS_DIR = path.join(ROOT, 'plays');
@@ -58,7 +58,8 @@ function bump(map, key, make) {
 // days: [{date, plays}] in date order, all inside one period. seriesKey
 // buckets the "plays over time" chart: by month for a year, by day for a
 // month. known: Map enrichKey -> compact enrich entry.
-function computePeriodStats(period, days, known, seriesKey) {
+function computePeriodStats(period, days, known, seriesKey, extras) {
+    const byDecade = new Map();
     const artists = new Map(), tracks = new Map(), albums = new Map();
     const genres = new Map(), decades = new Map(), series = new Map();
     let total = 0, genreKnown = 0, yearKnown = 0;
@@ -93,11 +94,13 @@ function computePeriodStats(period, days, known, seriesKey) {
                 const decade = Math.floor(year / 10) * 10;
                 decades.set(decade, (decades.get(decade) || 0) + 1);
                 yearKnown++;
+                if (a && title) addDecadeTrack(byDecade, decade, a + '|' + title.toLowerCase(), title, artist, year, info);
             }
         });
         if (any) dates.push(day.date);
     });
 
+    if (extras) extras.decadeTracks = decadeFile(byDecade);
     const top = (map, n) => Array.from(map.values())
         .sort((x, y) => y.count - x.count || String(x.label || x.title || x.album).localeCompare(String(y.label || y.title || y.album)))
         .slice(0, n);
@@ -135,9 +138,10 @@ function buildAll(days, known) {
     const out = [];
     groupPeriods(days).forEach((periodDays, period) => {
         const isYear = period.length === 4;
+        const extras = {};
         const stats = computePeriodStats(period, periodDays, known,
-            isYear ? d => d.slice(0, 7) : d => d);
-        if (stats.total) out.push(stats);
+            isYear ? d => d.slice(0, 7) : d => d, extras);
+        if (stats.total) out.push(Object.defineProperty(stats, 'decadeTracks', { value: extras.decadeTracks, enumerable: false }));
     });
     out.sort((x, y) => (x.period.length - y.period.length) || (x.period < y.period ? 1 : -1));
     const index = {
@@ -155,7 +159,10 @@ function main(argv) {
     if (!dryRun) fs.mkdirSync(OUT_DIR, { recursive: true });
     stats.forEach(s => {
         console.log(`${s.period}: ${s.total} plays, ${s.uniqueArtists} artists, ${s.days} day(s)`);
-        if (!dryRun) fs.writeFileSync(path.join(OUT_DIR, `${s.period}.json`), JSON.stringify(s) + '\n');
+        if (dryRun) return;
+        fs.writeFileSync(path.join(OUT_DIR, `${s.period}.json`), JSON.stringify(s) + '\n');
+        fs.mkdirSync(path.join(OUT_DIR, 'decades'), { recursive: true });
+        fs.writeFileSync(path.join(OUT_DIR, 'decades', `${s.period}.json`), JSON.stringify(s.decadeTracks) + '\n');
     });
     if (!dryRun) fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index) + '\n');
     return 0;
