@@ -156,6 +156,9 @@
             tidal: artistTitle
                 ? `https://listen.tidal.com/search?q=${encodeURIComponent(artistTitle)}`
                 : null,
+            spotify: artistTitle
+                ? `https://open.spotify.com/search/${encodeURIComponent(artistTitle)}`
+                : null,
             ebayVinyl: ebaySearch(176985),
             ebayCd: ebaySearch(176984),
             wiki: artist
@@ -349,6 +352,7 @@
         video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
         tidal: 'M3 9l3 3 3-3 3 3 3-3 3 3 3-3M9 15l3 3 3-3',
         disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+        spotify: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7 9.5c3.5-1 7-.6 10 1M7.5 12.5c3-.8 6-.4 8.5 1M8 15.5c2.5-.6 4.8-.3 6.8.8',
         book: 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'
     };
     function trackLinkChips(links) {
@@ -359,6 +363,7 @@
             { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
             { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
             { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
+            { url: l.spotify, label: 'Spotify', icon: LINK_ICONS.spotify, title: 'Search Spotify' },
             { url: l.wiki, label: 'Wikipedia', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
         ].filter(c => c.url);
     }
@@ -682,6 +687,7 @@
                 : (e.r ? artistUrlFor(e.r, artist) : null),
             youtube: q ? `https://www.youtube.com/results?search_query=${encodeURIComponent(kind === 'album' ? q : q + ' live')}` : null,
             tidal: q ? `https://listen.tidal.com/search?q=${encodeURIComponent(q)}` : null,
+            spotify: q ? `https://open.spotify.com/search/${encodeURIComponent(q)}` : null,
             ebayVinyl: base.ebayVinyl,
             ebayCd: base.ebayCd,
             wiki: base.wiki
