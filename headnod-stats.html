@@ -156,7 +156,7 @@
             .bar-label { width: 5.5em; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214g">
+    <link rel="stylesheet" href="track-rows.css?v=20261214k">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -164,6 +164,10 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="400bbf90-f5a1-455c-bb64-2a2d92e345de" data-domains="playlist.teedlo.com"></script>
 </head>
 <body>
+    <!-- Top-right corner, above the heading. -->
+    <div class="top-bar">
+        <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </div>
 <div class="wrap">
 
     <header class="page">
@@ -173,7 +177,6 @@
         <nav class="page">
             <a class="back-link" href="headnod-tracklist.html">&larr; Every Headnod Track</a>
             <a class="back-link" href="headnod.html">The Headnod Show</a>
-            <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
         </nav>
     </header>
 
