@@ -510,6 +510,71 @@
         if (apple) apple.after(btn); else linksRow.prepend(btn);
     }
 
+    // Live iTunes lookup for a song the build hasn't covered yet: JSONP
+    // (works regardless of CORS), one at a time, 3 s apart (Apple asks for at
+    // most ~20 calls a minute). Resolves {t, c} or null.
+    const itunesQueue = [];
+    let itunesBusy = false;
+    let itunesSeq = 0;
+    function itunesIds(doc, meta) {
+        return new Promise(resolve => {
+            itunesQueue.push({ meta, resolve });
+            pumpItunes(doc);
+        });
+    }
+    function pumpItunes(doc) {
+        if (itunesBusy || !itunesQueue.length) return;
+        itunesBusy = true;
+        const { meta, resolve } = itunesQueue.shift();
+        const win = doc.defaultView;
+        const cb = `kmhdRelItunes${++itunesSeq}`;
+        const script = doc.createElement('script');
+        let finished = false;
+        const finish = ids => {
+            if (finished) return;
+            finished = true;
+            delete win[cb];
+            script.remove();
+            resolve(ids);
+            setTimeout(() => { itunesBusy = false; pumpItunes(doc); }, 3000);
+        };
+        win[cb] = data => {
+            const r = data && data.results && data.results[0];
+            const c = r ? compactEntry({ trackViewUrl: r.trackViewUrl }) : null;
+            finish(c && c.t && c.c ? { t: c.t, c: c.c } : null);
+        };
+        script.onerror = () => finish(null);
+        setTimeout(() => finish(null), 10000);
+        const term = `${meta.artist} ${meta.title}`;
+        script.src = `https://itunes.apple.com/search?media=music&entity=song&limit=1&country=US&term=${encodeURIComponent(term)}&callback=${cb}`;
+        doc.head.appendChild(script);
+    }
+
+    // An Apple Music chip with no exact link yet: shows "…" while iTunes is
+    // asked, then becomes the exact track link, or a plain (unlinked)
+    // "Not on Apple Music" label. Clicking before it resolves does nothing.
+    function resolveAppleChip(doc, chip, ref) {
+        if (!chip) return;
+        chip.removeAttribute('href');
+        chip.setAttribute('aria-disabled', 'true');
+        const sub = doc.createElement('span');
+        sub.className = 'chip-sub';
+        sub.textContent = '…';
+        chip.appendChild(sub);
+        itunesIds(doc, ref).then(ids => {
+            chip.removeAttribute('aria-disabled');
+            if (ids) {
+                chip.href = trackUrlFor(ids);
+                chip.title = 'Open in Apple Music';
+                sub.remove();
+            } else {
+                chip.classList.add('chip-unavailable');
+                chip.title = 'No match on Apple Music';
+                sub.textContent = 'not found';
+            }
+        });
+    }
+
     // The panel body for one relations/NN.json entry: up to three short
     // lists, each song with the same link chips as a track row (Apple Music,
     // YouTube, Tidal, Vinyl, CD, Wikipedia), plus a MusicBrainz credit.
@@ -548,7 +613,15 @@
                 li.appendChild(name);
                 // Same chips as a main track row (listen, buy, read), so a
                 // sampled song is as easy to find or buy as the one on air.
-                const chips = renderTrackLinks(doc, searchLinks(ref));
+                const links = searchLinks(ref);
+                // Never a music.apple.com search URL here: those can hang
+                // the Apple Music desktop app (black window, needs a
+                // restart). Exact track link when the build found one
+                // (ref.t/ref.c); otherwise the chip asks iTunes itself.
+                const exact = ref.t && ref.c;
+                links.appleMusic = exact ? trackUrlFor(ref) : '#';
+                const chips = renderTrackLinks(doc, links);
+                if (!exact) resolveAppleChip(doc, chips.querySelector('.apple-music-link'), ref);
                 chips.classList.add('rel-links');
                 li.appendChild(chips);
                 ul.appendChild(li);

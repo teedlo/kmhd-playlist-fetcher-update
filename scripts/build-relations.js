@@ -28,6 +28,15 @@
 // Order: new Headnod tracks, then albums for every related song already
 // known, then daily-playlist tracks (each followed by its own albums).
 //
+// Exact Apple Music links: a music.apple.com *search* URL can hang the
+// Apple Music desktop app (it opens the app, shows a black window, and
+// needs a restart), so every related song gets its own track link instead.
+// First from enrich/ (any song KMHD itself has played), otherwise one
+// iTunes Search call (same query as build-enrich.js, one per 3.5 s, run
+// alongside the MusicBrainz work since it's a different host). Cached in
+// itunes-refs.json by track key: {t, c} ids, or null = no match. The panel
+// shows no Apple Music chip for a song with no exact link.
+//
 // Every run also writes the relations/ directory, which is what the pages
 // load (relations.json is the full build cache and is not served):
 //   relations/index.json  every track with at least one relation, mapped to
@@ -68,6 +77,12 @@
 //   --out PATH          output file (default relations.json)
 //   --lite-dir PATH     page-facing output directory (default relations/)
 //   --albums PATH       album-name cache (default albums.json)
+//   --itunes-refs PATH  exact Apple Music link cache (default itunes-refs.json)
+//   --itunes-max N      at most N iTunes calls this run (default: until the
+//                        time budget runs out)
+//   --itunes-interval-ms N  gap between iTunes calls (default 3500; iTunes
+//                        answers 403 for minutes after a burst)
+//   --no-itunes         skip iTunes lookups this run
 //   --dry-run           build and report, but write nothing
 //
 // No dependencies; Node 18+ (global fetch). Run from anywhere: paths are
@@ -84,12 +99,14 @@
 const fs = require('fs');
 const path = require('path');
 const PlaylistUtils = require('../playlist-utils.js');
+const Enrich = require('./build-enrich.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_SOURCE = path.join(ROOT, 'headnod-tracks.json');
 const DEFAULT_OUT = path.join(ROOT, 'relations.json');
 const DEFAULT_ENRICH_DIR = path.join(ROOT, 'enrich');
 const DEFAULT_ALBUMS = path.join(ROOT, 'albums.json');
+const DEFAULT_ITUNES_REFS = path.join(ROOT, 'itunes-refs.json');
 const DEFAULT_LITE_DIR = path.join(ROOT, 'relations');
 // "Other versions" kept per track in the relations/ shards. A standard can
 // have hundreds (985 for one), and the page only lists a handful anyway.
@@ -134,6 +151,10 @@ function parseArgs(argv) {
             case '--enrich-dir': opts.enrichDir = args.shift(); break;
             case '--no-enrich': opts.noEnrich = true; break;
             case '--albums': opts.albums = args.shift(); break;
+            case '--itunes-refs': opts.itunesRefs = args.shift(); break;
+            case '--itunes-max': opts.itunesMax = num(a); break;
+            case '--itunes-interval-ms': opts.itunesIntervalMs = num(a); break;
+            case '--no-itunes': opts.noItunes = true; break;
             case '--dry-run': opts.dryRun = true; break;
             case '--help': case '-h': opts.help = true; break;
             default: throw new Error(`Unknown option: ${a}`);
@@ -263,6 +284,55 @@ function loadAlbums(file) {
     } catch (e) {
         return {};
     }
+}
+
+// ---------------- exact Apple Music links for related songs ----------------
+
+function loadItunesRefs(file) {
+    try {
+        const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return (data && data.tracks && typeof data.tracks === 'object') ? data.tracks : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+// {t, c} (Apple Music track and album ids) from any enrich/ or iTunes
+// entry, verbose or compact, or null when it has no track link.
+function appleIds(entry) {
+    const c = PlaylistUtils.compactEntry(entry);
+    return c && c.t && c.c ? { t: c.t, c: c.c } : null;
+}
+
+// Fills cache[key] from enrich/ for every wanted key KMHD has played with a
+// known Apple Music match. Returns how many it filled.
+function seedItunesRefsFromEnrich(dir, wanted, cache) {
+    let filled = 0;
+    let files;
+    try {
+        files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
+    } catch (e) {
+        return 0;
+    }
+    for (const f of files) {
+        let data;
+        try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
+        for (const [key, entry] of Object.entries((data && data.tracks) || {})) {
+            if (!wanted.has(key) || cache[key]) continue;
+            const ids = entry ? appleIds(entry) : null;
+            if (ids) { cache[key] = ids; filled++; }
+        }
+    }
+    return filled;
+}
+
+const ITUNES_REFS_NOTE = 'Built by scripts/build-relations.js: exact Apple Music ids for songs shown in the Samples panel (t: track id, c: album id; link is music.apple.com/us/album/id<c>?i=<t>), from enrich/ or iTunes Search. null = no match. Keyed "artist|title" (lowercased). Do not edit by hand.';
+
+function writeItunesRefsFile(file, cache) {
+    const lines = Object.keys(cache).sort().map(k => `    ${JSON.stringify(k)}: ${JSON.stringify(cache[k])}`);
+    const tmp = `${file}.tmp`;
+    fs.writeFileSync(tmp, `{\n  "note": ${JSON.stringify(ITUNES_REFS_NOTE)},\n  "tracks": {\n${lines.join(',\n')}\n  }\n}\n`);
+    fs.renameSync(tmp, file);
 }
 
 const ALBUMS_NOTE = 'Built by scripts/build-relations.js from MusicBrainz (CC0): recording mbid -> the album it first came out on (pickAlbum), for songs shown in the Samples panel. null = looked up, nothing usable. Do not edit by hand.';
@@ -461,12 +531,14 @@ function loadKnown(file) {
 // relations at all. Related tracks drop their mbid (the pages only show
 // artist/title); otherVersions is capped at LITE_MAX_VERSIONS, with the real
 // count in versionsTotal so the page can say "12 of 985".
-function liteEntry(entry, albums) {
+function liteEntry(entry, albums, itunesRefs) {
     if (!entry) return null;
     const ref = r => {
         const out = { artist: r.artist, title: r.title };
         const album = albums && r.mbid ? albums[r.mbid] : null;
         if (album) out.album = album;
+        const ids = itunesRefs ? itunesRefs[PlaylistUtils.enrichKey(r)] : null;
+        if (ids) { out.t = ids.t; out.c = ids.c; }
         return out;
     };
     const samples = entry.samples || [];
@@ -489,11 +561,11 @@ function liteEntry(entry, albums) {
 // The page-facing files as {filename: contents}: index.json plus one shard
 // per non-empty PlaylistUtils.relationsShard bucket. Keys sorted, one track
 // per line, so an unchanged corpus rewrites byte-identical files.
-function buildLiteFiles(tracks, albums) {
+function buildLiteFiles(tracks, albums, itunesRefs) {
     const index = [];
     const shards = new Map();
     Object.keys(tracks).sort().forEach(k => {
-        const e = liteEntry(tracks[k], albums);
+        const e = liteEntry(tracks[k], albums, itunesRefs);
         if (!e) return;
         const counts = [(e.samples || []).length, (e.sampledBy || []).length, e.versionsTotal || (e.otherVersions || []).length];
         index.push(`${JSON.stringify(k)}:${JSON.stringify(counts)}`);
@@ -508,8 +580,8 @@ function buildLiteFiles(tracks, albums) {
 
 // Writes buildLiteFiles(tracks) into dir, and removes any stale NN.json
 // shard that no longer has entries.
-function writeLiteFiles(dir, tracks, albums) {
-    const files = buildLiteFiles(tracks, albums);
+function writeLiteFiles(dir, tracks, albums, itunesRefs) {
+    const files = buildLiteFiles(tracks, albums, itunesRefs);
     fs.mkdirSync(dir, { recursive: true });
     fs.readdirSync(dir).forEach(f => {
         if (/^[0-9a-f]{2}\.json$/.test(f) && !(f in files)) fs.unlinkSync(path.join(dir, f));
@@ -635,6 +707,40 @@ async function main(argv) {
     // the workflow's commit step (which runs only after this whole process
     // exits) never gets a chance to run at all, and every checkpoint since
     // the last commit is lost along with the killed job.
+    // iTunes runs alongside the MusicBrainz loop below (different host, own
+    // pace). It covers the related songs known when the run started; songs
+    // found during this run get theirs next run.
+    const itunesFile = opts.itunesRefs || DEFAULT_ITUNES_REFS;
+    const itunesRefs = loadItunesRefs(itunesFile);
+    const wantedRefs = new Map();
+    Object.values(tracks).flatMap(visibleRefs).forEach(r => wantedRefs.set(PlaylistUtils.enrichKey(r), r));
+    const seeded = seedItunesRefsFromEnrich(opts.enrichDir || DEFAULT_ENRICH_DIR, wantedRefs, itunesRefs);
+    if (seeded && !opts.dryRun) writeItunesRefsFile(itunesFile, itunesRefs);
+    let itunesCalls = 0, itunesStopped = false;
+    const itunesTodo = [...wantedRefs].filter(([key]) => !(key in itunesRefs));
+    log(`Apple Music links for related songs: ${wantedRefs.size} wanted, ${seeded} filled from enrich/, ${itunesTodo.length} to look up on iTunes`);
+    const itunesWork = (async () => {
+        if (opts.noItunes) return;
+        const lookup = Enrich.makeThrottledLookup({ intervalMs: opts.itunesIntervalMs || 3500, log });
+        let left = opts.itunesMax == null ? Infinity : opts.itunesMax;
+        for (const [key, ref] of itunesTodo) {
+            if (left-- <= 0 || Date.now() >= deadline || itunesStopped) break;
+            let res;
+            try {
+                res = await lookup({ artist: ref.artist, title: ref.title });
+            } catch (e) {
+                if (!(e instanceof Enrich.LookupUnavailable)) throw e;
+                log(`  ${e.message}`);
+                itunesStopped = true;
+                break;
+            }
+            itunesCalls++;
+            if (res.skipped) continue;
+            itunesRefs[key] = res.entry ? appleIds(res.entry) : null;
+            if (!opts.dryRun) writeItunesRefsFile(itunesFile, itunesRefs);
+        }
+    })();
+
     let albumsCaughtUp = false;
     for (const [i, [key, meta]] of unresolved.entries()) {
         // Once the Headnod tracks are done, catch up albums for every
@@ -666,11 +772,12 @@ async function main(argv) {
         await lookupAlbums(Object.values(tracks).flatMap(visibleRefs));
     }
 
-    if (!opts.dryRun) writeLiteFiles(liteDir, tracks, albums);
+    await itunesWork;
+    if (!opts.dryRun) writeLiteFiles(liteDir, tracks, albums, itunesRefs);
 
     const leftForNextRun = unresolved.length - (matched + unmatched + skipped);
     log(`Done: ${matched} matched (${withRelations} with at least one relation), ${unmatched} no confident match, `
-        + `${skipped} skipped, ${leftForNextRun} left for next run; ${albumLookups} album(s) looked up; ${call.stats.calls} MusicBrainz call(s), ${call.stats.retries} retried`);
+        + `${skipped} skipped, ${leftForNextRun} left for next run; ${albumLookups} album(s) looked up; ${itunesCalls} iTunes call(s); ${call.stats.calls} MusicBrainz call(s), ${call.stats.retries} retried`);
 
     if (stopped) console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'WARNING: ') + 'stopped early because MusicBrainz kept failing; remaining tracks left for a later run');
     if (outOfTime) log(`Stopped at the --time-budget-ms deadline with ${leftForNextRun} track(s) left for a later run.`);
@@ -682,7 +789,8 @@ module.exports = {
     parseRecordingRelations, parseWorkRecordings, makeThrottledCall, LookupUnavailable, resolveTrack,
     loadKnown, serializeRelationsFile, parseArgs, DEFAULT_SOURCE, DEFAULT_OUT,
     enrichKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
-    pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums
+    pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums,
+    appleIds, seedItunesRefsFromEnrich, loadItunesRefs
 };
 
 if (require.main === module) {

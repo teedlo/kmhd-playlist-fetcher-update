@@ -364,3 +364,32 @@ test('liteEntry adds a known album to each related song', () => {
     assert.deepEqual(e.samples, [{ artist: 'X', title: 'Y', album: 'The Album' }]);
     assert.deepEqual(e.sampledBy, [{ artist: 'P', title: 'Q' }]);
 });
+
+// ---------------- exact Apple Music links for related songs ----------------
+
+test('appleIds pulls track and album ids from compact or verbose entries', () => {
+    assert.deepEqual(R.appleIds({ t: 5, c: 7, g: 'Jazz' }), { t: 5, c: 7 });
+    assert.deepEqual(R.appleIds({ trackViewUrl: 'https://music.apple.com/us/album/some-album/7?i=5&uo=4' }), { t: 5, c: 7 });
+    assert.equal(R.appleIds({ g: 'Jazz' }), null);
+});
+
+test('seedItunesRefsFromEnrich fills wanted keys that KMHD played with a match', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-seed-'));
+    fs.writeFileSync(path.join(dir, '2026-03-01.json'), JSON.stringify({ tracks: {
+        'bob james|nautilus': { t: 11, c: 22 },
+        'nobody|nothing': null,
+        'not|wanted': { t: 1, c: 2 }
+    } }));
+    const cache = {};
+    const wanted = new Map([['bob james|nautilus', {}], ['nobody|nothing', {}]]);
+    assert.equal(R.seedItunesRefsFromEnrich(dir, wanted, cache), 1);
+    assert.deepEqual(cache, { 'bob james|nautilus': { t: 11, c: 22 } });
+});
+
+test('liteEntry carries exact Apple Music ids onto related songs', () => {
+    const e = R.liteEntry(
+        { mbid: 's', samples: [{ artist: 'Bob James', title: 'Nautilus', mbid: 'm' }], sampledBy: [], otherVersions: [] },
+        {}, { 'bob james|nautilus': { t: 11, c: 22 } }
+    );
+    assert.deepEqual(e.samples, [{ artist: 'Bob James', title: 'Nautilus', t: 11, c: 22 }]);
+});

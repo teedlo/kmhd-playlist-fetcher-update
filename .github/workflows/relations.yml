@@ -35,7 +35,13 @@ name: Update sample/cover relations
 
 on:
   schedule:
-    - cron: '0 7 * * *'   # daily (UTC), after headnod-tracklist.yml
+    # Every 3 hours while the daily-playlist backlog is being worked
+    # through. Each run stops itself at 150 min and the concurrency group
+    # below queues the next, so lookups run near-continuously but never
+    # faster than one MusicBrainz call per 1.5 s and one iTunes call per
+    # 3.5 s (both services' published limits). Once caught up a run is a
+    # few seconds and commits nothing; could go back to daily then.
+    - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
       args:
@@ -73,7 +79,7 @@ jobs:
       - name: Commit any changes
         id: commit
         run: |
-          git add relations.json relations albums.json
+          git add relations.json relations albums.json itunes-refs.json
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
