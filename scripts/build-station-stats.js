@@ -23,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const PlaylistUtils = require('../playlist-utils.js');
 const buildEnrich = require('./build-enrich.js');
+const { vote, withId } = require('./build-show-stats.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const PLAYS_DIR = path.join(ROOT, 'plays');
@@ -77,13 +78,13 @@ function computePeriodStats(period, days, known, seriesKey) {
                 || known.get(PlaylistUtils.enrichKey({ artist, title })) || null;
             const a = PlaylistUtils.normalizeArtistKey(artist);
             if (a) {
-                bump(artists, a, () => ({ label: artist, count: 0 }));
+                vote(bump(artists, a, () => ({ label: artist, count: 0, ids: new Map() })), info && info.r);
                 if (title) {
                     const rec = bump(tracks, a + '|' + title.toLowerCase(),
                         () => ({ title, artist, count: 0, t: null, c: null }));
                     if (!rec.t && info && info.t && info.c) { rec.t = info.t; rec.c = info.c; }
                 }
-                if (album) bump(albums, a + '|' + album.toLowerCase(), () => ({ album, artist, count: 0 }));
+                if (album) vote(bump(albums, a + '|' + album.toLowerCase(), () => ({ album, artist, count: 0, ids: new Map() })), info && info.c);
             }
             const genre = info && info.g;
             if (genre) { genres.set(genre, (genres.get(genre) || 0) + 1); genreKnown++; }
@@ -114,9 +115,9 @@ function computePeriodStats(period, days, known, seriesKey) {
         // "how deep does the station dig" number.
         oneOffArtists: Array.from(artists.values()).filter(r => r.count === 1).length,
         series: Array.from(series).sort((x, y) => (x[0] < y[0] ? -1 : 1)),
-        artists: top(artists, TOP_ARTISTS).map(r => [r.label, r.count]),
+        artists: top(artists, TOP_ARTISTS).map(r => withId([r.label, r.count], r)),
         tracks: top(tracks, TOP_TRACKS).map(r => (r.t ? [r.title, r.artist, r.count, r.t, r.c] : [r.title, r.artist, r.count])),
-        albums: top(albums, TOP_ALBUMS).map(r => [r.album, r.artist, r.count]),
+        albums: top(albums, TOP_ALBUMS).map(r => withId([r.album, r.artist, r.count], r)),
         genres: Array.from(genres).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])),
         decades: Array.from(decades).sort((x, y) => x[0] - y[0])
     };

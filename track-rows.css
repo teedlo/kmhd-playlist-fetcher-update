@@ -273,3 +273,33 @@
         margin-right: 12px;
     }
 }
+
+/* Stats pages: each top artist / track / album name is a button that opens
+   its chip row (PlaylistUtils.makeStatsEntryToggle). Looks like the bold
+   name it replaces, with a chevron so it reads as tappable. */
+ol.leaderboard button.entry-toggle {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    font-weight: bold;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 3px;
+}
+ol.leaderboard button.entry-toggle::after {
+    content: "\25BE";
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--muted);
+    font-weight: normal;
+    transition: transform 0.15s;
+}
+ol.leaderboard button.entry-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+ol.leaderboard button.entry-toggle:hover,
+ol.leaderboard button.entry-toggle:focus-visible { color: var(--link); }
+ol.leaderboard .entry-actions { margin-top: 8px; }

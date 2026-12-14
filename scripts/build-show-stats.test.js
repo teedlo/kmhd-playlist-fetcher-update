@@ -80,3 +80,10 @@ test('uniqueShows carries since through to slots', () => {
     const drop = KmhdShows.uniqueShows().find(s => s.name === 'The Drop Shop');
     assert.ok(drop.slots.every(sl => /^\d{4}-\d{2}-\d{2}$/.test(sl.since)));
 });
+
+test('withId picks the Apple id most plays matched', () => {
+    const rec = { ids: new Map() };
+    [5, 9, 9, null].forEach(id => S.vote(rec, id));
+    assert.deepStrictEqual(S.withId(['LP', 'A', 4], rec), ['LP', 'A', 4, 9]);
+    assert.deepStrictEqual(S.withId(['LP'], { ids: new Map() }), ['LP']);
+});

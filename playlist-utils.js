@@ -170,7 +170,7 @@
     // megabytes either way, so it matters in git and on the wire):
     //   t: track id, c: collection (album) id, r: artist id,
     //   a: artwork path, h: artwork host digit, g: genre, y: release year.
-    // Apple Music resolves ID-only URLs (music.apple.com/us/album/id<c>?i=<t>)
+    // Apple Music resolves any slug (music.apple.com/us/album/_/<c>?i=<t>)
     // with a redirect to the slugged canonical page, so the slugs need not
     // be stored. Anything that doesn't fit a pattern is kept verbatim under
     // its original field name, so nothing is ever lost, and expandEntry()
@@ -205,8 +205,24 @@
         return out;
     }
 
-    function trackUrlFor(e) {
-        return `https://music.apple.com/us/album/id${e.c}?i=${e.t}`;
+    // Apple Music links are built in the canonical /<slug>/<id> shape.
+    // The web site accepts any slug (it redirects to the real one), but
+    // the ID-only form (/album/id<c>) can leave the Apple Music desktop
+    // app on a blank screen, like search URLs do. The slug comes from a
+    // name when we have one, else "_".
+    function appleSlug(name) {
+        const s = String(name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+        return s || '_';
+    }
+    function trackUrlFor(e, name) {
+        return `https://music.apple.com/us/album/${appleSlug(name || (e && (e.album || e.title)))}/${e.c}?i=${e.t}`;
+    }
+    function albumUrlFor(c, name) {
+        return `https://music.apple.com/us/album/${appleSlug(name)}/${c}`;
+    }
+    function artistUrlFor(r, name) {
+        return `https://music.apple.com/us/artist/${appleSlug(name)}/${r}`;
     }
 
     // Compact (or verbose) entry -> the verbose shape the pages render from.
@@ -216,7 +232,7 @@
         return {
             artworkUrl100: entry.artworkUrl100 || (entry.a ? `https://is${entry.h || 1}-ssl.mzstatic.com/image/thumb/${entry.a}/100x100bb.jpg` : null),
             trackViewUrl,
-            artistViewUrl: entry.artistViewUrl || (entry.r != null ? `https://music.apple.com/us/artist/id${entry.r}` : null),
+            artistViewUrl: entry.artistViewUrl || (entry.r != null ? artistUrlFor(entry.r) : null),
             collectionViewUrl: entry.collectionViewUrl || trackViewUrl,
             primaryGenreName: entry.primaryGenreName || entry.g || null,
             releaseDate: entry.releaseDate || (entry.y ? String(entry.y) : null)
@@ -565,7 +581,7 @@
         itunesIds(doc, ref).then(ids => {
             chip.removeAttribute('aria-disabled');
             if (ids) {
-                chip.href = trackUrlFor(ids);
+                chip.href = trackUrlFor(ids, ref.album || ref.title);
                 chip.title = 'Open in Apple Music';
                 sub.remove();
             } else {
@@ -641,10 +657,82 @@
         panel.appendChild(src);
     }
 
+    // ---------------- stats leaderboards ----------------
+    // The stats pages (station-stats, show-stats, headnod-stats) let each
+    // top artist / track / album be tapped to show the same chip row as a
+    // playlist track. kind is 'artist' ({artist, r?}), 'track' ({title,
+    // artist, t?, c?}) or 'album' ({album, artist, c?}); r/c/t are Apple
+    // Music ids from the build. Apple Music is only ever an exact link
+    // (never a search URL, which can hang the desktop app): a track
+    // without ids asks iTunes when its row opens, an artist or album
+    // without one just has no Apple Music chip.
+    function statsEntryLinks(kind, e) {
+        const artist = (e && e.artist) || '';
+        if (kind === 'track') {
+            const l = searchLinks({ artist, title: e.title, album: e.album || '' });
+            l.appleMusic = e.t && e.c ? trackUrlFor(e) : '#';
+            return l;
+        }
+        const album = kind === 'album' ? (e.album || '') : '';
+        const base = searchLinks({ artist, album });
+        const q = [artist, album].filter(Boolean).join(' ');
+        return {
+            appleMusic: kind === 'album'
+                ? (e.c ? albumUrlFor(e.c, e.album) : null)
+                : (e.r ? artistUrlFor(e.r, artist) : null),
+            youtube: q ? `https://www.youtube.com/results?search_query=${encodeURIComponent(kind === 'album' ? q : q + ' live')}` : null,
+            tidal: q ? `https://listen.tidal.com/search?q=${encodeURIComponent(q)}` : null,
+            ebayVinyl: base.ebayVinyl,
+            ebayCd: base.ebayCd,
+            wiki: base.wiki
+        };
+    }
+
+    function renderStatsActions(doc, kind, e) {
+        const row = renderTrackLinks(doc, statsEntryLinks(kind, e));
+        const apple = row.querySelector('.apple-music-link');
+        if (kind === 'track') {
+            if (!(e.t && e.c)) resolveAppleChip(doc, apple, e);
+            else if (apple) apple.title = 'Open in Apple Music';
+            attachRelations(doc, row, e);
+        } else if (apple) {
+            apple.title = kind === 'album' ? 'The album on Apple Music' : 'The artist on Apple Music';
+        }
+        if (kind === 'artist') {
+            const yt = row.querySelector('a[title="Live videos on YouTube"]');
+            if (yt) yt.title = 'Live videos of the artist on YouTube';
+        }
+        return row;
+    }
+
+    // Turns a leaderboard entry's name into a button that shows/hides its
+    // chip row (built the first time it opens) inside `container`.
+    function makeStatsEntryToggle(doc, nameEl, container, kind, e) {
+        const btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.className = 'entry-toggle primary';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = nameEl.textContent;
+        nameEl.replaceWith(btn);
+        let row = null;
+        btn.addEventListener('click', () => {
+            const open = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', String(open));
+            if (open && !row) {
+                row = renderStatsActions(doc, kind, e);
+                row.classList.add('entry-actions');
+                container.appendChild(row);
+            }
+            if (row) row.hidden = !open;
+        });
+        return btn;
+    }
+
     return {
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
         HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks,
-        relationsShard, relationsChip, attachRelations, loadRelationsIndex
+        relationsShard, relationsChip, attachRelations, loadRelationsIndex,
+        statsEntryLinks, renderStatsActions, makeStatsEntryToggle, appleSlug, trackUrlFor
     };
 }));
