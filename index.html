@@ -316,6 +316,8 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
+        <!-- Shown only while browsing a show (startShowHistory). -->
+        <a class="samples-filter-toggle" id="showStatsLink" href="show-stats.html" style="display: none">Show stats</a>
     </div>
 
     <div id="backToDate"><a id="backToDateLink">&larr; Back to date view</a></div>
@@ -342,7 +344,7 @@
          yet (this has bitten us twice: "trackYear is not a function" after
          the dark-mode deploy, and a blank "By Show" page after this one). -->
     <script src="playlist-utils.js?v=20261214d"></script>
-    <script src="shows-schedule.js?v=20261214"></script>
+    <script src="shows-schedule.js?v=20261214e"></script>
     <script>
         // ------------------------------------------------------------------
         // KMHD changed their playlist API in 2026: it no longer returns
@@ -1189,6 +1191,13 @@
             header.textContent = show.host ? `${show.name} — hosted by ${show.host}` : show.name;
             // Sample discovery opens filtered to this show.
             document.getElementById('sampleDiscoveryLink').href = `samples.html?show=${encodeURIComponent(show.name)}`;
+            // Per-show stats page. The Headnod Show keeps its own, which
+            // covers every Friday back to 2022.
+            const statsLink = document.getElementById('showStatsLink');
+            statsLink.href = show.name === 'The Headnod Show'
+                ? 'headnod-stats.html'
+                : `show-stats.html?show=${encodeURIComponent(show.name)}`;
+            statsLink.style.display = '';
 
             loadMoreShowHistory();
         }
@@ -1202,6 +1211,7 @@
             document.getElementById('loadMoreWrap').style.display = 'none';
             document.getElementById('showSelect').value = '';
             document.getElementById('sampleDiscoveryLink').href = 'samples.html';
+            document.getElementById('showStatsLink').style.display = 'none';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
         }

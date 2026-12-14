@@ -143,5 +143,13 @@
         return Array.from(byName.values()).sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
     }
 
-    return { SHOWS, uniqueShows, libraryTitle };
+    // File-name-safe id for a show: "Steppin' Out" -> "steppin-out",
+    // "Today's Good News" -> "todays-good-news". Names the per-show stats
+    // file show-stats/<slug>.json (scripts/build-show-stats.js).
+    function showSlug(name) {
+        return String(name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    return { SHOWS, uniqueShows, libraryTitle, showSlug };
 }));
