@@ -548,7 +548,13 @@
                 li.appendChild(name);
                 // Same chips as a main track row (listen, buy, read), so a
                 // sampled song is as easy to find or buy as the one on air.
-                const chips = renderTrackLinks(doc, searchLinks(ref));
+                const links = searchLinks(ref);
+                // Exact Apple Music track link when the build found one
+                // (ref.t/ref.c); otherwise no Apple Music chip at all: a
+                // music.apple.com search URL can hang the Apple Music
+                // desktop app (black window, needs a restart).
+                links.appleMusic = ref.t && ref.c ? trackUrlFor(ref) : null;
+                const chips = renderTrackLinks(doc, links);
                 chips.classList.add('rel-links');
                 li.appendChild(chips);
                 ul.appendChild(li);

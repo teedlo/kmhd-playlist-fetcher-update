@@ -73,7 +73,7 @@ jobs:
       - name: Commit any changes
         id: commit
         run: |
-          git add relations.json relations albums.json
+          git add relations.json relations albums.json itunes-refs.json
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
