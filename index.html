@@ -61,7 +61,7 @@
         }
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            margin: 20px 16px;
             text-align: center;
             color: var(--fg);
             background: var(--bg);
@@ -271,7 +271,7 @@
         }
         @media (max-width: 600px) {
             body {
-                margin: 10px;
+                margin: 14px 10px 10px;
                 padding: 0;
             }
             table {
@@ -286,7 +286,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214r">
+    <link rel="stylesheet" href="track-rows.css?v=20261214s">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -300,6 +300,8 @@
         <div id="backToDate"><a id="backToDateLink" class="top-back" role="button" tabindex="0" title="Back to date view">&lt; Back</a></div>
         <!-- Date view only: each show has its own stats pill. -->
         <a class="samples-filter-toggle" id="stationStatsLink" href="station-stats.html">KMHD stats</a>
+        <!-- Shown only while browsing a show (startShowHistory), named for it. -->
+        <a class="samples-filter-toggle" id="showStatsLink" href="show-stats.html" style="display: none">Show stats</a>
         <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
     </div>
 
@@ -321,8 +323,6 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
-        <!-- Shown only while browsing a show (startShowHistory). -->
-        <a class="samples-filter-toggle" id="showStatsLink" href="show-stats.html" style="display: none">Show stats</a>
     </div>
 
 
@@ -1224,6 +1224,7 @@
             statsLink.href = show.name === 'The Headnod Show'
                 ? 'headnod-stats.html'
                 : `show-stats.html?show=${encodeURIComponent(show.name)}`;
+            statsLink.textContent = `${show.name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
             document.getElementById('stationStatsLink').style.display = 'none';
 
