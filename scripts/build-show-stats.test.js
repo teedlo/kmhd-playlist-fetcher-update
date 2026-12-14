@@ -1,0 +1,66 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const S = require('./build-show-stats.js');
+const KmhdShows = require('../shows-schedule.js');
+
+test('compactPlay keeps Pacific air time, names and KMHD year', () => {
+    const p = S.compactPlay({
+        title: 'Song', artist: ['A', 'B'], album: 'LP', releaseDate: '1972-01-01',
+        start: { utc: '2026-12-13T02:05:00Z', local: '2026-12-12T18:05:00-08:00' }
+    });
+    assert.deepStrictEqual(p, ['18:05', 'A, B', 'Song', 'LP', 1972]);
+    assert.strictEqual(S.compactPlay({ title: 'x' }), null);
+});
+
+test('serializeDay round-trips', () => {
+    const day = S.compactDay('2026-12-12', [
+        { title: 'B', artist: 'X', start: { local: '2026-12-12T19:00:00-08:00' } },
+        { title: 'A', artist: 'X', start: { local: '2026-12-12T18:00:00-08:00' } }
+    ]);
+    const back = JSON.parse(S.serializeDay(day));
+    assert.deepStrictEqual(back.plays.map(p => p[2]), ['A', 'B']);
+});
+
+test('windowDates ends yesterday, oldest first', () => {
+    assert.deepStrictEqual(S.windowDates(3, '2026-12-14'), ['2026-12-11', '2026-12-12', '2026-12-13']);
+});
+
+test('datesToFetch refetches the newest two and anything missing', () => {
+    const dates = ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'];
+    const have = new Set(['2026-12-11', '2026-12-12', '2026-12-13']);
+    assert.deepStrictEqual(S.datesToFetch(dates, d => have.has(d)), ['2026-12-13', '2026-12-12', '2026-12-10']);
+});
+
+test('weekdayOf is timezone-proof', () => {
+    assert.strictEqual(S.weekdayOf('2026-12-12'), 6);   // Saturday
+});
+
+test('computeShowStats counts only the show slot and skips legal IDs', () => {
+    const show = KmhdShows.uniqueShows().find(s => s.name === 'The Drop Shop');   // Sat 22-24
+    const days = [
+        { date: '2026-12-12', plays: [
+            ['21:59', 'Early', 'Before', '', null],
+            ['22:00', 'Artist', 'Song', 'LP', 1971],
+            ['22:30', 'artist', 'song', 'LP', null],
+            ['23:00', 'Other', 'Tune', '', null],
+            ['23:10', 'KMHD', 'Legal ID', '', null]
+        ] },
+        { date: '2026-12-13', plays: [['22:00', 'Sunday', 'Not it', '', null]] }   // Sunday: other show
+    ];
+    const known = new Map([['other|tune', { t: 5, c: 6, g: 'Jazz', y: 1985 }]]);
+    const s = S.computeShowStats(show, days, known);
+    assert.strictEqual(s.total, 3);
+    assert.strictEqual(s.airDates, 1);
+    assert.deepStrictEqual(s.artists[0], ['Artist', 2]);
+    assert.deepStrictEqual(s.tracks[0], ['Song', 'Artist', 2]);
+    assert.deepStrictEqual(s.tracks[1], ['Tune', 'Other', 1, 5, 6]);
+    assert.deepStrictEqual(s.albums, [['LP', 'Artist', 2]]);
+    assert.deepStrictEqual(s.genres, [['Jazz', 1]]);
+    assert.deepStrictEqual(s.decades, [[1970, 1], [1980, 1]]);
+});
+
+test('showSlug', () => {
+    assert.strictEqual(KmhdShows.showSlug("Steppin' Out"), 'steppin-out');
+    assert.strictEqual(KmhdShows.showSlug('Allen "The Ambassador"'), 'allen-the-ambassador');
+});
