@@ -164,6 +164,36 @@
     color: var(--muted);
 }
 
+/* "Samples only" filter (PlaylistUtils.samplesFilterButton). */
+body.samples-only tr.track-row:not(:has(.track-links.has-samples)) {
+    display: none !important;
+}
+.samples-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 6px;
+    vertical-align: middle;
+}
+.samples-filter-toggle {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--link);
+    border-radius: 18px;
+    background: none;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+}
+.samples-filter-toggle[aria-pressed="true"] {
+    background: var(--link);
+    color: var(--bg, #111);
+}
+.samples-filter-count {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
 @media (max-width: 600px) {
     #playlistTable, #playlistTable > tbody,
     table.tracks, table.tracks > tbody {
