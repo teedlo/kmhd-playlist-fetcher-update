@@ -117,6 +117,14 @@
         { name: 'The Drop Shop', weekday: 6, start: '22:00', end: '24:00', host: 'Steven Vaughn Kray' }
     ];
 
+    // Library-style title for the "By Show" list: a leading "The", "A" or
+    // "An" moves to the end ("The Drop Shop" -> "Drop Shop, The") so shows
+    // file under their main word. `name` stays untouched for lookups.
+    function libraryTitle(name) {
+        const m = /^(The|An|A)\s+(.+)$/i.exec(name);
+        return m ? `${m[2]}, ${m[1]}` : name;
+    }
+
     // De-duplicated list of unique show names (some shows air more than
     // once a week, e.g. Positive Vibrations airs daily) with their combined
     // list of {weekday, start, end} slots. This is what the "By Show"
@@ -125,15 +133,15 @@
         const byName = new Map();
         SHOWS.forEach(s => {
             if (!byName.has(s.name)) {
-                byName.set(s.name, { name: s.name, host: s.host, slots: [] });
+                byName.set(s.name, { name: s.name, title: libraryTitle(s.name), host: s.host, slots: [] });
             }
             const entry = byName.get(s.name);
             entry.slots.push({ weekday: s.weekday, start: s.start, end: s.end });
             // prefer a non-null host if any slot has one
             if (!entry.host && s.host) entry.host = s.host;
         });
-        return Array.from(byName.values()).sort((a, b) => a.name.localeCompare(b.name));
+        return Array.from(byName.values()).sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
     }
 
-    return { SHOWS, uniqueShows };
+    return { SHOWS, uniqueShows, libraryTitle };
 }));

@@ -3,7 +3,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { SHOWS, uniqueShows } = require('./shows-schedule.js');
+const { SHOWS, uniqueShows, libraryTitle } = require('./shows-schedule.js');
 
 test('SHOWS: every entry has a name, weekday 0-6, and start/end times', () => {
     assert.ok(SHOWS.length > 0);
@@ -45,10 +45,18 @@ test('uniqueShows: collapses a show airing on multiple days into one entry with 
     assert.ok(positiveVibrations.slots.length >= 5, 'Positive Vibrations airs most days of the week');
 });
 
-test('uniqueShows: is sorted alphabetically by name', () => {
-    const names = uniqueShows().map(s => s.name);
-    const sorted = [...names].sort((a, b) => a.localeCompare(b));
-    assert.deepEqual(names, sorted);
+test('uniqueShows: is sorted alphabetically by library title', () => {
+    const titles = uniqueShows().map(s => s.title);
+    const sorted = [...titles].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    assert.deepEqual(titles, sorted);
+});
+
+test('libraryTitle: moves a leading The/A/An to the end', () => {
+    assert.equal(libraryTitle('The Drop Shop'), 'Drop Shop, The');
+    assert.equal(libraryTitle('A Smooth Ride'), 'Smooth Ride, A');
+    assert.equal(libraryTitle('An Evening'), 'Evening, An');
+    assert.equal(libraryTitle('Arrivals'), 'Arrivals');
+    assert.equal(libraryTitle('Theory Hour'), 'Theory Hour');
 });
 
 test('uniqueShows: every show has a name, even when host is null', () => {
