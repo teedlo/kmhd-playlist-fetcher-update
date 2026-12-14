@@ -54,6 +54,7 @@
     background: var(--badge-bg);
     color: var(--badge-fg);
 }
+.track-links .chip-short { display: none; }
 .track-links svg {
     width: 15px;
     height: 15px;
@@ -256,18 +257,35 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
+    /* Chips in a 4-column grid (two rows), not a sideways swipe strip,
+       which hid most of them. Sub-labels ("live", "eBay") are dropped to
+       make room; the chips' tooltips still say them. */
     tr.track-row .column-details > .track-links {
         grid-column: 1 / -1;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        margin-top: 6px;
-        padding-right: 12px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 8px;
+        margin-right: 12px;
     }
-    tr.track-row .track-links::-webkit-scrollbar {
-        display: none;
+    tr.track-row .column-details > .track-links > a,
+    tr.track-row .column-details > .track-links > button {
+        justify-content: center;
+        min-width: 0;
+        padding: 0 6px;
+        gap: 4px;
+        overflow: hidden;
     }
+    tr.track-row .column-details > .track-links > a > span:not(.chip-sub),
+    tr.track-row .column-details > .track-links > button > span:not(.chip-sub) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    tr.track-row .column-details > .track-links > a .chip-sub { display: none; }
+    tr.track-row .column-details > .track-links > a:has(.chip-short) .chip-label { display: none; }
+    tr.track-row .column-details > .track-links > a .chip-short { display: inline; }
+    tr.track-row .column-details > .track-links svg { display: none; }
+    tr.track-row .column-details > .track-links { font-size: 0.8em; }
     tr.track-row .column-details > .relations-panel {
         grid-column: 1 / -1;
         margin-right: 12px;

@@ -358,13 +358,13 @@
     function trackLinkChips(links) {
         const l = links || {};
         return [
-            { url: l.appleMusic, label: 'Apple Music', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
+            { url: l.appleMusic, label: 'Apple Music', short: 'Apple', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
             { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
             { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
             { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
             { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
             { url: l.spotify, label: 'Spotify', icon: LINK_ICONS.spotify, title: 'Search Spotify' },
-            { url: l.wiki, label: 'Wikipedia', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
+            { url: l.wiki, label: 'Wikipedia', short: 'Wiki', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
         ].filter(c => c.url);
     }
 
@@ -390,8 +390,16 @@
             svg.appendChild(path);
             a.appendChild(svg);
             const label = doc.createElement('span');
+            label.className = 'chip-label';
             label.textContent = c.label;
             a.appendChild(label);
+            // Shorter label the phone layout swaps in (track-rows.css).
+            if (c.short) {
+                const short = doc.createElement('span');
+                short.className = 'chip-short';
+                short.textContent = c.short;
+                a.appendChild(short);
+            }
             if (c.sub) {
                 const sub = doc.createElement('span');
                 sub.className = 'chip-sub';
