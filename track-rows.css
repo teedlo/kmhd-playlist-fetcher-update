@@ -148,6 +148,12 @@
     min-height: 32px;
     padding: 0 10px;
 }
+.relations-panel .track-links a:not([href]) {
+    cursor: default;
+}
+.relations-panel .track-links a.chip-unavailable {
+    opacity: 0.6;
+}
 .relations-panel .rel-artist {
     color: var(--muted);
 }
