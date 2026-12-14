@@ -356,9 +356,9 @@
         return [
             { url: l.appleMusic, label: 'Apple Music', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
             { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
-            { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
             { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
             { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
+            { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
             { url: l.wiki, label: 'Wikipedia', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
         ].filter(c => c.url);
     }

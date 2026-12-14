@@ -376,7 +376,7 @@ const { trackLinkChips, renderTrackLinks } = require('./playlist-utils.js');
 
 test('trackLinkChips: six chips in order, Apple Music first with its hook class', () => {
     const chips = trackLinkChips(searchLinks({ artist: 'Allen Toussaint', title: 'Sweet Dreams', album: 'Connected' }));
-    assert.deepEqual(chips.map(c => c.label), ['Apple Music', 'YouTube', 'Tidal', 'Vinyl', 'CD', 'Wikipedia']);
+    assert.deepEqual(chips.map(c => c.label), ['Apple Music', 'YouTube', 'Vinyl', 'CD', 'Tidal', 'Wikipedia']);
     assert.equal(chips[0].className, 'apple-music-link');
     assert.deepEqual(chips.filter(c => c.sub).map(c => c.sub), ['live', 'eBay', 'eBay']);
     assert.ok(chips.every(c => typeof c.icon === 'string' && c.icon.startsWith('M')));
