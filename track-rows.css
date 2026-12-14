@@ -337,26 +337,47 @@ ol.leaderboard .entry-actions { margin-top: 8px; }
    top-right corner above each page's heading. */
 .top-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
     gap: 8px;
     margin: 0 0 6px;
 }
-.top-bar .samples-filter-toggle { margin: 0; }
+.top-bar .samples-filter-toggle { margin: 0; font-size: 18px; min-height: 44px; }
+/* One fixed-size theme toggle on every page (pages have different base font
+   sizes and button rules, and the moon/sun emoji differ in width), so it
+   doesn't shift when clicking between pages or switching themes. */
+.top-bar #themeToggle {
+    box-sizing: border-box;
+    width: 52px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    background: var(--header-bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
 /* "< Back" sits at the left end of the same bar; the rest stays right. */
 .top-bar > a.top-back,
 .top-bar > #backToDate { margin-right: auto; }
 a.top-back {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 14px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--header-bg);
     color: var(--link);
     text-decoration: none;
-    font-size: 1em;
+    font-size: 18px;
     cursor: pointer;
     white-space: nowrap;
 }
