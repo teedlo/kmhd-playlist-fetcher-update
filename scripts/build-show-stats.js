@@ -121,10 +121,39 @@ function withId(arr, rec) {
     return best ? arr.concat(best) : arr;
 }
 
+// ---------------- decade browser ----------------
+// Tapping a decade bar on a stats page lists that decade's tracks. The
+// lists live in a separate <...>/decades/<name>.json, fetched only on the
+// first tap. Each decade keeps its DECADE_CAP most-played tracks.
+const DECADE_CAP = 150;
+const DECADES_NOTE = 'Built by scripts/build-show-stats.js / build-station-stats.js: each decade of release -> [decade, distinct tracks, [[title, artist, plays, year, t?, c?], ...most played first]]. Do not edit by hand.';
+
+function addDecadeTrack(byDecade, decade, key, title, artist, year, info) {
+    if (!byDecade.has(decade)) byDecade.set(decade, new Map());
+    const m = byDecade.get(decade);
+    const rec = m.get(key) || { title, artist, year, count: 0, t: null, c: null };
+    rec.count++;
+    if (!rec.t && info && info.t && info.c) { rec.t = info.t; rec.c = info.c; }
+    m.set(key, rec);
+}
+
+function decadeFile(byDecade, cap) {
+    const decades = Array.from(byDecade.keys()).sort((a, b) => a - b).map(d => {
+        const list = Array.from(byDecade.get(d).values())
+            .sort((a, b) => b.count - a.count || a.year - b.year || a.title.localeCompare(b.title))
+            .slice(0, cap || DECADE_CAP)
+            .map(r => (r.t ? [r.title, r.artist, r.count, r.year, r.t, r.c] : [r.title, r.artist, r.count, r.year]));
+        return [d, byDecade.get(d).size, list];
+    });
+    return { note: DECADES_NOTE, decades };
+}
+
 // days: [{date, plays}] (plays/ format). known: Map from enrichKey to a
 // compact enrich entry (buildEnrich.loadKnown).
-function computeShowStats(show, days, known) {
+// extras (optional) gets .decadeTracks, the decade browser file.
+function computeShowStats(show, days, known, extras) {
     const slots = slotsByWeekday(show);
+    const byDecade = new Map();
     const artists = new Map(), tracks = new Map(), albums = new Map();
     const genres = new Map(), decades = new Map();
     let total = 0, genreKnown = 0, yearKnown = 0;
@@ -160,11 +189,15 @@ function computeShowStats(show, days, known) {
                 const decade = Math.floor(year / 10) * 10;
                 decades.set(decade, (decades.get(decade) || 0) + 1);
                 yearKnown++;
+                if (normArtist && title) {
+                    addDecadeTrack(byDecade, decade, normArtist + '|' + title.trim().toLowerCase(), title, artist, year, info);
+                }
             }
         });
         if (any) airDates.push(day.date);
     });
 
+    if (extras) extras.decadeTracks = decadeFile(byDecade);
     const top = (map, n) => Array.from(map.values())
         .sort((a, b) => b.count - a.count || String(a.label || a.title || a.album).localeCompare(String(b.label || b.title || b.album)))
         .slice(0, n);
@@ -247,16 +280,19 @@ async function main(argv) {
     const known = buildEnrich.loadKnown(ENRICH_DIR);
     if (!opts.dryRun) fs.mkdirSync(OUT_DIR, { recursive: true });
     KmhdShows.uniqueShows().forEach(show => {
-        const stats = computeShowStats(show, days, known);
+        const extras = {};
+        const stats = computeShowStats(show, days, known, extras);
         console.log(`${show.name}: ${stats.total} plays over ${stats.airDates} day(s)`);
         if (!opts.dryRun) {
             fs.writeFileSync(path.join(OUT_DIR, `${KmhdShows.showSlug(show.name)}.json`), JSON.stringify(stats) + '\n');
+            fs.mkdirSync(path.join(OUT_DIR, 'decades'), { recursive: true });
+            fs.writeFileSync(path.join(OUT_DIR, 'decades', `${KmhdShows.showSlug(show.name)}.json`), JSON.stringify(extras.decadeTracks) + '\n');
         }
     });
     return failed > 0 && fetched.size === 0 && fetchList.length > 0 ? 1 : 0;
 }
 
-module.exports = { vote, withId, compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
+module.exports = { vote, withId, addDecadeTrack, decadeFile, compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
 
 if (require.main === module) {
     main(process.argv.slice(2)).then(code => { process.exitCode = code; }, e => {

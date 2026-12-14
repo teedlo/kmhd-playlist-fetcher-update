@@ -87,3 +87,16 @@ test('withId picks the Apple id most plays matched', () => {
     assert.deepStrictEqual(S.withId(['LP', 'A', 4], rec), ['LP', 'A', 4, 9]);
     assert.deepStrictEqual(S.withId(['LP'], { ids: new Map() }), ['LP']);
 });
+
+test('decadeFile lists each decade most-played first, capped', () => {
+    const by = new Map();
+    S.addDecadeTrack(by, 1970, 'a|x', 'X', 'A', 1972, null);
+    S.addDecadeTrack(by, 1970, 'b|y', 'Y', 'B', 1975, { t: 1, c: 2 });
+    S.addDecadeTrack(by, 1970, 'b|y', 'Y', 'B', 1975, null);
+    S.addDecadeTrack(by, 1960, 'c|z', 'Z', 'C', 1961, null);
+    const f = S.decadeFile(by, 1);
+    assert.deepStrictEqual(f.decades, [
+        [1960, 1, [['Z', 'C', 1, 1961]]],
+        [1970, 2, [['Y', 'B', 2, 1975, 1, 2]]]
+    ]);
+});
