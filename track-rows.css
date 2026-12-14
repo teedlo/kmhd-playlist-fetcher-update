@@ -164,18 +164,14 @@
     color: var(--muted);
 }
 
-/* "Samples only" filter (PlaylistUtils.samplesFilterButton). */
-body.samples-only tr.track-row:not(:has(.track-links.has-samples)) {
-    display: none !important;
-}
-.samples-filter {
+/* "Sample discovery" link (to samples.html), styled as a pill button. */
+.samples-filter-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    box-sizing: border-box;
     margin: 4px 6px;
+    text-decoration: none;
     vertical-align: middle;
-}
-.samples-filter-toggle {
     min-height: 36px;
     padding: 0 14px;
     border: 1px solid var(--link);
@@ -184,14 +180,6 @@ body.samples-only tr.track-row:not(:has(.track-links.has-samples)) {
     color: var(--fg);
     font: inherit;
     cursor: pointer;
-}
-.samples-filter-toggle[aria-pressed="true"] {
-    background: var(--link);
-    color: var(--bg, #111);
-}
-.samples-filter-count {
-    color: var(--muted);
-    font-size: 0.9em;
 }
 
 @media (max-width: 600px) {

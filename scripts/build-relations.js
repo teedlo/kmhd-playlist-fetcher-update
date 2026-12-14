@@ -286,6 +286,82 @@ function loadAlbums(file) {
     }
 }
 
+// ---------------- Sample discovery page (samples.html) ----------------
+
+// Per track key, from every enrich/ day file: the newest day it was played,
+// how many days it was played on, and its newest non-null enrich entry
+// (art, Apple ids, genre, year).
+function enrichPlays(dir) {
+    const plays = new Map();
+    let files;
+    try {
+        files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+    } catch (e) {
+        return plays;
+    }
+    for (const f of files) {
+        let data;
+        try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
+        const date = f.slice(0, 10);
+        for (const [key, entry] of Object.entries((data && data.tracks) || {})) {
+            const p = plays.get(key);
+            if (!p) { plays.set(key, { last: date, days: 1, entry: entry || null }); continue; }
+            p.days++;
+            if (!p.entry && entry) p.entry = entry;
+        }
+    }
+    return plays;
+}
+
+// enrich/ keys are lowercase; a track we only know from there gets simple
+// title case for display ("bob james" -> "Bob James"). Headnod tracks keep
+// KMHD's own casing (names map).
+function displayCase(s) {
+    return String(s || '').replace(/(^|[\s(\[\/"-])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
+}
+
+// Every track that samples something or was sampled, newest-played first:
+// what samples.html lists. Each: key, artist, title, album (Headnod only),
+// e (compact enrich entry or null), last (YYYY-MM-DD), days (days played),
+// s / b (sample / sampled-in counts), and up to 3 of each as
+// "Title — Artist" previews for the card.
+function buildDiscovery(tracks, names, plays) {
+    const out = [];
+    for (const [key, entry] of Object.entries(tracks)) {
+        const s = (entry && entry.samples) || [];
+        const b = (entry && entry.sampledBy) || [];
+        if (!s.length && !b.length) continue;
+        const name = names.get(key);
+        const [kArtist, ...rest] = key.split('|');
+        const p = plays.get(key) || {};
+        const item = {
+            key,
+            artist: name ? name.artist : displayCase(kArtist),
+            title: name ? name.title : displayCase(rest.join('|')),
+            e: p.entry ? PlaylistUtils.compactEntry(p.entry) : null,
+            last: p.last || null,
+            days: p.days || 0,
+            s: s.length,
+            b: b.length,
+            sp: s.slice(0, 3).map(r => `${r.title} — ${r.artist}`),
+            bp: b.slice(0, 3).map(r => `${r.title} — ${r.artist}`)
+        };
+        if (name && name.album) item.album = name.album;
+        out.push(item);
+    }
+    out.sort((x, y) => (y.last || '').localeCompare(x.last || '') || x.key.localeCompare(y.key));
+    return out;
+}
+
+function writeDiscoveryFile(dir, list) {
+    fs.mkdirSync(dir, { recursive: true });
+    const body = `[\n${list.map(i => JSON.stringify(i)).join(',\n')}\n]\n`;
+    const file = path.join(dir, 'discovery.json');
+    let old = null;
+    try { old = fs.readFileSync(file, 'utf8'); } catch (e) { /* new */ }
+    if (old !== body) fs.writeFileSync(file, body);
+}
+
 // ---------------- exact Apple Music links for related songs ----------------
 
 function loadItunesRefs(file) {
@@ -773,7 +849,17 @@ async function main(argv) {
     }
 
     await itunesWork;
-    if (!opts.dryRun) writeLiteFiles(liteDir, tracks, albums, itunesRefs);
+    if (!opts.dryRun) {
+        writeLiteFiles(liteDir, tracks, albums, itunesRefs);
+        const names = new Map();
+        (Array.isArray(source.tracks) ? source.tracks : []).forEach(item => {
+            const m = PlaylistUtils.mapItemFields(item);
+            if (!m.title || !m.artist) return;
+            const k = PlaylistUtils.enrichKey(m);
+            if (!names.has(k)) names.set(k, { artist: m.artist, title: m.title, album: m.album || '' });
+        });
+        writeDiscoveryFile(liteDir, buildDiscovery(tracks, names, enrichPlays(opts.enrichDir || DEFAULT_ENRICH_DIR)));
+    }
 
     const leftForNextRun = unresolved.length - (matched + unmatched + skipped);
     log(`Done: ${matched} matched (${withRelations} with at least one relation), ${unmatched} no confident match, `
@@ -790,7 +876,8 @@ module.exports = {
     loadKnown, serializeRelationsFile, parseArgs, DEFAULT_SOURCE, DEFAULT_OUT,
     enrichKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
     pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums,
-    appleIds, seedItunesRefsFromEnrich, loadItunesRefs
+    appleIds, seedItunesRefsFromEnrich, loadItunesRefs,
+    enrichPlays, displayCase, buildDiscovery, writeDiscoveryFile
 };
 
 if (require.main === module) {
