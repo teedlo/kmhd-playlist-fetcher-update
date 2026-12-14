@@ -238,6 +238,16 @@
     <style>
         .rel-line { margin-top: 4px; font-size: 0.9em; color: var(--muted); }
         .rel-line b { color: var(--fg); font-weight: 600; }
+        /* "Which songs" as a segmented radio group: real radio inputs
+           (keyboard and screen-reader friendly), drawn as one pill. */
+        .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 18px; padding: 2px; margin: 0; vertical-align: middle; }
+        .seg label { position: relative; margin: 0; cursor: pointer; }
+        .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .seg span { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 16px; color: var(--fg); white-space: nowrap; }
+        .seg input:checked + span { background: var(--link); color: var(--bg); font-weight: 600; }
+        .seg input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        @media (max-width: 600px) { .seg { display: flex; width: 100%; box-sizing: border-box; } .seg label { flex: 1 1 auto; display: flex; } .seg span { flex: 1; justify-content: center; padding: 0 8px; font-size: 0.9em; } }
         #countLine { text-align: center; color: var(--muted); margin: 0 0 12px; }
     </style>
 </head>
@@ -264,13 +274,12 @@
                 <option value="artist">Sort: Artist</option>
             </select>
         </label>
-        <label>Show
-            <select id="kindSelect" aria-label="Which songs">
-                <option value="" selected>all</option>
-                <option value="s">samples something</option>
-                <option value="b">was sampled</option>
-            </select>
-        </label>
+        <fieldset class="seg" id="kindRadios">
+            <legend class="visually-hidden">Which songs</legend>
+            <label><input type="radio" name="kind" value="" checked><span>All</span></label>
+            <label><input type="radio" name="kind" value="s"><span>Samples something</span></label>
+            <label><input type="radio" name="kind" value="b"><span>Was sampled</span></label>
+        </fieldset>
     </div>
 
     <p id="countLine"></p>
@@ -407,7 +416,8 @@
 
     function render() {
         const sort = document.getElementById('sortSelect').value;
-        const kind = document.getElementById('kindSelect').value;
+        const checked = document.querySelector('input[name="kind"]:checked');
+        const kind = checked ? checked.value : '';
         const list = visibleList().filter(i => !kind || i[kind] > 0).sort(sorters[sort] || sorters.recent);
         const tbody = document.querySelector('#discoveryTable tbody');
         tbody.innerHTML = '';
@@ -419,7 +429,7 @@
     }
 
     document.getElementById('sortSelect').addEventListener('change', render);
-    document.getElementById('kindSelect').addEventListener('change', render);
+    document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', render));
 
     // ---------------- ?show=<name>: only songs from that show ----------------
     // KMHD has no per-show archive, so (like the playlist page's By Show
