@@ -315,7 +315,7 @@
             <option value="time" selected>Sort: Date Played</option>
             <option value="year">Sort: Year Released</option>
         </select>
-        <a class="samples-filter-toggle" href="samples.html">Sample discovery</a>
+        <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
     </div>
 
     <div id="backToDate"><a id="backToDateLink">&larr; Back to date view</a></div>
@@ -1187,6 +1187,8 @@
 
             const header = document.getElementById('pageHeader');
             header.textContent = show.host ? `${show.name} — hosted by ${show.host}` : show.name;
+            // Sample discovery opens filtered to this show.
+            document.getElementById('sampleDiscoveryLink').href = `samples.html?show=${encodeURIComponent(show.name)}`;
 
             loadMoreShowHistory();
         }
@@ -1199,6 +1201,7 @@
             document.getElementById('backToDate').style.display = 'none';
             document.getElementById('loadMoreWrap').style.display = 'none';
             document.getElementById('showSelect').value = '';
+            document.getElementById('sampleDiscoveryLink').href = 'samples.html';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
         }
@@ -1469,6 +1472,10 @@
             setupThemeToggle();
             setupShowBrowsing();
             setupSort();
+            // ?show=<name> (Sample discovery links back with it) opens that
+            // show's history directly.
+            const showParam = urlParams.get('show');
+            if (showParam && showByName(showParam)) startShowHistory(showParam);
         });
     </script>
 
