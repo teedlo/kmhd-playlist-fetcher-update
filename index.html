@@ -316,7 +316,8 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
-        <a class="samples-filter-toggle" href="station-stats.html">KMHD stats</a>
+        <!-- Date view only: each show has its own stats pill. -->
+        <a class="samples-filter-toggle" id="stationStatsLink" href="station-stats.html">KMHD stats</a>
         <!-- Shown only while browsing a show (startShowHistory). -->
         <a class="samples-filter-toggle" id="showStatsLink" href="show-stats.html" style="display: none">Show stats</a>
     </div>
@@ -1199,6 +1200,7 @@
                 ? 'headnod-stats.html'
                 : `show-stats.html?show=${encodeURIComponent(show.name)}`;
             statsLink.style.display = '';
+            document.getElementById('stationStatsLink').style.display = 'none';
 
             loadMoreShowHistory();
         }
@@ -1213,6 +1215,7 @@
             document.getElementById('showSelect').value = '';
             document.getElementById('sampleDiscoveryLink').href = 'samples.html';
             document.getElementById('showStatsLink').style.display = 'none';
+            document.getElementById('stationStatsLink').style.display = '';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
         }
