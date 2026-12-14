@@ -156,7 +156,7 @@
             .bar-label { width: 5.5em; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214d">
+    <link rel="stylesheet" href="track-rows.css?v=20261214f">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -231,7 +231,7 @@
      the same note in index.html, headnod.html and headnod-tracklist.html —
      a stale cached copy silently breaks any function the old copy doesn't
      have yet). -->
-<script src="playlist-utils.js?v=20261214d"></script>
+<script src="playlist-utils.js?v=20261214f"></script>
 <script>
     // ------------------------------------------------------------------
     // Leaderboards and breakdowns computed from headnod-tracks.json — the
@@ -279,22 +279,24 @@
             const info = PlaylistUtils.expandEntry(item);
 
             if (normArtist) {
-                const rec = artistCounts.get(normArtist) || { label: artist, count: 0 };
+                const rec = artistCounts.get(normArtist) || { label: artist, count: 0, r: null };
                 rec.count++;
+                if (!rec.r && item.r) rec.r = item.r;   // Apple Music artist id
                 artistCounts.set(normArtist, rec);
 
                 if (title) {
                     const key = normArtist + '|' + title.trim().toLowerCase();
-                    const trec = trackCounts.get(key) || { artist, title, count: 0, url: null };
+                    const trec = trackCounts.get(key) || { artist, title, count: 0, t: null, c: null };
                     trec.count++;
-                    if (!trec.url) trec.url = (info && info.trackViewUrl) || null;
+                    if (!trec.t && item.t && item.c) { trec.t = item.t; trec.c = item.c; }
                     trackCounts.set(key, trec);
 
                 }
                 if (album) {
                     const key = normArtist + '|' + album.trim().toLowerCase();
-                    const arec = albumCounts.get(key) || { artist, album, count: 0 };
+                    const arec = albumCounts.get(key) || { artist, album, count: 0, c: null };
                     arec.count++;
+                    if (!arec.c && item.c) arec.c = item.c;
                     albumCounts.set(key, arec);
                 }
             }
@@ -326,16 +328,6 @@
             decades: Array.from(decadeCounts.entries()).map(([decade, count]) => ({ decade, count })).sort((a, b) => a.decade - b.decade),
             yearKnown, yearUnknown
         };
-    }
-
-    // The Samples chip + panel for one leaderboard track: the same one every
-    // track row on the other pages gets (PlaylistUtils.attachRelations,
-    // data from relations/). The chip only appears when there's data.
-    function relatedSection(track) {
-        const row = document.createElement('div');
-        row.className = 'track-links';
-        PlaylistUtils.attachRelations(document, row, track);
-        return row;
     }
 
     // ---------------- rendering ----------------
@@ -371,22 +363,15 @@
         renderNext();
     }
 
-    function nameCell(primary, secondary, url, related) {
+    // Name (and "by Artist") for one leaderboard row. The name is a button
+    // that opens the row's listen/buy/read chips
+    // (PlaylistUtils.makeStatsEntryToggle), built on first open.
+    function nameCell(primary, secondary, kind, entry) {
         const span = document.createElement('span');
         span.className = 'entry-name';
         const p = document.createElement('span');
         p.className = 'primary';
-        if (url) {
-            const a = document.createElement('a');
-            a.href = url;
-            a.target = '_blank';
-            a.rel = 'noopener';
-            a.title = 'Open in Apple Music';
-            a.textContent = primary;
-            p.appendChild(a);
-        } else {
-            p.textContent = primary;
-        }
+        p.textContent = primary;
         span.appendChild(p);
         if (secondary) {
             span.appendChild(document.createTextNode(' '));
@@ -395,7 +380,7 @@
             s.textContent = secondary;
             span.appendChild(s);
         }
-        if (related) span.appendChild(related);
+        if (kind && entry) PlaylistUtils.makeStatsEntryToggle(document, p, span, kind, entry);
         return span;
     }
 
@@ -441,17 +426,14 @@
             document.getElementById('topArtists'),
             document.querySelector('.show-more[data-target="topArtists"]'),
             stats.artists,
-            a => nameCell(a.label)
+            a => nameCell(a.label, null, 'artist', { artist: a.label, r: a.r })
         );
 
         const renderTopTracks = samplesOnly => renderLeaderboard(
             document.getElementById('topTracks'),
             document.querySelector('.show-more[data-target="topTracks"]'),
             samplesOnly ? stats.tracks.filter(t => trackHasSampleData(t, relations)) : stats.tracks,
-            t => nameCell(
-                t.title, `by ${t.artist}`, t.url || PlaylistUtils.searchLinks(t).appleMusic,
-                relatedSection(t)
-            )
+            t => nameCell(t.title, `by ${t.artist}`, 'track', t)
         );
         renderTopTracks(false);
         document.getElementById('samplesOnlyFilter').addEventListener('change', e => renderTopTracks(e.target.checked));
@@ -459,7 +441,7 @@
             document.getElementById('topAlbums'),
             document.querySelector('.show-more[data-target="topAlbums"]'),
             stats.albums,
-            a => nameCell(a.album, `by ${a.artist}`)
+            a => nameCell(a.album, `by ${a.artist}`, 'album', a)
         );
 
         document.getElementById('genreNote').textContent =

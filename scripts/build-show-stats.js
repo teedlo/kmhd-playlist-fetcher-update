@@ -109,6 +109,18 @@ function bump(map, key, make) {
     return rec;
 }
 
+// Apple Music artist (r) / album (c) id for a leaderboard entry: the id
+// most of its plays matched on iTunes, so one odd compilation match
+// doesn't win. Appended to the entry's array only when known.
+function vote(rec, id) {
+    if (id) rec.ids.set(id, (rec.ids.get(id) || 0) + 1);
+}
+function withId(arr, rec) {
+    let best = null, n = 0;
+    rec.ids.forEach((count, id) => { if (count > n) { best = id; n = count; } });
+    return best ? arr.concat(best) : arr;
+}
+
 // days: [{date, plays}] (plays/ format). known: Map from enrichKey to a
 // compact enrich entry (buildEnrich.loadKnown).
 function computeShowStats(show, days, known) {
@@ -133,13 +145,13 @@ function computeShowStats(show, days, known) {
             const info = known.get(PlaylistUtils.enrichKey({ artist, title })) || null;
             const normArtist = PlaylistUtils.normalizeArtistKey(artist);
             if (normArtist) {
-                bump(artists, normArtist, () => ({ label: artist, count: 0 }));
+                vote(bump(artists, normArtist, () => ({ label: artist, count: 0, ids: new Map() })), info && info.r);
                 if (title) {
                     const rec = bump(tracks, normArtist + '|' + title.trim().toLowerCase(),
                         () => ({ title, artist, count: 0, t: null, c: null }));
                     if (!rec.t && info && info.t && info.c) { rec.t = info.t; rec.c = info.c; }
                 }
-                if (album) bump(albums, normArtist + '|' + album.trim().toLowerCase(), () => ({ album, artist, count: 0 }));
+                if (album) vote(bump(albums, normArtist + '|' + album.trim().toLowerCase(), () => ({ album, artist, count: 0, ids: new Map() })), info && info.c);
             }
             const genre = info && info.g;
             if (genre) { genres.set(genre, (genres.get(genre) || 0) + 1); genreKnown++; }
@@ -164,9 +176,9 @@ function computeShowStats(show, days, known) {
         lastDate: airDates[airDates.length - 1] || null,
         airDates: airDates.length,
         total, genreKnown, yearKnown,
-        artists: top(artists, TOP_ARTISTS).map(a => [a.label, a.count]),
+        artists: top(artists, TOP_ARTISTS).map(a => withId([a.label, a.count], a)),
         tracks: top(tracks, TOP_TRACKS).map(t => (t.t ? [t.title, t.artist, t.count, t.t, t.c] : [t.title, t.artist, t.count])),
-        albums: top(albums, TOP_ALBUMS).map(a => [a.album, a.artist, a.count]),
+        albums: top(albums, TOP_ALBUMS).map(a => withId([a.album, a.artist, a.count], a)),
         genres: Array.from(genres, ([g, n]) => [g, n]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
         decades: Array.from(decades, ([d, n]) => [d, n]).sort((a, b) => a[0] - b[0])
     };
@@ -244,7 +256,7 @@ async function main(argv) {
     return failed > 0 && fetched.size === 0 && fetchList.length > 0 ? 1 : 0;
 }
 
-module.exports = { compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
+module.exports = { vote, withId, compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
 
 if (require.main === module) {
     main(process.argv.slice(2)).then(code => { process.exitCode = code; }, e => {

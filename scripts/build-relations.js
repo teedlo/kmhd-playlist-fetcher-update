@@ -402,7 +402,7 @@ function seedItunesRefsFromEnrich(dir, wanted, cache) {
     return filled;
 }
 
-const ITUNES_REFS_NOTE = 'Built by scripts/build-relations.js: exact Apple Music ids for songs shown in the Samples panel (t: track id, c: album id; link is music.apple.com/us/album/id<c>?i=<t>), from enrich/ or iTunes Search. null = no match. Keyed "artist|title" (lowercased). Do not edit by hand.';
+const ITUNES_REFS_NOTE = 'Built by scripts/build-relations.js: exact Apple Music ids for songs shown in the Samples panel (t: track id, c: album id; link is music.apple.com/us/album/<slug>/<c>?i=<t>), from enrich/ or iTunes Search. null = no match. Keyed "artist|title" (lowercased). Do not edit by hand.';
 
 function writeItunesRefsFile(file, cache) {
     const lines = Object.keys(cache).sort().map(k => `    ${JSON.stringify(k)}: ${JSON.stringify(cache[k])}`);

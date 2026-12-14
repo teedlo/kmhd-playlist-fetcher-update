@@ -325,9 +325,9 @@ test('compactEntry: reduces an iTunes entry to ids, artwork path, genre and year
 test('expandEntry: rebuilds working Apple Music URLs and the fields the pages read', () => {
     const { compactEntry, expandEntry } = require('./playlist-utils.js');
     const back = expandEntry(compactEntry(VERBOSE));
-    assert.equal(back.trackViewUrl, 'https://music.apple.com/us/album/id1056792206?i=1056792217');
+    assert.equal(back.trackViewUrl, 'https://music.apple.com/us/album/_/1056792206?i=1056792217');
     assert.equal(back.collectionViewUrl, back.trackViewUrl);
-    assert.equal(back.artistViewUrl, 'https://music.apple.com/us/artist/id338447');
+    assert.equal(back.artistViewUrl, 'https://music.apple.com/us/artist/_/338447');
     assert.equal(back.artworkUrl100, VERBOSE.artworkUrl100);
     assert.equal(back.primaryGenreName, 'Jazz');
     assert.equal(trackYear(back), 1978);
@@ -421,4 +421,25 @@ test('relationsChip says Samples when there is any sampling, else Versions', () 
     assert.deepEqual(PlaylistUtils.relationsChip([0, 0, 4]), { label: 'Versions', sub: '4' });
     assert.equal(PlaylistUtils.relationsChip([0, 0, 0]), null);
     assert.equal(PlaylistUtils.relationsChip(undefined), null);
+});
+
+test('statsEntryLinks: exact Apple links only, never a search URL', () => {
+    const U = require('./playlist-utils.js');
+    const art = U.statsEntryLinks('artist', { artist: 'Donald Byrd', r: 44684 });
+    assert.strictEqual(art.appleMusic, 'https://music.apple.com/us/artist/donald-byrd/44684');
+    assert.match(art.youtube, /Donald%20Byrd%20live/);
+    assert.strictEqual(U.statsEntryLinks('artist', { artist: 'X' }).appleMusic, null);
+    const alb = U.statsEntryLinks('album', { album: 'Black Byrd', artist: 'Donald Byrd', c: 7 });
+    assert.strictEqual(alb.appleMusic, 'https://music.apple.com/us/album/black-byrd/7');
+    assert.match(alb.ebayVinyl, /Donald%20Byrd%20Black%20Byrd/);
+    assert.strictEqual(U.statsEntryLinks('track', { title: 'T', artist: 'A', t: 2, c: 3 }).appleMusic,
+        'https://music.apple.com/us/album/t/3?i=2');
+    assert.strictEqual(U.statsEntryLinks('track', { title: 'T', artist: 'A' }).appleMusic, '#');
+});
+
+test('appleSlug makes a URL-safe slug, "_" when empty', () => {
+    const U = require('./playlist-utils.js');
+    assert.strictEqual(U.appleSlug('Café del Mar: Vol. 2!'), 'cafe-del-mar-vol-2');
+    assert.strictEqual(U.appleSlug(''), '_');
+    assert.strictEqual(U.appleSlug('日本'), '_');
 });
