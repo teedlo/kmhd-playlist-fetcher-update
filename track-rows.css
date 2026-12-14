@@ -27,12 +27,16 @@
 .track-links {
     margin-top: 8px;
     font-size: 0.85em;
-    display: flex;
-    flex-wrap: wrap;
+    /* Equal-width cells: every chip in a row is the same size, and a short
+       last row keeps that size instead of stretching (e.g. a lone Spotify). */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 9.4em);
     gap: 0 8px;
 }
 .track-links a {
     flex: none;
+    min-width: 0;
+    justify-content: center;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -76,6 +80,8 @@
    in the link color so it reads as "opens something here". */
 .track-links button.relations-chip {
     flex: none;
+    min-width: 0;
+    justify-content: center;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -138,6 +144,7 @@
 .relations-panel .track-links.rel-links {
     margin-top: 4px;
     font-size: 0.8em;
+    display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -146,6 +153,7 @@
     display: none;
 }
 .relations-panel .track-links.rel-links a {
+    flex: 0 0 9em;           /* same width for every chip in the strip */
     min-height: 32px;
     padding: 0 10px;
 }
@@ -257,31 +265,33 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
-    /* Chips wrap onto rows that fill the card width (usually two), not a
+    /* Chips sit in a 4-column grid of equal cells (usually two rows), not a
        sideways swipe strip, which hid most of them. Icons stay; the
        "live"/"eBay" sub-labels are dropped and long names shortened
        (Apple, Wiki) so they fit; tooltips keep the full wording. */
-    tr.track-row .column-details > .track-links {
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) {
         grid-column: 1 / -1;
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 5px;
         margin-top: 8px;
         margin-right: 12px;
         font-size: 0.78em;
     }
-    tr.track-row .column-details > .track-links > a,
-    tr.track-row .column-details > .track-links > button {
-        flex: 1 1 auto;
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > a,
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > button {
         justify-content: center;
         margin: 0;
-        padding: 0 7px;
+        padding: 0 4px;
+        overflow: hidden;
         gap: 3px;
     }
-    tr.track-row .column-details > .track-links > a .chip-sub { display: none; }
-    tr.track-row .column-details > .track-links > a:has(.chip-short) .chip-label { display: none; }
-    tr.track-row .column-details > .track-links > a .chip-short { display: inline; }
-    tr.track-row .column-details > .track-links svg { width: 14px; height: 14px; flex: none; }
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > a .chip-sub { display: none; }
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > a:has(.chip-short) .chip-label { display: none; }
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > a .chip-short { display: inline; }
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) svg { width: 14px; height: 14px; flex: none; }
+    /* Stats lists: on a phone the chip row uses the full card width. */
+    ol.leaderboard li > .track-links.entry-actions { margin-right: 0; padding-left: 0; }
     tr.track-row .column-details > .relations-panel {
         grid-column: 1 / -1;
         margin-right: 12px;
@@ -317,6 +327,15 @@ ol.leaderboard button.entry-toggle[aria-expanded="true"]::after { transform: rot
 ol.leaderboard button.entry-toggle:hover,
 ol.leaderboard button.entry-toggle:focus-visible { color: var(--link); }
 ol.leaderboard .entry-actions { margin-top: 8px; }
+/* The open chip row is the list item's last child: its own full-width line,
+   indented to line up with the name (past the 2em rank + 10px gap). */
+ol.leaderboard li:has(> .entry-actions) { flex-wrap: wrap; }
+ol.leaderboard li > .entry-actions {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding-left: calc(2em + 10px);
+    margin-top: 2px;
+}
 
 /* Stats pages: decade bars open a list of that decade's tracks. */
 .bar-row.clickable { cursor: pointer; border-radius: 4px; }
@@ -396,3 +415,13 @@ td.start-time a.row-show {
 }
 td.start-time a.row-show:hover,
 td.start-time a.row-show:focus-visible { text-decoration: underline; }
+
+/* Smallest phones: "Samples 12"/"Versions 3" plus an icon don't fit a
+   quarter-width cell, so those two drop the icon (the outline already marks
+   them as different from the link chips). */
+@media (max-width: 380px) {
+    .track-links:is(tr.track-row .column-details > *, .entry-actions) > button.relations-chip svg { display: none; }
+}
+
+/* A closed stats chip row (hidden attribute) must stay closed. */
+.track-links[hidden] { display: none !important; }

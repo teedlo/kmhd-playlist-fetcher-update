@@ -735,7 +735,10 @@
             if (open && !row) {
                 row = renderStatsActions(doc, kind, e);
                 row.classList.add('entry-actions');
-                container.appendChild(row);
+                // Under the whole list row (full width, below the play
+                // count), not squeezed into the name column.
+                const li = container.closest ? container.closest('li') : null;
+                (li || container).appendChild(row);
             }
             if (row) row.hidden = !open;
         });
