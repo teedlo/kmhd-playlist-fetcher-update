@@ -462,12 +462,6 @@
         const counts = relState.index && relState.index[key];
         const chipInfo = relationsChip(counts);
         if (!chipInfo || linksRow.querySelector('.relations-chip')) return;
-        // Marks the row for the "Samples only" filter: it samples something
-        // or was sampled (other versions alone don't count).
-        if (counts[0] || counts[1]) {
-            linksRow.classList.add('has-samples');
-            scheduleSamplesCount(doc);
-        }
         const SVG = 'http://www.w3.org/2000/svg';
         const btn = doc.createElement('button');
         btn.type = 'button';
@@ -515,49 +509,6 @@
         // search link, so it shouldn't hide at the far end of a swipe row.
         const apple = linksRow.querySelector('.apple-music-link');
         if (apple) apple.after(btn); else linksRow.prepend(btn);
-    }
-
-    // "Samples only" toggle for a page's controls: hides every track row
-    // whose chip row isn't marked has-samples (see addRelationsChip) via
-    // body.samples-only in track-rows.css, and shows how many are left.
-    // Rows rendered later (load more, a new date) follow the same rule.
-    function samplesFilterButton(doc) {
-        loadRelationsIndex();
-        const wrap = doc.createElement('span');
-        wrap.className = 'samples-filter';
-        const btn = doc.createElement('button');
-        btn.type = 'button';
-        btn.className = 'samples-filter-toggle';
-        btn.setAttribute('aria-pressed', 'false');
-        btn.textContent = 'Samples only';
-        btn.title = 'Show only songs that sample something or were sampled';
-        const status = doc.createElement('span');
-        status.className = 'samples-filter-count';
-        status.setAttribute('aria-live', 'polite');
-        btn.addEventListener('click', () => {
-            const on = !doc.body.classList.contains('samples-only');
-            doc.body.classList.toggle('samples-only', on);
-            btn.setAttribute('aria-pressed', String(on));
-            updateSamplesCount(doc);
-        });
-        wrap.appendChild(btn);
-        wrap.appendChild(status);
-        return wrap;
-    }
-
-    let samplesCountPending = false;
-    function scheduleSamplesCount(doc) {
-        if (samplesCountPending || !doc.body || !doc.body.classList.contains('samples-only')) return;
-        samplesCountPending = true;
-        setTimeout(() => { samplesCountPending = false; updateSamplesCount(doc); }, 200);
-    }
-    function updateSamplesCount(doc) {
-        const status = doc.querySelector('.samples-filter-count');
-        if (!status) return;
-        if (!doc.body.classList.contains('samples-only')) { status.textContent = ''; return; }
-        const n = doc.querySelectorAll('tr.track-row .track-links.has-samples').length;
-        status.textContent = n === 1 ? '1 song' : `${n} songs`;
-        if (!n) status.textContent = relState.index ? 'none on this page yet' : 'loading…';
     }
 
     // Live iTunes lookup for a song the build hasn't covered yet: JSONP
@@ -694,6 +645,6 @@
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
         HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks,
-        relationsShard, relationsChip, attachRelations, loadRelationsIndex, samplesFilterButton
+        relationsShard, relationsChip, attachRelations, loadRelationsIndex
     };
 }));

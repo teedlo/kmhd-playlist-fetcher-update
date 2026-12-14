@@ -393,3 +393,30 @@ test('liteEntry carries exact Apple Music ids onto related songs', () => {
     );
     assert.deepEqual(e.samples, [{ artist: 'Bob James', title: 'Nautilus', t: 11, c: 22 }]);
 });
+
+// ---------------- Sample discovery ----------------
+
+test('buildDiscovery lists only sampling tracks, newest played first, with names and previews', () => {
+    const tracks = {
+        'bob james|nautilus': { samples: [], sampledBy: [{ artist: 'ATCQ', title: 'Clap Your Hands' }], otherVersions: [] },
+        'common|nag champa': { samples: [{ artist: 'Hugh Hopper', title: 'Morning Order' }], sampledBy: [], otherVersions: [] },
+        'only|versions': { samples: [], sampledBy: [], otherVersions: [{ artist: 'x', title: 'y' }] }
+    };
+    const names = new Map([['bob james|nautilus', { artist: 'Bob James', title: 'Nautilus', album: 'One' }]]);
+    const plays = new Map([
+        ['bob james|nautilus', { last: '2026-01-02', days: 3, entry: { t: 1, c: 2 } }],
+        ['common|nag champa', { last: '2026-05-01', days: 1, entry: null }]
+    ]);
+    const list = R.buildDiscovery(tracks, names, plays);
+    assert.deepEqual(list.map(i => i.key), ['common|nag champa', 'bob james|nautilus']);
+    assert.equal(list[0].artist, 'Common');
+    assert.equal(list[0].title, 'Nag Champa');
+    assert.deepEqual(list[0].sp, ['Morning Order — Hugh Hopper']);
+    assert.equal(list[1].album, 'One');
+    assert.equal(list[1].days, 3);
+    assert.deepEqual(list[1].e, { t: 1, c: 2 });
+});
+
+test('displayCase capitalizes word starts only', () => {
+    assert.equal(R.displayCase("don't stop (live) a-ha"), "Don't Stop (Live) A-Ha");
+});
