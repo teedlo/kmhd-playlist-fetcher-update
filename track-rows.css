@@ -238,7 +238,7 @@
     tr.track-row > td.start-time {
         grid-column: 1 / -1;
         grid-row: 1;
-        margin-bottom: 6px;
+        margin-bottom: 1.2em;   /* about one empty line before the art */
         padding-right: 12px;
         font-size: 0.85em;
         color: var(--muted);
