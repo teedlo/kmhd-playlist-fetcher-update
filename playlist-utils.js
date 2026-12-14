@@ -382,9 +382,195 @@
         return row;
     }
 
+    // ---------------- samples / other versions ----------------
+    //
+    // Data comes from scripts/build-relations.js (MusicBrainz): relations/
+    // index.json says which tracks have anything and how much, and the
+    // details live in relations/NN.json, NN = relationsShard(key). The index
+    // is fetched once per page, the first time a row asks for it; a shard
+    // only when someone opens a panel that needs it.
+
+    // Which relations/NN.json shard holds a track key: FNV-1a over the key's
+    // UTF-16 code units, mod 64, as two hex digits. Shared by the build
+    // script and the pages, so it must stay byte-for-byte the same in both.
+    function relationsShard(key) {
+        let h = 0x811c9dc5;
+        const s = String(key);
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return (h % 64).toString(16).padStart(2, '0');
+    }
+
+    // Chip label and count for an index entry [samples, sampledBy, versions]:
+    // "Samples" whenever there's sampling either way (what people come for),
+    // otherwise "Versions". Null when there's nothing.
+    function relationsChip(counts) {
+        if (!Array.isArray(counts)) return null;
+        const [s, b, v] = counts.map(n => n || 0);
+        if (s + b) return { label: 'Samples', sub: String(s + b + v) };
+        if (v) return { label: 'Versions', sub: String(v) };
+        return null;
+    }
+
+    const RELATIONS_DIR = 'relations/';
+    const relState = { index: null, indexPromise: null, shards: {} };
+
+    function fetchJson(url) {
+        return fetch(url).then(r => {
+            if (!r.ok) throw new Error(`${url} responded ${r.status}`);
+            return r.json();
+        });
+    }
+
+    function loadRelationsIndex() {
+        if (!relState.indexPromise) {
+            relState.indexPromise = fetchJson(`${RELATIONS_DIR}index.json`)
+                .catch(() => ({}))
+                .then(index => { relState.index = index || {}; return relState.index; });
+        }
+        return relState.indexPromise;
+    }
+
+    function loadRelationsShard(shard) {
+        if (!relState.shards[shard]) {
+            relState.shards[shard] = fetchJson(`${RELATIONS_DIR}${shard}.json`).catch(e => {
+                delete relState.shards[shard];   // let a later click retry
+                throw e;
+            });
+        }
+        return relState.shards[shard];
+    }
+
+    const RELATIONS_ICON = 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9';
+
+    // Adds a "Samples" (or "Versions") chip to a chip row made by
+    // renderTrackLinks, for the track {artist, title}, once relations/
+    // index.json says it has anything. Rows can be built before the index
+    // has loaded; they get their chip when it arrives. Clicking the chip
+    // opens a panel right under the chip row.
+    function attachRelations(doc, linksRow, meta) {
+        if (!linksRow || !meta || !meta.artist || !meta.title) return;
+        if (typeof fetch !== 'function') return;
+        const key = enrichKey(meta);
+        if (relState.index) { addRelationsChip(doc, linksRow, key); return; }
+        loadRelationsIndex().then(() => addRelationsChip(doc, linksRow, key));
+    }
+
+    function addRelationsChip(doc, linksRow, key) {
+        const chipInfo = relationsChip(relState.index && relState.index[key]);
+        if (!chipInfo || linksRow.querySelector('.relations-chip')) return;
+        const SVG = 'http://www.w3.org/2000/svg';
+        const btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.className = 'relations-chip';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.title = 'Samples, songs that sampled it, and other versions';
+        const svg = doc.createElementNS(SVG, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = doc.createElementNS(SVG, 'path');
+        path.setAttribute('d', RELATIONS_ICON);
+        svg.appendChild(path);
+        btn.appendChild(svg);
+        const label = doc.createElement('span');
+        label.textContent = chipInfo.label;
+        btn.appendChild(label);
+        const sub = doc.createElement('span');
+        sub.className = 'chip-sub';
+        sub.textContent = chipInfo.sub;
+        btn.appendChild(sub);
+
+        let panel = null;
+        btn.addEventListener('click', () => {
+            if (panel) {
+                panel.hidden = !panel.hidden;
+                btn.setAttribute('aria-expanded', String(!panel.hidden));
+                return;
+            }
+            panel = doc.createElement('div');
+            panel.className = 'relations-panel';
+            panel.textContent = 'Loading…';
+            linksRow.after(panel);
+            btn.setAttribute('aria-expanded', 'true');
+            loadRelationsShard(relationsShard(key)).then(shard => {
+                panel.textContent = '';
+                fillRelationsPanel(doc, panel, shard[key]);
+            }, () => {
+                panel.textContent = 'Couldn’t load this. Tap again to retry.';
+                const failed = panel;
+                panel = null;
+                btn.addEventListener('click', () => failed.remove(), { once: true });
+            });
+        });
+        // First chip after Apple Music: it's the one thing here that isn't a
+        // search link, so it shouldn't hide at the far end of a swipe row.
+        const apple = linksRow.querySelector('.apple-music-link');
+        if (apple) apple.after(btn); else linksRow.prepend(btn);
+    }
+
+    // The panel body for one relations/NN.json entry: up to three short
+    // lists, each song with the same link chips as a track row (Apple Music,
+    // YouTube, Tidal, Vinyl, CD, Wikipedia), plus a MusicBrainz credit.
+    function fillRelationsPanel(doc, panel, entry) {
+        if (!entry) { panel.textContent = 'Nothing found.'; return; }
+        const groups = [
+            ['Samples', entry.samples],
+            ['Sampled in', entry.sampledBy],
+            ['Other versions', entry.otherVersions]
+        ];
+        groups.forEach(([heading, list]) => {
+            if (!list || !list.length) return;
+            const section = doc.createElement('section');
+            const h = doc.createElement('h4');
+            h.textContent = heading;
+            if (heading === 'Other versions' && entry.versionsTotal) {
+                const more = doc.createElement('span');
+                more.className = 'chip-sub';
+                more.textContent = ` ${list.length} of ${entry.versionsTotal}`;
+                h.appendChild(more);
+            }
+            section.appendChild(h);
+            const ul = doc.createElement('ul');
+            list.forEach(ref => {
+                const li = doc.createElement('li');
+                const name = doc.createElement('div');
+                name.className = 'rel-name';
+                const t = doc.createElement('span');
+                t.className = 'rel-title';
+                t.textContent = ref.title;
+                const by = doc.createElement('span');
+                by.className = 'rel-artist';
+                by.textContent = ref.artist;
+                name.appendChild(t);
+                name.appendChild(by);
+                li.appendChild(name);
+                // Same chips as a main track row (listen, buy, read), so a
+                // sampled song is as easy to find or buy as the one on air.
+                const chips = renderTrackLinks(doc, searchLinks(ref));
+                chips.classList.add('rel-links');
+                li.appendChild(chips);
+                ul.appendChild(li);
+            });
+            section.appendChild(ul);
+            panel.appendChild(section);
+        });
+        const src = doc.createElement('a');
+        src.className = 'rel-source';
+        src.href = entry.versionsTotal && entry.workId
+            ? `https://musicbrainz.org/work/${encodeURIComponent(entry.workId)}`
+            : `https://musicbrainz.org/recording/${encodeURIComponent(entry.mbid)}`;
+        src.target = '_blank';
+        src.rel = 'noopener';
+        src.textContent = entry.versionsTotal ? 'All versions on MusicBrainz' : 'Source: MusicBrainz';
+        panel.appendChild(src);
+    }
+
     return {
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks,
+        relationsShard, relationsChip, attachRelations, loadRelationsIndex
     };
 }));

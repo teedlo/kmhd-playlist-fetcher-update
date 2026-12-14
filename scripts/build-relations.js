@@ -2,7 +2,8 @@
 // scripts/build-relations.js
 //
 // Precomputes "samples", "sampled by" and "other versions" (cover/alternate
-// recording) links for every unique track in headnod-tracks.json, using
+// recording) links for every unique track in headnod-tracks.json AND every
+// track KMHD has played on any day in enrich/ (the daily playlist), using
 // MusicBrainz — the only free, no-auth, publish-friendly (CC0 core data)
 // source found for this. WhoSampled has no public API and forbids scraping
 // (and Spotify acquired it in Nov 2025); SecondHandSongs' free tier is
@@ -14,8 +15,31 @@
 // every list empty, meaning "checked, nothing found") is never looked up
 // again — the same "known" precedent build-enrich.js uses for iTunes.
 //
+// Order of work: Headnod tracks first (most-played first), then daily
+// playlist tracks from enrich/, newest day first, so whatever aired
+// recently gets its samples chip before the deep backlog does.
+//
+// Album names: every related song the pages show (samples, sampled in, and
+// the first LITE_MAX_VERSIONS other versions) gets one more MusicBrainz call
+// for the album it first came out on (pickAlbum: earliest official album,
+// EP or single, skipping compilations, live, remix and DJ-mix releases), so
+// its Vinyl/CD links can search "artist album". Cached by recording mbid in
+// albums.json (null = looked up, nothing usable), never looked up twice.
+// Order: new Headnod tracks, then albums for every related song already
+// known, then daily-playlist tracks (each followed by its own albums).
+//
+// Every run also writes the relations/ directory, which is what the pages
+// load (relations.json is the full build cache and is not served):
+//   relations/index.json  every track with at least one relation, mapped to
+//                         its counts [samples, sampledBy, otherVersions].
+//                         Small, loaded once per page, decides which rows
+//                         get a Samples chip.
+//   relations/NN.json     the details (liteEntry) for the tracks whose
+//                         PlaylistUtils.relationsShard(key) is NN, fetched
+//                         only when someone opens a panel.
+//
 // Usage:
-//   node scripts/build-relations.js                       # every unresolved track in headnod-tracks.json
+//   node scripts/build-relations.js                       # every unresolved track (Headnod + enrich/)
 //   node scripts/build-relations.js --max-lookups 200      # spend at most 200 MusicBrainz calls this run
 //   node scripts/build-relations.js --source headnod-tracks.json --out relations.json
 //   node scripts/build-relations.js --dry-run
@@ -39,7 +63,11 @@
 //                        with it. This is what actually happened on this
 //                        script's first scheduled run.
 //   --source PATH       track source file (default headnod-tracks.json)
+//   --enrich-dir PATH   per-day enrich/ directory to also cover (default
+//                        enrich/); pass --no-enrich to skip it
 //   --out PATH          output file (default relations.json)
+//   --lite-dir PATH     page-facing output directory (default relations/)
+//   --albums PATH       album-name cache (default albums.json)
 //   --dry-run           build and report, but write nothing
 //
 // No dependencies; Node 18+ (global fetch). Run from anywhere: paths are
@@ -60,6 +88,12 @@ const PlaylistUtils = require('../playlist-utils.js');
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_SOURCE = path.join(ROOT, 'headnod-tracks.json');
 const DEFAULT_OUT = path.join(ROOT, 'relations.json');
+const DEFAULT_ENRICH_DIR = path.join(ROOT, 'enrich');
+const DEFAULT_ALBUMS = path.join(ROOT, 'albums.json');
+const DEFAULT_LITE_DIR = path.join(ROOT, 'relations');
+// "Other versions" kept per track in the relations/ shards. A standard can
+// have hundreds (985 for one), and the page only lists a handful anyway.
+const LITE_MAX_VERSIONS = 12;
 
 const MB_RECORDING = 'https://musicbrainz.org/ws/2/recording';
 const MB_WORK = 'https://musicbrainz.org/ws/2/work';
@@ -96,6 +130,10 @@ function parseArgs(argv) {
             case '--time-budget-ms': opts.timeBudgetMs = num(a); break;
             case '--source': opts.source = args.shift(); break;
             case '--out': opts.out = args.shift(); break;
+            case '--lite-dir': opts.liteDir = args.shift(); break;
+            case '--enrich-dir': opts.enrichDir = args.shift(); break;
+            case '--no-enrich': opts.noEnrich = true; break;
+            case '--albums': opts.albums = args.shift(); break;
             case '--dry-run': opts.dryRun = true; break;
             case '--help': case '-h': opts.help = true; break;
             default: throw new Error(`Unknown option: ${a}`);
@@ -131,6 +169,37 @@ function relationKeys(tracks) {
     return keys;
 }
 
+// The unique keys of every enrich/YYYY-MM-DD.json in dir, newest day first,
+// each as {artist, title} split back out of its "artist|title" key. Keys
+// are lowercased, which is fine: MusicBrainz search is case-insensitive and
+// pickBestMatch compares lowercased artists anyway. A key with more than one
+// "|" is ambiguous (which pipe splits artist from title?), so it's skipped.
+function enrichKeys(dir) {
+    const keys = new Map();
+    let files;
+    try {
+        files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+    } catch (e) {
+        return keys;
+    }
+    for (const f of files) {
+        let data;
+        try {
+            data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+        } catch (e) {
+            continue;
+        }
+        Object.keys((data && data.tracks) || {}).forEach(key => {
+            if (keys.has(key)) return;
+            const parts = key.split('|');
+            if (parts.length !== 2 || !parts[0] || !parts[1]) return;
+            if (PlaylistUtils.isStationLegalId(parts[1])) return;
+            keys.set(key, { artist: parts[0], title: parts[1] });
+        });
+    }
+    return keys;
+}
+
 // ---------------- MusicBrainz ----------------
 
 // Lucene special characters that would otherwise break a quoted phrase in
@@ -146,6 +215,63 @@ function mbSearchUrl(meta) {
 
 function mbRecordingUrl(mbid) {
     return `${MB_RECORDING}/${encodeURIComponent(mbid)}?inc=recording-rels+work-rels+artist-credits&fmt=json`;
+}
+
+function mbRecordingReleasesUrl(mbid) {
+    return `${MB_RECORDING}/${encodeURIComponent(mbid)}?inc=releases+release-groups&fmt=json`;
+}
+
+// The album a recording first came out on, from a recording lookup with
+// inc=releases+release-groups, or null. Official releases only; release
+// groups that are compilations, live, remixes, DJ mixes or soundtracks are
+// skipped (a "Greatest Hits" title finds the wrong record on eBay). Albums
+// and EPs beat singles; then earliest date wins (undated releases last).
+const SKIP_SECONDARY = new Set(['Compilation', 'Live', 'Remix', 'DJ-mix', 'Mixtape/Street', 'Soundtrack']);
+const PRIMARY_RANK = { Album: 0, EP: 1, Single: 2 };
+function pickAlbum(data) {
+    const releases = (data && Array.isArray(data.releases)) ? data.releases : [];
+    const candidates = releases.filter(r => {
+        if (!r || !r.title) return false;
+        if (r.status && r.status !== 'Official') return false;
+        const rg = r['release-group'] || {};
+        if (!(rg['primary-type'] in PRIMARY_RANK)) return false;
+        return !(rg['secondary-types'] || []).some(t => SKIP_SECONDARY.has(t));
+    });
+    if (!candidates.length) return null;
+    const dateKey = r => r.date || '9999';
+    candidates.sort((a, b) =>
+        PRIMARY_RANK[a['release-group']['primary-type']] - PRIMARY_RANK[b['release-group']['primary-type']]
+        || dateKey(a).localeCompare(dateKey(b)));
+    return candidates[0].title;
+}
+
+// The related songs a page will show for one relations.json entry (same
+// lists and cap as liteEntry), for album lookups.
+function visibleRefs(entry) {
+    if (!entry) return [];
+    return [
+        ...(entry.samples || []),
+        ...(entry.sampledBy || []),
+        ...(entry.otherVersions || []).slice(0, LITE_MAX_VERSIONS)
+    ].filter(r => r && r.mbid);
+}
+
+function loadAlbums(file) {
+    try {
+        const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return (data && data.albums && typeof data.albums === 'object') ? data.albums : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+const ALBUMS_NOTE = 'Built by scripts/build-relations.js from MusicBrainz (CC0): recording mbid -> the album it first came out on (pickAlbum), for songs shown in the Samples panel. null = looked up, nothing usable. Do not edit by hand.';
+
+function writeAlbumsFile(file, albums) {
+    const lines = Object.keys(albums).sort().map(k => `    ${JSON.stringify(k)}: ${JSON.stringify(albums[k])}`);
+    const tmp = `${file}.tmp`;
+    fs.writeFileSync(tmp, `{\n  "note": ${JSON.stringify(ALBUMS_NOTE)},\n  "albums": {\n${lines.join(',\n')}\n  }\n}\n`);
+    fs.renameSync(tmp, file);
 }
 
 function mbWorkUrl(workId) {
@@ -331,6 +457,71 @@ function loadKnown(file) {
     }
 }
 
+// The page-facing slice of one relations.json entry, or null when it has no
+// relations at all. Related tracks drop their mbid (the pages only show
+// artist/title); otherVersions is capped at LITE_MAX_VERSIONS, with the real
+// count in versionsTotal so the page can say "12 of 985".
+function liteEntry(entry, albums) {
+    if (!entry) return null;
+    const ref = r => {
+        const out = { artist: r.artist, title: r.title };
+        const album = albums && r.mbid ? albums[r.mbid] : null;
+        if (album) out.album = album;
+        return out;
+    };
+    const samples = entry.samples || [];
+    const sampledBy = entry.sampledBy || [];
+    const versions = entry.otherVersions || [];
+    if (!samples.length && !sampledBy.length && !versions.length) return null;
+    const out = { mbid: entry.mbid };
+    if (samples.length) out.samples = samples.map(ref);
+    if (sampledBy.length) out.sampledBy = sampledBy.map(ref);
+    if (versions.length) {
+        out.otherVersions = versions.slice(0, LITE_MAX_VERSIONS).map(ref);
+        if (versions.length > LITE_MAX_VERSIONS) {
+            out.versionsTotal = versions.length;
+            out.workId = entry.workId;
+        }
+    }
+    return out;
+}
+
+// The page-facing files as {filename: contents}: index.json plus one shard
+// per non-empty PlaylistUtils.relationsShard bucket. Keys sorted, one track
+// per line, so an unchanged corpus rewrites byte-identical files.
+function buildLiteFiles(tracks, albums) {
+    const index = [];
+    const shards = new Map();
+    Object.keys(tracks).sort().forEach(k => {
+        const e = liteEntry(tracks[k], albums);
+        if (!e) return;
+        const counts = [(e.samples || []).length, (e.sampledBy || []).length, e.versionsTotal || (e.otherVersions || []).length];
+        index.push(`${JSON.stringify(k)}:${JSON.stringify(counts)}`);
+        const shard = PlaylistUtils.relationsShard(k);
+        if (!shards.has(shard)) shards.set(shard, []);
+        shards.get(shard).push(`${JSON.stringify(k)}:${JSON.stringify(e)}`);
+    });
+    const files = { 'index.json': `{\n${index.join(',\n')}\n}\n` };
+    for (const [shard, lines] of shards) files[`${shard}.json`] = `{\n${lines.join(',\n')}\n}\n`;
+    return files;
+}
+
+// Writes buildLiteFiles(tracks) into dir, and removes any stale NN.json
+// shard that no longer has entries.
+function writeLiteFiles(dir, tracks, albums) {
+    const files = buildLiteFiles(tracks, albums);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.readdirSync(dir).forEach(f => {
+        if (/^[0-9a-f]{2}\.json$/.test(f) && !(f in files)) fs.unlinkSync(path.join(dir, f));
+    });
+    for (const [name, body] of Object.entries(files)) {
+        const file = path.join(dir, name);
+        let old = null;
+        try { old = fs.readFileSync(file, 'utf8'); } catch (e) { /* new file */ }
+        if (old !== body) fs.writeFileSync(file, body);
+    }
+}
+
 // One track per line, keys sorted: small diffs on a rerun, byte-identical
 // output when nothing changed.
 function serializeRelationsFile(tracks) {
@@ -377,6 +568,8 @@ async function main(argv) {
 
     const keys = relationKeys(source.tracks);
     const known = loadKnown(outFile);
+    const liteDir = opts.liteDir || DEFAULT_LITE_DIR;
+    const dailyKeys = opts.noEnrich ? new Map() : enrichKeys(opts.enrichDir || DEFAULT_ENRICH_DIR);
     // Most-played first: headnod-tracks.json lists tracks chronologically
     // (earliest Friday first), and a budget-limited run — every run, given
     // MusicBrainz's rate limit — would otherwise spend years of real-world
@@ -384,18 +577,52 @@ async function main(argv) {
     // reaching the tracks that actually surface on headnod-stats.html's
     // leaderboard. This ordering is a live rebuild each run, not persisted,
     // so a track's priority stays current as its play count grows.
+    const albumsFile = opts.albums || DEFAULT_ALBUMS;
+    const albums = loadAlbums(albumsFile);
     const unresolved = [...keys.entries()]
         .filter(([key]) => !(key in known))
         .sort((a, b) => b[1].playCount - a[1].playCount);
-    log(`${keys.size} unique track(s) in ${sourceFile}, ${keys.size - unresolved.length} already known, ${unresolved.length} to look up (most-played first)`);
+    const headnodCount = unresolved.length;
+    // Then the daily playlist's tracks, newest day first (enrichKeys order).
+    for (const [key, meta] of dailyKeys) {
+        if (!(key in known) && !keys.has(key)) unresolved.push([key, meta]);
+    }
+    log(`${keys.size} unique track(s) in ${sourceFile}, ${keys.size - headnodCount} already known, ${headnodCount} to look up (most-played first); `
+        + `${unresolved.length - headnodCount} more from ${dailyKeys.size} unique daily-playlist track(s) (newest first)`);
 
     const call = makeThrottledCall({ intervalMs: opts.intervalMs, maxAttempts: opts.maxAttempts, backoffMs: opts.backoffMs, log });
     const tracks = { ...known };
     let budget = opts.maxLookups;
     let stopped = false;
     let outOfTime = false;
-    let matched = 0, unmatched = 0, skipped = 0, withRelations = 0;
+    let matched = 0, unmatched = 0, skipped = 0, withRelations = 0, albumLookups = 0;
     const deadline = Date.now() + opts.timeBudgetMs;
+
+    // Looks up the album for every ref not already in albums.json, one call
+    // each, within the same budget/deadline. Returns false once the run
+    // should stop.
+    async function lookupAlbums(refs) {
+        for (const ref of refs) {
+            if (ref.mbid in albums) continue;
+            if (stopped || budget <= 0) return false;
+            if (Date.now() >= deadline) { outOfTime = true; return false; }
+            budget--;
+            let res;
+            try {
+                res = await call(mbRecordingReleasesUrl(ref.mbid));
+            } catch (e) {
+                if (!(e instanceof LookupUnavailable)) throw e;
+                log(`  ${e.message}`);
+                stopped = true;
+                return false;
+            }
+            if (res.skipped) continue;
+            albums[ref.mbid] = pickAlbum(res.data);
+            albumLookups++;
+            if (!opts.dryRun) writeAlbumsFile(albumsFile, albums);
+        }
+        return true;
+    }
 
     // Checkpointed after every resolved track (not just once at the end):
     // a run can be killed mid-lookup by CI's job timeout (a real GitHub
@@ -408,7 +635,14 @@ async function main(argv) {
     // the workflow's commit step (which runs only after this whole process
     // exits) never gets a chance to run at all, and every checkpoint since
     // the last commit is lost along with the killed job.
-    for (const [key, meta] of unresolved) {
+    let albumsCaughtUp = false;
+    for (const [i, [key, meta]] of unresolved.entries()) {
+        // Once the Headnod tracks are done, catch up albums for every
+        // related song already known before starting the daily backlog.
+        if (i === headnodCount && !albumsCaughtUp) {
+            albumsCaughtUp = true;
+            if (!await lookupAlbums(Object.values(tracks).flatMap(visibleRefs))) break;
+        }
         if (stopped || budget <= 0) break;
         if (Date.now() >= deadline) { outOfTime = true; break; }
         budget--;
@@ -426,11 +660,17 @@ async function main(argv) {
         if (result.entry.mbid) matched++; else unmatched++;
         if (result.entry.samples.length || result.entry.sampledBy.length || result.entry.otherVersions.length) withRelations++;
         if (!opts.dryRun) writeRelationsFile(outFile, tracks);
+        if (i >= headnodCount && !await lookupAlbums(visibleRefs(result.entry))) break;
     }
+    if (!albumsCaughtUp && !stopped && !outOfTime && budget > 0) {
+        await lookupAlbums(Object.values(tracks).flatMap(visibleRefs));
+    }
+
+    if (!opts.dryRun) writeLiteFiles(liteDir, tracks, albums);
 
     const leftForNextRun = unresolved.length - (matched + unmatched + skipped);
     log(`Done: ${matched} matched (${withRelations} with at least one relation), ${unmatched} no confident match, `
-        + `${skipped} skipped, ${leftForNextRun} left for next run; ${call.stats.calls} MusicBrainz call(s), ${call.stats.retries} retried`);
+        + `${skipped} skipped, ${leftForNextRun} left for next run; ${albumLookups} album(s) looked up; ${call.stats.calls} MusicBrainz call(s), ${call.stats.retries} retried`);
 
     if (stopped) console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'WARNING: ') + 'stopped early because MusicBrainz kept failing; remaining tracks left for a later run');
     if (outOfTime) log(`Stopped at the --time-budget-ms deadline with ${leftForNextRun} track(s) left for a later run.`);
@@ -440,7 +680,9 @@ async function main(argv) {
 module.exports = {
     relationKeys, luceneEscape, mbSearchUrl, mbRecordingUrl, mbWorkUrl, creditName, pickBestMatch,
     parseRecordingRelations, parseWorkRecordings, makeThrottledCall, LookupUnavailable, resolveTrack,
-    loadKnown, serializeRelationsFile, parseArgs, DEFAULT_SOURCE, DEFAULT_OUT
+    loadKnown, serializeRelationsFile, parseArgs, DEFAULT_SOURCE, DEFAULT_OUT,
+    enrichKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
+    pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums
 };
 
 if (require.main === module) {

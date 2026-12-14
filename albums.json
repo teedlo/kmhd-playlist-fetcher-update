@@ -1,0 +1,4 @@
+{
+  "note": "Built by scripts/build-relations.js from MusicBrainz (CC0): recording mbid -> the album it first came out on (pickAlbum), for songs shown in the Samples panel. null = looked up, nothing usable. Do not edit by hand.",
+  "albums": {}
+}

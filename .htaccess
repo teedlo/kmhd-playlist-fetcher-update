@@ -32,6 +32,11 @@
     <FilesMatch "^relations\.json$">
         Header set Cache-Control "max-age=3600, must-revalidate"
     </FilesMatch>
+    # relations/index.json and relations/NN.json (the page-facing split of
+    # relations.json, same daily cadence) need the same override.
+    <FilesMatch "^(index|[0-9a-f]{2})\.json$">
+        Header set Cache-Control "max-age=3600, must-revalidate"
+    </FilesMatch>
 </IfModule>
 
 # The server gzips HTML and JS on its own but not JSON. A day's link file

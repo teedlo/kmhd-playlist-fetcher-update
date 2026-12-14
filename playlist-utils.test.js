@@ -405,3 +405,20 @@ test('renderTrackLinks: builds a .track-links row of <a> chips using the given d
     assert.equal(cd.children[2].className, 'chip-sub');
     assert.equal(cd.children[2].textContent, 'eBay');
 });
+
+const PlaylistUtils = require('./playlist-utils.js');
+
+test('relationsShard is stable, two hex digits, and spreads keys', () => {
+    assert.equal(PlaylistUtils.relationsShard('bob james|nautilus'), PlaylistUtils.relationsShard('bob james|nautilus'));
+    assert.match(PlaylistUtils.relationsShard('x|y'), /^[0-9a-f]{2}$/);
+    const seen = new Set();
+    for (let i = 0; i < 500; i++) seen.add(PlaylistUtils.relationsShard(`artist ${i}|song`));
+    assert.ok(seen.size > 40);
+});
+
+test('relationsChip says Samples when there is any sampling, else Versions', () => {
+    assert.deepEqual(PlaylistUtils.relationsChip([1, 2, 3]), { label: 'Samples', sub: '6' });
+    assert.deepEqual(PlaylistUtils.relationsChip([0, 0, 4]), { label: 'Versions', sub: '4' });
+    assert.equal(PlaylistUtils.relationsChip([0, 0, 0]), null);
+    assert.equal(PlaylistUtils.relationsChip(undefined), null);
+});

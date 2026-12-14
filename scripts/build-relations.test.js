@@ -274,3 +274,93 @@ test('parseArgs: rejects unknown flags and bad values', () => {
     assert.equal(R.parseArgs(['--source', 'x.json', '--out', 'y.json']).source, 'x.json');
     assert.equal(R.parseArgs(['--time-budget-ms', '90000']).timeBudgetMs, 90000);
 });
+
+// ---------------- daily playlist coverage + page-facing files ----------------
+
+test('enrichKeys reads every day file newest first and skips ambiguous keys', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-enrich-'));
+    fs.writeFileSync(path.join(dir, '2026-01-01.json'), JSON.stringify({ tracks: { 'old artist|old song': null, 'shared|song': null } }));
+    fs.writeFileSync(path.join(dir, '2026-02-01.json'), JSON.stringify({ tracks: { 'new artist|new song': null, 'shared|song': null, 'a|b|c': null } }));
+    fs.writeFileSync(path.join(dir, 'notes.txt'), 'ignored');
+    const keys = R.enrichKeys(dir);
+    assert.deepEqual([...keys.keys()], ['new artist|new song', 'shared|song', 'old artist|old song']);
+    assert.deepEqual(keys.get('new artist|new song'), { artist: 'new artist', title: 'new song' });
+});
+
+test('enrichKeys returns an empty map for a missing directory', () => {
+    assert.equal(R.enrichKeys(path.join(os.tmpdir(), 'does-not-exist-' + Date.now())).size, 0);
+});
+
+test('liteEntry drops empty entries, mbids of refs, and caps other versions', () => {
+    assert.equal(R.liteEntry({ mbid: null, samples: [], sampledBy: [], workId: null, otherVersions: [] }), null);
+    const versions = Array.from({ length: R.LITE_MAX_VERSIONS + 3 }, (_, i) => ({ artist: 'A' + i, title: 'T', mbid: 'm' + i }));
+    const e = R.liteEntry({ mbid: 'self', samples: [{ artist: 'X', title: 'Y', mbid: 'z' }], sampledBy: [], workId: 'w', otherVersions: versions });
+    assert.deepEqual(e.samples, [{ artist: 'X', title: 'Y' }]);
+    assert.equal(e.sampledBy, undefined);
+    assert.equal(e.otherVersions.length, R.LITE_MAX_VERSIONS);
+    assert.equal(e.versionsTotal, R.LITE_MAX_VERSIONS + 3);
+    assert.equal(e.workId, 'w');
+    assert.equal(e.mbid, 'self');
+});
+
+test('buildLiteFiles writes an index of counts and puts each entry in its shard', () => {
+    const PlaylistUtils = require('../playlist-utils.js');
+    const tracks = {
+        'bob james|nautilus': { mbid: 'n', samples: [], sampledBy: [{ artist: 'ATCQ', title: 'Clap', mbid: 'c' }], workId: 'w', otherVersions: [{ artist: 'B', title: 'N', mbid: 'v' }] },
+        'nobody|nothing': { mbid: null, samples: [], sampledBy: [], workId: null, otherVersions: [] }
+    };
+    const files = R.buildLiteFiles(tracks);
+    assert.deepEqual(JSON.parse(files['index.json']), { 'bob james|nautilus': [0, 1, 1] });
+    const shard = PlaylistUtils.relationsShard('bob james|nautilus');
+    assert.deepEqual(Object.keys(files).sort(), [`${shard}.json`, 'index.json'].sort());
+    assert.equal(JSON.parse(files[`${shard}.json`])['bob james|nautilus'].sampledBy[0].title, 'Clap');
+});
+
+test('writeLiteFiles removes shards that no longer have entries', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-lite-'));
+    fs.writeFileSync(path.join(dir, 'zz.json'), 'keep: not a shard name');
+    fs.writeFileSync(path.join(dir, 'ff.json'), '{}');
+    R.writeLiteFiles(dir, {});
+    assert.deepEqual(fs.readdirSync(dir).sort(), ['index.json', 'zz.json']);
+});
+
+// ---------------- album names for related songs ----------------
+
+const rel = (title, date, primary, secondary, status) => ({
+    title, date, status: status || 'Official',
+    'release-group': { 'primary-type': primary, 'secondary-types': secondary || [] }
+});
+
+test('pickAlbum prefers the earliest original album over compilations, live and later reissues', () => {
+    const data = { releases: [
+        rel('Greatest Hits', '1970-01-01', 'Album', ['Compilation']),
+        rel('Live at the Hall', '1968-05-01', 'Album', ['Live']),
+        rel('Nautilus (single)', '1973-01-01', 'Single'),
+        rel('One (Remastered)', '1999-02-02', 'Album'),
+        rel('One', '1974-03-01', 'Album'),
+        rel('Bootleg', '1972-01-01', 'Album', [], 'Bootleg')
+    ] };
+    assert.equal(R.pickAlbum(data), 'One');
+});
+
+test('pickAlbum falls back to a single, puts undated releases last, and gives null when nothing fits', () => {
+    assert.equal(R.pickAlbum({ releases: [rel('Undated', undefined, 'Single'), rel('Dated', '1980', 'Single')] }), 'Dated');
+    assert.equal(R.pickAlbum({ releases: [rel('Best Of', '1990', 'Album', ['Compilation'])] }), null);
+    assert.equal(R.pickAlbum({}), null);
+});
+
+test('visibleRefs covers samples, sampled-in and capped versions with mbids', () => {
+    const versions = Array.from({ length: R.LITE_MAX_VERSIONS + 2 }, (_, i) => ({ artist: 'a', title: 't', mbid: 'v' + i }));
+    const refs = R.visibleRefs({ samples: [{ artist: 'x', title: 'y', mbid: 's' }], sampledBy: [{ artist: 'x', title: 'z' }], otherVersions: versions });
+    assert.equal(refs.length, 1 + R.LITE_MAX_VERSIONS);
+    assert.equal(refs[0].mbid, 's');
+});
+
+test('liteEntry adds a known album to each related song', () => {
+    const e = R.liteEntry(
+        { mbid: 'self', samples: [{ artist: 'X', title: 'Y', mbid: 'm1' }], sampledBy: [{ artist: 'P', title: 'Q', mbid: 'm2' }], otherVersions: [] },
+        { m1: 'The Album', m2: null }
+    );
+    assert.deepEqual(e.samples, [{ artist: 'X', title: 'Y', album: 'The Album' }]);
+    assert.deepEqual(e.sampledBy, [{ artist: 'P', title: 'Q' }]);
+});
