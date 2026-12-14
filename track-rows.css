@@ -252,18 +252,15 @@
         grid-column: 2;
         min-width: 0;
     }
+    /* Titles, artists and albums wrap onto as many lines as they need
+       (jonathan: wrap, don't truncate on phones). */
     tr.track-row .track-title {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
         line-height: 1.25;
+        overflow-wrap: anywhere;
     }
     tr.track-row .column-details > .track-line {
         margin-top: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        overflow-wrap: anywhere;
     }
     /* Chips sit in a 4-column grid of equal cells (usually two rows), not a
        sideways swipe strip, which hid most of them. Icons stay; the
