@@ -371,3 +371,37 @@ test('safeImageUrl: allows only https album-art hosts', () => {
     assert.equal(safeImageUrl(null), null);
     assert.equal(safeImageUrl(''), null);
 });
+
+const { trackLinkChips, renderTrackLinks } = require('./playlist-utils.js');
+
+test('trackLinkChips: six chips in order, Apple Music first with its hook class', () => {
+    const chips = trackLinkChips(searchLinks({ artist: 'Allen Toussaint', title: 'Sweet Dreams', album: 'Connected' }));
+    assert.deepEqual(chips.map(c => c.label), ['Apple Music', 'YouTube', 'Tidal', 'Vinyl', 'CD', 'Wikipedia']);
+    assert.equal(chips[0].className, 'apple-music-link');
+    assert.deepEqual(chips.filter(c => c.sub).map(c => c.sub), ['live', 'eBay', 'eBay']);
+    assert.ok(chips.every(c => typeof c.icon === 'string' && c.icon.startsWith('M')));
+});
+
+test('trackLinkChips: drops links that could not be built', () => {
+    assert.deepEqual(trackLinkChips({ appleMusic: 'https://x', wiki: null }).map(c => c.label), ['Apple Music']);
+    assert.deepEqual(trackLinkChips(null), []);
+});
+
+test('renderTrackLinks: builds a .track-links row of <a> chips using the given document', () => {
+    const el = tag => ({
+        tag, children: [], attrs: {},
+        appendChild(c) { this.children.push(c); return c; },
+        setAttribute(k, v) { this.attrs[k] = v; }
+    });
+    const doc = { createElement: el, createElementNS: (ns, t) => el(t) };
+    const row = renderTrackLinks(doc, { appleMusic: 'https://a', ebayCd: 'https://c' });
+    assert.equal(row.className, 'track-links');
+    assert.equal(row.children.length, 2);
+    const [apple, cd] = row.children;
+    assert.equal(apple.href, 'https://a');
+    assert.equal(apple.className, 'apple-music-link');
+    assert.equal(apple.rel, 'noopener');
+    assert.equal(apple.children[1].textContent, 'Apple Music');
+    assert.equal(cd.children[2].className, 'chip-sub');
+    assert.equal(cd.children[2].textContent, 'eBay');
+});

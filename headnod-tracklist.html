@@ -229,6 +229,7 @@
             table.tracks td { padding: 10px 4px; }
         }
     </style>
+    <link rel="stylesheet" href="track-rows.css?v=20261213">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -288,7 +289,7 @@
      silently breaks any function the old copy doesn't have yet). This page
      doesn't need shows-schedule.js: slot filtering already happened when
      headnod-tracks.json was built. -->
-<script src="playlist-utils.js?v=20261212"></script>
+<script src="playlist-utils.js?v=20261213"></script>
 <script>
     // ------------------------------------------------------------------
     // Every track logged on The Headnod Show, across every Friday we have
@@ -886,25 +887,9 @@
 
         if (title && artist) {
             const links = PlaylistUtils.searchLinks({ title, artist, album });
-            const linksRow = document.createElement('div');
-            linksRow.className = 'track-links';
-            const addLink = (url, label, className, tooltip) => {
-                if (!url) return;
-                const a = document.createElement('a');
-                a.href = url;
-                a.target = '_blank';
-                a.rel = 'noopener';
-                a.textContent = label;
-                if (className) a.className = className;
-                if (tooltip) a.title = tooltip;
-                linksRow.appendChild(a);
-            };
-            addLink(links.appleMusic, 'Apple Music', 'apple-music-link', 'Search Apple Music for this track');
-            addLink(links.youtube, 'Live Video (youtube)');
-            addLink(links.ebayVinyl, 'Vinyl (ebay)');
-            addLink(links.ebayCd, 'CD (ebay)');
-            addLink(links.tidal, 'Tidal');
-            addLink(links.wiki, 'Wiki');
+            // Link chips (Apple Music, YouTube, Tidal, Vinyl, CD, Wikipedia):
+            // one swipeable row on a phone, wrapping on wider screens.
+            const linksRow = PlaylistUtils.renderTrackLinks(document, links);
             detailsCell.appendChild(linksRow);
         }
 
