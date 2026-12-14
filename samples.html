@@ -245,11 +245,12 @@
 <div class="wrap">
 
     <header class="page">
-        <h1>Sample discovery</h1>
+        <h1 id="pageTitle">Sample discovery</h1>
         <p class="tagline">Songs KMHD has played that sample other music, or that other music has sampled.</p>
-        <p class="subline">From MusicBrainz. Grows every few hours as more of the playlist history is checked.</p>
+        <p class="subline" id="subline">From MusicBrainz. Grows every few hours as more of the playlist history is checked.</p>
         <nav class="page">
-            <a class="back-link" href="./">&larr; KMHD playlist</a>
+            <a class="back-link" id="backLink" href="./">&larr; KMHD playlist</a>
+            <a class="back-link" id="allShowsLink" href="samples.html" hidden>All shows</a>
             <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
         </nav>
     </header>
@@ -273,6 +274,7 @@
     </div>
 
     <p id="countLine"></p>
+    <div id="moreWeeksWrap" style="text-align:center; display:none"><button type="button" id="moreWeeks" class="samples-filter-toggle">Check 12 more weeks</button></div>
     <div id="loading">Loading&hellip;</div>
     <div id="error"></div>
 
@@ -284,6 +286,7 @@
     </footer>
 </div>
 
+<script src="shows-schedule.js?v=20261214"></script>
 <script src="playlist-utils.js?v=20261214d"></script>
 <script>
 (function () {
@@ -405,24 +408,112 @@
     function render() {
         const sort = document.getElementById('sortSelect').value;
         const kind = document.getElementById('kindSelect').value;
-        const list = all.filter(i => !kind || i[kind] > 0).sort(sorters[sort] || sorters.recent);
+        const list = visibleList().filter(i => !kind || i[kind] > 0).sort(sorters[sort] || sorters.recent);
         const tbody = document.querySelector('#discoveryTable tbody');
         tbody.innerHTML = '';
         const frag = document.createDocumentFragment();
         list.forEach(i => frag.appendChild(buildRow(i)));
         tbody.appendChild(frag);
-        document.getElementById('countLine').textContent = `${list.length} song${list.length === 1 ? '' : 's'}`;
+        const n = `${list.length} song${list.length === 1 ? '' : 's'}`;
+        document.getElementById('countLine').textContent = show ? `${n} from ${show.name}'s last ${weeksChecked} weeks` : n;
     }
 
     document.getElementById('sortSelect').addEventListener('change', render);
     document.getElementById('kindSelect').addEventListener('change', render);
+
+    // ---------------- ?show=<name>: only songs from that show ----------------
+    // KMHD has no per-show archive, so (like the playlist page's By Show
+    // view) this fetches the show's past airings day by day through the
+    // shared Worker cache, keeps the tracks inside its time slot, and
+    // narrows the list to those. 12 weeks at a time, 4 requests at once.
+    const SHOW_WEEKS = 12;
+    const KMHD_PROXY_URL = 'https://kmhd-playlist-cache.teedlo.workers.dev/';
+    const DAY_CACHE_PREFIX = 'kmhdDay1:';            // same cache as index.html
+    const DAY_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+    let show = null;
+    let weeksChecked = 0;
+    const showPlays = new Map();   // key -> { last, days } within this show
+
+    function dayCacheGet(date) {
+        try {
+            const e = JSON.parse(localStorage.getItem(DAY_CACHE_PREFIX + date) || 'null');
+            return e && (Date.now() - e.t) <= DAY_CACHE_TTL_MS ? e.d : undefined;
+        } catch (e) { return undefined; }
+    }
+    function dayCacheSet(date, data) {
+        try { localStorage.setItem(DAY_CACHE_PREFIX + date, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* full */ }
+    }
+    function fetchDay(date) {
+        const cached = dayCacheGet(date);
+        if (cached !== undefined) return Promise.resolve(cached);
+        return fetch(`${KMHD_PROXY_URL}?day=${encodeURIComponent(date)}`)
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => { const arr = Array.isArray(d) ? d : []; dayCacheSet(date, arr); return arr; })
+            .catch(() => []);
+    }
+
+    async function checkMoreWeeks() {
+        const btn = document.getElementById('moreWeeks');
+        btn.disabled = true;
+        const today = PlaylistUtils.toIsoDate(new Date());
+        const jobs = [];
+        show.slots.forEach(slot => {
+            PlaylistUtils.pastWeekdayDates(slot.weekday, weeksChecked + SHOW_WEEKS, today)
+                .slice(weeksChecked)
+                .forEach(date => jobs.push({ date, slot }));
+        });
+        weeksChecked += SHOW_WEEKS;
+        document.getElementById('countLine').textContent = `Checking ${show.name}'s last ${weeksChecked} weeks…`;
+        let i = 0;
+        async function worker() {
+            while (i < jobs.length) {
+                const { date, slot } = jobs[i++];
+                const items = await fetchDay(date);
+                items.filter(item => PlaylistUtils.trackInSlot(item, slot)).forEach(item => {
+                    const m = PlaylistUtils.mapItemFields(item);
+                    if (!m.title || !m.artist) return;
+                    const key = PlaylistUtils.enrichKey(m);
+                    const p = showPlays.get(key);
+                    if (!p) showPlays.set(key, { last: date, days: 1 });
+                    else { p.days++; if (date > p.last) p.last = date; }
+                });
+            }
+        }
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        btn.disabled = false;
+        render();
+    }
+
+    function visibleList() {
+        if (!show) return all;
+        return all.filter(i => showPlays.has(i.key)).map(i => {
+            const p = showPlays.get(i.key);
+            return Object.assign({}, i, { last: p.last, days: p.days });
+        });
+    }
 
     fetch('relations/discovery.json')
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(list => {
             all = Array.isArray(list) ? list : [];
             document.getElementById('loading').style.display = 'none';
-            render();
+            const name = new URLSearchParams(location.search).get('show');
+            show = name && typeof KmhdShows !== 'undefined'
+                ? KmhdShows.uniqueShows().find(s => s.name === name) || null
+                : null;
+            if (show) {
+                document.getElementById('pageTitle').textContent = `Sample discovery: ${show.name}`;
+                document.title = `Sample discovery: ${show.name} — KMHD Playlist`;
+                document.getElementById('subline').textContent = `Songs played on ${show.name} that sample other music or were sampled. From MusicBrainz.`;
+                document.getElementById('backLink').href = `./?show=${encodeURIComponent(show.name)}`;
+                document.getElementById('backLink').innerHTML = '&larr; ' + show.name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+                document.getElementById('allShowsLink').hidden = false;
+                document.getElementById('moreWeeksWrap').style.display = 'block';
+                document.getElementById('moreWeeks').addEventListener('click', checkMoreWeeks);
+                checkMoreWeeks();
+            } else {
+                render();
+            }
         })
         .catch(() => {
             document.getElementById('loading').style.display = 'none';
