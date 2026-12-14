@@ -285,6 +285,62 @@
                 padding: 8px 4px;
             }
         }
+
+        /* ---- Date picker: a list of days, and each day's shows ---- */
+        .date-picker { position: relative; display: inline-block; margin: 5px; }
+        #dateButton {
+            font-size: 1.5em; padding: 10px 16px; margin: 0; min-width: 10em; text-align: left;
+            background: var(--header-bg); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+        }
+        #datePanel {
+            position: absolute; left: 0; top: calc(100% + 6px); z-index: 20;
+            width: 620px; max-width: calc(100vw - 40px); height: 440px;
+            display: flex; text-align: left; overflow: hidden;
+            background: var(--header-bg); color: var(--fg);
+            border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.45);
+        }
+        #datePanel[hidden] { display: none; }
+        .dp-dates { width: 215px; flex: none; overflow-y: auto; border-right: 1px solid var(--border); }
+        .dp-month { font-size: .78em; color: var(--muted); padding: 10px 12px 4px; text-transform: uppercase; letter-spacing: .05em; }
+        .dp-day {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            padding: 10px 12px; margin: 0; font-size: 1em; text-align: left; cursor: pointer;
+            background: none; color: var(--fg); border: 0; border-left: 3px solid transparent; border-radius: 0;
+        }
+        .dp-day small { color: var(--muted); font-size: .85em; }
+        .dp-day.sel { background: var(--badge-bg); color: var(--badge-fg); border-left-color: var(--link); }
+        .dp-day.current span::after { content: ' \2022'; color: var(--link); }
+        .dp-older { padding: 10px 12px 14px; border-top: 1px solid var(--border); font-size: .9em; color: var(--muted); }
+        .dp-older input { font-size: 1em; padding: 6px; margin: 6px 0 0; display: block; }
+        .dp-shows { flex: 1; overflow-y: auto; }
+        .dp-shows-head {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+            padding: 12px; border-bottom: 1px solid var(--border); font-weight: bold;
+        }
+        .dp-shows-head a { font-weight: normal; font-size: .95em; white-space: nowrap; }
+        .dp-show {
+            display: grid; grid-template-columns: 7.5em 1fr; gap: 8px;
+            padding: 10px 12px; border-bottom: 1px solid var(--border); text-decoration: none;
+        }
+        .dp-show:hover { background: var(--bg); }
+        .dp-show .t { color: var(--muted); font-size: .9em; }
+        .dp-show .n { color: var(--link); }
+        .dp-show .h { display: block; color: var(--muted); font-size: .85em; }
+        .dp-show.whole .n { font-weight: bold; }
+        .dp-acc { display: none; }
+        #episodeBar { display: none; margin: -6px 0 16px; }
+        #episodeBar .sub { color: var(--muted); font-size: 1.05em; margin-bottom: 12px; }
+        #episodeBar .links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        @media (max-width: 600px) {
+            .date-picker { display: block; }
+            #dateButton { width: 100%; }
+            /* Phone: one scrolling list; the picked day opens in place. */
+            #datePanel { position: static; width: 100%; max-width: none; height: auto; max-height: 70vh; margin-top: 6px; display: block; overflow-y: auto; }
+            .dp-dates { width: 100%; border-right: 0; overflow: visible; }
+            .dp-shows { display: none; }
+            .dp-day.sel + .dp-acc { display: block; }
+            .dp-acc .dp-show { padding-left: 22px; }
+        }
     </style>
     <link rel="stylesheet" href="track-rows.css?v=20261214t">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
@@ -306,10 +362,27 @@
     </div>
 
     <h1 id="pageHeader">KMHD Playlist</h1>
+    <!-- One show on one day (?date=&ep=): who, when, and where to go next. -->
+    <div id="episodeBar">
+        <div class="sub" id="episodeSub"></div>
+        <div class="links">
+            <a class="samples-filter-toggle" id="episodeWholeDay" href="./">&lsaquo; Whole day</a>
+            <a class="samples-filter-toggle" id="episodeAll" href="./">All episodes</a>
+        </div>
+    </div>
 
     <form id="dateForm" action="" method="get">
-        <input type="date" id="dateInput" name="date" required>
-        <button type="submit" id="submitButton" disabled>Fetch Playlist</button>
+        <!-- Date picker: a list of days; picking one lists that day's shows
+             (shows-schedule.js), each linking to just that show's tracks
+             (?date=&ep=). #dateInput keeps the current date. -->
+        <div class="date-picker">
+            <button type="button" id="dateButton" aria-haspopup="true" aria-expanded="false">Pick a date ▾</button>
+            <div id="datePanel" hidden>
+                <div class="dp-dates" id="dpDates"></div>
+                <div class="dp-shows" id="dpShows"></div>
+            </div>
+        </div>
+        <input type="hidden" id="dateInput" name="date">
         <select id="showSelect" aria-label="Browse by show">
             <option value="">By Show ▾</option>
         </select>
@@ -384,11 +457,12 @@
             fetchDayPlaylist(date)
                 .then(data => {
                     if (token !== viewToken()) return;  // stale — user switched views since this fetch started
+                    if (currentEpisode) data = data.filter(item => (showForItem(item) || {}).name === currentEpisode.name);
                     renderPlaylist(data);
-                    updatePageHeader(date);
+                    if (currentEpisode) updateEpisodeHeader(date); else updatePageHeader(date);
                     document.getElementById('loading').style.display = 'none';
                     if (data.length === 0) {
-                        document.getElementById('error').textContent = 'No playlist data for that date.';
+                        document.getElementById('error').textContent = currentEpisode ? 'No tracks logged for this show on that date.' : 'No playlist data for that date.';
                         document.getElementById('error').style.display = 'block';
                     }
                 })
@@ -436,7 +510,7 @@
             timeCell.textContent = currentSort === 'year' ? (rowYear ? String(rowYear) : '') : localTime;
             // Which show it aired on, linking to that show's view (where its
             // stats pill lives). Left off inside a single show's view.
-            const airedOn = currentShow ? null : showForItem(item);
+            const airedOn = (currentShow || currentEpisode) ? null : showForItem(item);
             if (airedOn) {
                 const link = document.createElement('a');
                 link.className = 'row-show';
@@ -1144,6 +1218,142 @@
 
         // ---------------- date handling ----------------
 
+
+        // ---------------- Date picker ----------------
+        // A list of recent days (newest first). Picking a day lists the
+        // shows that aired on it, from shows-schedule.js (weekday slots,
+        // skipping a slot before its `since` date). Each show links to
+        // ?date=<day>&ep=<show>: that day's playlist cut to the show.
+        const DATE_LIST_DAYS = 60;
+        let currentEpisode = null;   // { name, host, slot } while viewing one show on one day
+
+        function weekdayOf(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
+        function fmtHour(hhmm) {
+            let h = parseInt(hhmm, 10) % 24;
+            const ap = h < 12 ? 'AM' : 'PM';
+            h = h % 12 || 12;
+            const m = hhmm.slice(3, 5);
+            return m === '00' ? `${h} ${ap}` : `${h}:${m} ${ap}`;
+        }
+        function slotTime(slot) { return `${fmtHour(slot.start)}–${fmtHour(slot.end)}`; }
+        function showsOnDate(iso) {
+            if (typeof KmhdShows === 'undefined') return [];
+            const wd = weekdayOf(iso);
+            return KmhdShows.SHOWS
+                .filter(s => s.weekday === wd && (!s.since || iso >= s.since))
+                .sort((a, b) => a.start.localeCompare(b.start));
+        }
+        function episodeHref(iso, name) { return `?date=${iso}&ep=${encodeURIComponent(name)}`; }
+        function shortDate(iso) {
+            return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+        function longDate(iso) {
+            const d = new Date(iso + 'T00:00:00');
+            const opts = { weekday: 'long', month: 'long', day: 'numeric' };
+            if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+            return d.toLocaleDateString('en-US', opts);
+        }
+
+        function showRowsHtml(iso) {
+            const esc = PlaylistUtils.escapeHtml || (t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+            return showsOnDate(iso).map(s =>
+                `<a class="dp-show" href="${episodeHref(iso, s.name)}"><span class="t">${slotTime(s)}</span>` +
+                `<span class="n">${esc(KmhdShows.libraryTitle(s.name))}${s.host ? `<span class="h">${esc(s.host)}</span>` : ''}</span></a>`
+            ).join('');
+        }
+
+        function renderShowsPane(iso) {
+            const pane = document.getElementById('dpShows');
+            pane.innerHTML = `<div class="dp-shows-head"><span>${longDate(iso)}</span><a href="?date=${iso}">Whole day &rarr;</a></div>` + showRowsHtml(iso);
+            pane.scrollTop = 0;
+        }
+
+        function selectPanelDay(iso) {
+            document.querySelectorAll('#dpDates .dp-day').forEach(b => b.classList.toggle('sel', b.dataset.date === iso));
+            document.querySelectorAll('#dpDates .dp-acc').forEach(acc => {
+                acc.innerHTML = acc.dataset.date === iso
+                    ? `<a class="dp-show whole" href="?date=${iso}"><span class="t">All day</span><span class="n">Whole day</span></a>` + showRowsHtml(iso)
+                    : '';
+            });
+            renderShowsPane(iso);
+        }
+
+        function buildDatePanel(currentIso) {
+            const list = document.getElementById('dpDates');
+            const today = new Date();
+            let html = '', lastMonth = '';
+            const days = [];
+            for (let i = 0; i < DATE_LIST_DAYS; i++) {
+                const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+                days.push(PlaylistUtils.toIsoDate(d));
+            }
+            // A date older than the list still gets a row, at the top.
+            if (currentIso && !days.includes(currentIso)) days.unshift(currentIso);
+            days.forEach(iso => {
+                const d = new Date(iso + 'T00:00:00');
+                const month = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                if (month !== lastMonth) { html += `<div class="dp-month">${month}</div>`; lastMonth = month; }
+                html += `<button type="button" class="dp-day${iso === currentIso ? ' current' : ''}" data-date="${iso}">` +
+                        `<span>${shortDate(iso)}</span><small>${showsOnDate(iso).length} shows</small></button>` +
+                        `<div class="dp-acc" data-date="${iso}"></div>`;
+            });
+            html += `<div class="dp-older"><label for="dpOlder">Older date</label>` +
+                    `<input type="date" id="dpOlder" max="${PlaylistUtils.toIsoDate(today)}" min="2014-01-01"></div>`;
+            list.innerHTML = html;
+            list.addEventListener('click', e => {
+                const b = e.target.closest('.dp-day');
+                if (b) selectPanelDay(b.dataset.date);
+            });
+            document.getElementById('dpOlder').addEventListener('change', e => {
+                if (e.target.value) location.href = `?date=${e.target.value}`;
+            });
+        }
+
+        function setupDatePicker(currentIso) {
+            const btn = document.getElementById('dateButton');
+            const panel = document.getElementById('datePanel');
+            btn.textContent = `${shortDate(currentIso)} ▾`;
+            buildDatePanel(currentIso);
+            const open = () => {
+                panel.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                selectPanelDay(currentIso);
+                const sel = panel.querySelector('.dp-day.sel');
+                if (sel) sel.scrollIntoView({ block: 'nearest' });
+            };
+            const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+            btn.addEventListener('click', () => (panel.hidden ? open() : close()));
+            document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('.date-picker')) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+        }
+
+        function startEpisode(date, name) {
+            const slot = showsOnDate(date).find(s => s.name === name);
+            if (!slot) return false;
+            currentEpisode = { name, host: slot.host, slot };
+            document.getElementById('episodeBar').style.display = 'block';
+            document.getElementById('episodeWholeDay').href = `?date=${date}`;
+            document.getElementById('episodeAll').href = `./?show=${encodeURIComponent(name)}`;
+            document.getElementById('sampleDiscoveryLink').href = `samples.html?show=${encodeURIComponent(name)}`;
+            const statsLink = document.getElementById('showStatsLink');
+            statsLink.href = name === 'The Headnod Show' ? 'headnod-stats.html' : `show-stats.html?show=${encodeURIComponent(name)}`;
+            statsLink.textContent = `${name.replace(/^The\s+/i, '')} Stats`;
+            statsLink.style.display = '';
+            document.getElementById('stationStatsLink').style.display = 'none';
+            updateEpisodeHeader(date);
+            return true;
+        }
+
+        function updateEpisodeHeader(date) {
+            const ep = currentEpisode;
+            document.getElementById('pageHeader').textContent = ep.name;
+            const parts = [];
+            if (ep.host) parts.push(ep.host);
+            parts.push(longDate(date), slotTime(ep.slot));
+            document.getElementById('episodeSub').textContent = parts.join(' · ');
+            document.title = `${ep.name}, ${shortDate(date)} | KMHD Playlist`;
+        }
+
         function getYesterday() {
             const date = new Date();
             date.setDate(date.getDate() - 1);
@@ -1202,6 +1412,8 @@
             if (!show) return;
             document.getElementById('showSelect').value = name;   // keep the dropdown in sync
             currentShow = show;
+            currentEpisode = null;     // leaving a single episode for the show's full history
+            document.getElementById('episodeBar').style.display = 'none';
             showBatchesLoaded = 0;
             showDatesShown = new Set();
             showAllItems = [];
@@ -1485,20 +1697,6 @@
             });
         }
 
-        function enableSubmitButton() {
-            const dateInput = document.getElementById('dateInput');
-            const submitButton = document.getElementById('submitButton');
-            const initialValue = dateInput.value;
-
-            dateInput.addEventListener('change', () => {
-                if (dateInput.value !== initialValue) {
-                    submitButton.disabled = false;
-                } else {
-                    submitButton.disabled = true;
-                }
-            });
-        }
-
         // Check if the page loaded with a date parameter and fetch playlist if true
         window.addEventListener('load', () => {
             // Same guard as headnod.html: a stale cached playlist-utils.js
@@ -1517,8 +1715,10 @@
             }
             const dateInput = document.getElementById('dateInput');
             dateInput.value = date;
+            setupDatePicker(date);
+            const epParam = urlParams.get('ep');
+            if (epParam) startEpisode(date, epParam);
             fetchPlaylist(date);
-            enableSubmitButton();
             setupThemeToggle();
             setupShowBrowsing();
             setupSort();
