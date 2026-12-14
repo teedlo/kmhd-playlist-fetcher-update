@@ -323,3 +323,44 @@ test('writeLiteFiles removes shards that no longer have entries', () => {
     R.writeLiteFiles(dir, {});
     assert.deepEqual(fs.readdirSync(dir).sort(), ['index.json', 'zz.json']);
 });
+
+// ---------------- album names for related songs ----------------
+
+const rel = (title, date, primary, secondary, status) => ({
+    title, date, status: status || 'Official',
+    'release-group': { 'primary-type': primary, 'secondary-types': secondary || [] }
+});
+
+test('pickAlbum prefers the earliest original album over compilations, live and later reissues', () => {
+    const data = { releases: [
+        rel('Greatest Hits', '1970-01-01', 'Album', ['Compilation']),
+        rel('Live at the Hall', '1968-05-01', 'Album', ['Live']),
+        rel('Nautilus (single)', '1973-01-01', 'Single'),
+        rel('One (Remastered)', '1999-02-02', 'Album'),
+        rel('One', '1974-03-01', 'Album'),
+        rel('Bootleg', '1972-01-01', 'Album', [], 'Bootleg')
+    ] };
+    assert.equal(R.pickAlbum(data), 'One');
+});
+
+test('pickAlbum falls back to a single, puts undated releases last, and gives null when nothing fits', () => {
+    assert.equal(R.pickAlbum({ releases: [rel('Undated', undefined, 'Single'), rel('Dated', '1980', 'Single')] }), 'Dated');
+    assert.equal(R.pickAlbum({ releases: [rel('Best Of', '1990', 'Album', ['Compilation'])] }), null);
+    assert.equal(R.pickAlbum({}), null);
+});
+
+test('visibleRefs covers samples, sampled-in and capped versions with mbids', () => {
+    const versions = Array.from({ length: R.LITE_MAX_VERSIONS + 2 }, (_, i) => ({ artist: 'a', title: 't', mbid: 'v' + i }));
+    const refs = R.visibleRefs({ samples: [{ artist: 'x', title: 'y', mbid: 's' }], sampledBy: [{ artist: 'x', title: 'z' }], otherVersions: versions });
+    assert.equal(refs.length, 1 + R.LITE_MAX_VERSIONS);
+    assert.equal(refs[0].mbid, 's');
+});
+
+test('liteEntry adds a known album to each related song', () => {
+    const e = R.liteEntry(
+        { mbid: 'self', samples: [{ artist: 'X', title: 'Y', mbid: 'm1' }], sampledBy: [{ artist: 'P', title: 'Q', mbid: 'm2' }], otherVersions: [] },
+        { m1: 'The Album', m2: null }
+    );
+    assert.deepEqual(e.samples, [{ artist: 'X', title: 'Y', album: 'The Album' }]);
+    assert.deepEqual(e.sampledBy, [{ artist: 'P', title: 'Q' }]);
+});
