@@ -1,0 +1,13 @@
+name: Probe player credits (one-off)
+on:
+  push:
+    branches: [probe-credits]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/probe-credits.js 50
