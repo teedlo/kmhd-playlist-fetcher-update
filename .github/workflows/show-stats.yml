@@ -45,10 +45,15 @@ jobs:
       - name: Build show stats
         run: node scripts/build-show-stats.js
 
+      # Station-wide year/month pages (station-stats.html), from the same
+      # plays/ files. No network.
+      - name: Build station stats
+        run: node scripts/build-station-stats.js
+
       - name: Commit any changes
         id: commit
         run: |
-          git add plays show-stats
+          git add plays show-stats station-stats
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -57,7 +62,7 @@ jobs:
           git config user.name teedlo
           git config user.email 213245817+teedlo@users.noreply.github.com
           git commit -m "Update show stats ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          # Only this workflow writes plays/ and show-stats/, so rebasing
+          # Only this workflow writes plays/, show-stats/ and station-stats/, so rebasing
           # over anyone else's push never has to discard anything of ours.
           pushed=false
           for attempt in 1 2 3 4 5; do
