@@ -288,6 +288,7 @@
     <div id="error"></div>
 
     <table class="tracks" id="discoveryTable"><tbody></tbody></table>
+    <div style="text-align:center; margin: 12px 0"><button type="button" id="showMoreRows" class="samples-filter-toggle" hidden>Show 20 more</button></div>
 
     <footer>
         Data from <a href="https://www.kmhd.org/playlist/" target="_blank" rel="noopener">KMHD</a> and <a href="https://musicbrainz.org" target="_blank" rel="noopener">MusicBrainz</a> (CC0). Album art and links from iTunes Search.
@@ -414,6 +415,17 @@
         artist: (a, b) => a.artist.localeCompare(b.artist, 'en', { sensitivity: 'base' }) || a.title.localeCompare(b.title)
     };
 
+    let currentList = [], shownRows = 0;
+    function showMoreRows() {
+        const tbody = document.querySelector('#discoveryTable tbody');
+        const step = shownRows ? 20 : 10;
+        const frag = document.createDocumentFragment();
+        currentList.slice(shownRows, shownRows + step).forEach(i => frag.appendChild(buildRow(i)));
+        tbody.appendChild(frag);
+        shownRows += step;
+        document.getElementById('showMoreRows').hidden = shownRows >= currentList.length;
+    }
+
     function render() {
         const sort = document.getElementById('sortSelect').value;
         const checked = document.querySelector('input[name="kind"]:checked');
@@ -421,13 +433,15 @@
         const list = visibleList().filter(i => !kind || i[kind] > 0).sort(sorters[sort] || sorters.recent);
         const tbody = document.querySelector('#discoveryTable tbody');
         tbody.innerHTML = '';
-        const frag = document.createDocumentFragment();
-        list.forEach(i => frag.appendChild(buildRow(i)));
-        tbody.appendChild(frag);
+        // First 10 rows, then 20 more per tap.
+        shownRows = 0;
+        currentList = list;
+        showMoreRows();
         const n = `${list.length} song${list.length === 1 ? '' : 's'}`;
         document.getElementById('countLine').textContent = show ? `${n} from ${show.name}'s last ${weeksChecked} weeks` : n;
     }
 
+    document.getElementById('showMoreRows').addEventListener('click', showMoreRows);
     document.getElementById('sortSelect').addEventListener('change', render);
     document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', render));
 

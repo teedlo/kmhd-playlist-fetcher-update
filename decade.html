@@ -277,6 +277,7 @@
     // Each decade file entry is [decade, distinct tracks, [[title, artist, plays, year, t?, c?], ...]].
     // ------------------------------------------------------------------
 
+    const FIRST_STEP = 10;
     const SHOW_MORE_STEP = 20;
     const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
         'August', 'September', 'October', 'November', 'December'];
@@ -291,7 +292,8 @@
         buttonEl.replaceWith(freshButton);
         let shown = 0;
         function renderNext() {
-            const slice = entries.slice(shown, shown + SHOW_MORE_STEP);
+            // First 10, then 20 more per tap.
+            const slice = entries.slice(shown, shown + (shown ? SHOW_MORE_STEP : FIRST_STEP));
             slice.forEach((entry, i) => {
                 const li = document.createElement('li');
                 const rank = document.createElement('span');
