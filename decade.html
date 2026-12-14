@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decade tracks — KMHD Playlist</title>
+    <script>
+        // Applied before first paint so there's no flash of the wrong theme.
+        // Shares the 'theme' localStorage key with the other pages, so
+        // toggling dark mode anywhere carries over here too.
+        (function () {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* localStorage unavailable; fall back to OS preference via CSS */ }
+        })();
+    </script>
+    <style>
+        /* Same palette as the other pages (WCAG AAA contrast, larger base font). */
+        :root {
+            --bg: #fff;
+            --fg: #333;
+            --header-bg: #eee;
+            --border: #ddd;
+            --link: #0a4fbf;
+            --muted: #545861;
+            --error: #a00;
+            --badge-bg: #eef3fb;
+            --badge-fg: #345;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #16181c;
+                --fg: #e2e2e2;
+                --header-bg: #23262b;
+                --border: #33363c;
+                --link: #6cb2ff;
+                --muted: #b9bcc2;
+                --error: #ff8080;
+                --badge-bg: #1f2a38;
+                --badge-fg: #9cc0e8;
+            }
+        }
+        :root[data-theme="dark"] {
+            --bg: #16181c;
+            --fg: #e2e2e2;
+            --header-bg: #23262b;
+            --border: #33363c;
+            --link: #6cb2ff;
+            --muted: #b9bcc2;
+            --error: #ff8080;
+            --badge-bg: #1f2a38;
+            --badge-fg: #9cc0e8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px 16px 40px;
+            color: var(--fg);
+            background: var(--bg);
+        }
+        .wrap { max-width: 44em; margin: 0 auto; }
+        header.page { text-align: center; margin-bottom: 20px; }
+        h1 { font-size: 2.1em; margin: 0 0 6px; }
+        .tagline { margin: 0 0 4px; font-size: 1.05em; }
+        .subline { margin: 0 0 16px; font-size: 0.95em; color: var(--muted); }
+        nav.page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        a { color: var(--link); }
+        button {
+            font-family: inherit;
+            font-size: 1em;
+            padding: 10px 16px;
+            cursor: pointer;
+            background: var(--header-bg);
+            color: var(--fg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        .back-link {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--header-bg);
+            text-decoration: none;
+        }
+
+        #loading, #error { text-align: center; padding: 12px; }
+        #error { color: var(--error); display: none; }
+
+        section.stat-section { margin: 0 0 36px; }
+        h2 { font-size: 1.3em; margin: 0 0 4px; }
+        .section-note { margin: 0 0 14px; font-size: 0.85em; color: var(--muted); }
+        .filter-toggle {
+            display: flex; align-items: center; gap: 6px;
+            margin: 0 0 14px; font-size: 0.9em; cursor: pointer; width: fit-content;
+        }
+        .filter-toggle input { cursor: pointer; }
+
+        /* ---------------- leaderboards ---------------- */
+        ol.leaderboard { list-style: none; margin: 0; padding: 0; }
+        ol.leaderboard li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 9px 4px;
+            border-top: 1px solid var(--border);
+        }
+        ol.leaderboard li:first-child { border-top: none; }
+        .rank {
+            font-weight: bold;
+            color: var(--muted);
+            width: 2em;
+            flex-shrink: 0;
+            text-align: right;
+        }
+        .entry-name { flex: 1; min-width: 0; }
+        .entry-name .primary { font-weight: bold; }
+        .entry-name .secondary { color: var(--muted); font-size: 0.9em; }
+        .entry-count {
+            color: var(--muted);
+            font-size: 0.9em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .show-more { margin-top: 10px; }
+
+        /* ---------------- bar breakdowns ---------------- */
+        .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+        .bar-label { width: 7.5em; flex-shrink: 0; font-size: 0.9em; text-align: right; }
+        .bar-track {
+            flex: 1;
+            background: var(--header-bg);
+            border-radius: 4px;
+            height: 20px;
+            overflow: hidden;
+        }
+        .bar-fill { background: var(--link); height: 100%; border-radius: 4px; }
+        .bar-count { width: 4.5em; flex-shrink: 0; font-size: 0.85em; color: var(--muted); }
+
+
+        /* ---------------- period picker ---------------- */
+        .period-picker {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+            gap: 8px; margin: 0 0 22px;
+        }
+        .period-picker a {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--header-bg);
+            text-decoration: none;
+        }
+        .period-picker a[aria-current="page"] {
+            background: var(--link); color: var(--bg); border-color: var(--link); font-weight: bold;
+        }
+        .period-picker a[aria-current="true"] { border-color: var(--link); font-weight: bold; }
+        .period-picker select {
+            font-family: inherit; font-size: 1em; padding: 8px 10px;
+            background: var(--header-bg); color: var(--fg);
+            border: 1px solid var(--border); border-radius: 6px;
+        }
+
+        /* ---------------- stat tiles ---------------- */
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+            gap: 10px;
+            margin: 0 0 32px;
+        }
+        .tile {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: var(--header-bg);
+        }
+        .tile .value { font-size: 1.6em; font-weight: bold; line-height: 1.2; }
+        .tile .label { font-size: 0.85em; color: var(--muted); }
+
+        /* ---------------- plays-over-time columns ---------------- */
+        .cols {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 170px;
+            border-bottom: 1px solid var(--border);
+        }
+        .col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            min-width: 0;
+            text-decoration: none;
+        }
+        .col .col-fill { background: var(--link); border-radius: 3px 3px 0 0; min-height: 2px; }
+        .col:hover .col-fill, .col:focus .col-fill { opacity: 0.75; }
+        .col .col-num { font-size: 0.7em; color: var(--muted); text-align: center; white-space: nowrap; }
+        .col-labels { display: flex; gap: 3px; margin-top: 4px; }
+        .col-labels span { flex: 1; min-width: 0; text-align: center; font-size: 0.75em; color: var(--muted); overflow: visible; white-space: nowrap; display: flex; justify-content: center; }
+        .cols.dense .col-num { display: none; }
+
+        footer { margin-top: 32px; text-align: center; font-size: 0.85em; color: var(--muted); }
+        footer a { color: var(--muted); }
+
+        @media (max-width: 600px) {
+            body { padding: 14px 10px 30px; }
+            .bar-label { width: 5.5em; }
+            .cols { gap: 1px; }
+            .col-labels { gap: 1px; }
+            .col .col-num { display: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="track-rows.css?v=20261214g">
+    <!-- Umami Cloud analytics. The free plan allows one website, so this
+         reuses the teedlo.com website's id; filter by hostname
+         playlist.teedlo.com in Umami to see just this site. data-domains
+         keeps local copies and the old /kmhd/ path out of the stats. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="400bbf90-f5a1-455c-bb64-2a2d92e345de" data-domains="playlist.teedlo.com"></script>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="page">
+        <h1 id="pageTitle">Decade tracks</h1>
+        <p class="tagline" id="tagline"></p>
+        <p class="subline" id="rangeLine">Loading&hellip;</p>
+        <nav class="page">
+            <a class="back-link" id="backLink" href="station-stats.html">&larr; Stats</a>
+            <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+    </header>
+
+    <nav class="period-picker" id="decadePicker" aria-label="Pick a decade"></nav>
+
+    <div id="loading">Loading tracks&hellip;</div>
+    <div id="error"></div>
+
+    <main id="statsWrap" hidden>
+        <section class="stat-section">
+            <p class="section-note" id="listNote"></p>
+            <ol class="leaderboard" id="decadeTracks"></ol>
+            <button type="button" class="show-more" data-target="decadeTracks" hidden>Show 20 more</button>
+        </section>
+    </main>
+
+    <footer>
+        Tracklists from <a href="https://www.kmhd.org/playlist/" target="_blank" rel="noopener">KMHD</a>.
+        Album art &amp; links from <a href="https://performance-partners.apple.com/search-api" target="_blank" rel="noopener">iTunes Search</a>.
+        <br>Something wrong, or an image that shouldn't be here? Email <a href="mailto:playlist@teedlo.com?subject=KMHD%20playlist%20report">playlist@teedlo.com</a>.
+    </footer>
+
+</div>
+
+<!-- Bump these stamps with the other pages' when playlist-utils.js or
+     shows-schedule.js change. -->
+<script src="playlist-utils.js?v=20261214f"></script>
+<script src="shows-schedule.js?v=20261214f"></script>
+<script>
+    // ------------------------------------------------------------------
+    // decade.html: every track from one decade of release that KMHD played,
+    // most played first. Opened from a decade bar on a stats page:
+    //   ?d=1970&period=2025        station-wide year or month (station-stats/decades/<period>.json)
+    //   ?d=1970&show=<name>        one show, last two years (show-stats/decades/<slug>.json)
+    //   ?d=1970&headnod=1          The Headnod Show back to 2022 (computed here from headnod-tracks.json)
+    // Each decade file entry is [decade, distinct tracks, [[title, artist, plays, year, t?, c?], ...]].
+    // ------------------------------------------------------------------
+
+    const SHOW_MORE_STEP = 20;
+    const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+
+    function periodName(period) {
+        return period.length === 4 ? period : `${MONTHS_LONG[Number(period.slice(5, 7)) - 1]} ${period.slice(0, 4)}`;
+    }
+
+    function renderLeaderboard(listEl, buttonEl, entries, renderItem) {
+        listEl.innerHTML = '';
+        const freshButton = buttonEl.cloneNode(true);
+        buttonEl.replaceWith(freshButton);
+        let shown = 0;
+        function renderNext() {
+            const slice = entries.slice(shown, shown + SHOW_MORE_STEP);
+            slice.forEach((entry, i) => {
+                const li = document.createElement('li');
+                const rank = document.createElement('span');
+                rank.className = 'rank';
+                rank.textContent = `${shown + i + 1}.`;
+                li.appendChild(rank);
+                li.appendChild(renderItem(entry));
+                const count = document.createElement('span');
+                count.className = 'entry-count';
+                count.textContent = `${entry.count.toLocaleString()} play${entry.count === 1 ? '' : 's'}`;
+                li.appendChild(count);
+                listEl.appendChild(li);
+            });
+            shown += slice.length;
+            freshButton.hidden = shown >= entries.length;
+        }
+        freshButton.addEventListener('click', renderNext);
+        renderNext();
+    }
+
+    function nameCell(primary, secondary, kind, entry) {
+        const span = document.createElement('span');
+        span.className = 'entry-name';
+        const p = document.createElement('span');
+        p.className = 'primary';
+        p.textContent = primary;
+        span.appendChild(p);
+        if (secondary) {
+            span.appendChild(document.createTextNode(' '));
+            const s = document.createElement('span');
+            s.className = 'secondary';
+            s.textContent = secondary;
+            span.appendChild(s);
+        }
+        if (kind && entry) PlaylistUtils.makeStatsEntryToggle(document, p, span, kind, entry);
+        return span;
+    }
+
+    function systemPrefersDark() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function currentTheme() {
+        const saved = (() => { try { return localStorage.getItem('theme'); } catch (e) { return null; } })();
+        if (saved === 'dark' || saved === 'light') return saved;
+        return systemPrefersDark() ? 'dark' : 'light';
+    }
+
+    function applyThemeButtonLabel() {
+        document.getElementById('themeToggle').textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+    }
+
+    function setupThemeToggle() {
+        applyThemeButtonLabel();
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+            applyThemeButtonLabel();
+        });
+    }
+
+    function showError(msg) {
+        document.getElementById('loading').style.display = 'none';
+        const err = document.getElementById('error');
+        err.textContent = msg;
+        err.style.display = 'block';
+        document.getElementById('rangeLine').textContent = '';
+    }
+
+    function fetchJson(url) {
+        return fetch(url).then(r => { if (!r.ok) throw new Error(`${url} responded ${r.status}`); return r.json(); });
+    }
+
+    // Same decade lists as the builds make, from headnod-tracks.json.
+    function headnodDecades(data) {
+        const by = new Map();
+        ((data && data.tracks) || []).forEach(item => {
+            const { title, artist } = PlaylistUtils.mapItemFields(item);
+            if (!title || !artist || PlaylistUtils.isStationLegalId(title)) return;
+            const info = PlaylistUtils.expandEntry(item);
+            const year = PlaylistUtils.trackYear(item) || (info && PlaylistUtils.trackYear(info));
+            if (!year) return;
+            const decade = Math.floor(year / 10) * 10;
+            if (!by.has(decade)) by.set(decade, new Map());
+            const m = by.get(decade);
+            const key = PlaylistUtils.normalizeArtistKey(artist) + '|' + title.trim().toLowerCase();
+            const rec = m.get(key) || { title, artist, year, count: 0, t: null, c: null };
+            rec.count++;
+            if (!rec.t && item.t && item.c) { rec.t = item.t; rec.c = item.c; }
+            m.set(key, rec);
+        });
+        return {
+            decades: Array.from(by.keys()).sort((a, b) => a - b).map(d => {
+                const list = Array.from(by.get(d).values())
+                    .sort((a, b) => b.count - a.count || a.year - b.year || a.title.localeCompare(b.title))
+                    .map(r => [r.title, r.artist, r.count, r.year, r.t, r.c]);
+                return [d, list.length, list];
+            })
+        };
+    }
+
+    window.addEventListener('load', () => {
+        setupThemeToggle();
+        if (typeof PlaylistUtils === 'undefined' || typeof PlaylistUtils.makeStatsEntryToggle !== 'function'
+            || typeof KmhdShows === 'undefined') {
+            showError('This page needs to reload to pick up a recent update. Please refresh (Ctrl/Cmd+Shift+R) and try again.');
+            return;
+        }
+
+        const params = new URLSearchParams(location.search);
+        const decade = Number(params.get('d'));
+        const period = params.get('period');
+        const showName = params.get('show');
+        const back = document.getElementById('backLink');
+        let source, label, url, keep;
+        if (params.get('headnod')) {
+            label = 'The Headnod Show';
+            back.href = 'headnod-stats.html';
+            back.textContent = '\u2190 Headnod stats';
+            keep = 'headnod=1';
+            source = fetchJson('headnod-tracks.json').then(headnodDecades);
+        } else if (showName) {
+            const show = KmhdShows.uniqueShows().find(s => s.name === showName);
+            if (!show) { showError('That show isn\u2019t on KMHD\u2019s schedule.'); return; }
+            label = show.name;
+            back.href = `show-stats.html?show=${encodeURIComponent(show.name)}`;
+            back.textContent = `\u2190 ${show.name} stats`;
+            keep = `show=${encodeURIComponent(show.name)}`;
+            source = fetchJson(`show-stats/decades/${KmhdShows.showSlug(show.name)}.json`);
+        } else if (period && /^\d{4}(-\d{2})?$/.test(period)) {
+            label = `KMHD in ${periodName(period)}`;
+            back.href = `station-stats.html?period=${period}`;
+            back.textContent = `\u2190 ${periodName(period)} stats`;
+            keep = `period=${period}`;
+            source = fetchJson(`station-stats/decades/${period}.json`);
+        } else {
+            showError('Open this from a decade bar on a stats page.');
+            return;
+        }
+
+        source.then(data => {
+            document.getElementById('loading').style.display = 'none';
+            const decades = (data && data.decades) || [];
+            const entry = decades.find(e => e[0] === decade);
+
+            // Decade pills: every decade this source has, current one marked.
+            const nav = document.getElementById('decadePicker');
+            decades.forEach(([d]) => {
+                const a = document.createElement('a');
+                a.href = `?d=${d}&${keep}`;
+                a.textContent = `${d}s`;
+                if (d === decade) a.setAttribute('aria-current', 'page');
+                nav.appendChild(a);
+            });
+
+            if (!entry) { showError(`No tracks from the ${decade || '?'}s here. Pick another decade.`); return; }
+            const [, distinct, list] = entry;
+            document.getElementById('pageTitle').textContent = `${decade}s tracks`;
+            document.title = `${decade}s tracks, ${label} \u2014 KMHD Playlist`;
+            document.getElementById('tagline').textContent = `Songs released in the ${decade}s that ${label === 'The Headnod Show' || showName ? label : 'KMHD'} played${period ? ` in ${periodName(period)}` : ''}.`;
+            document.getElementById('rangeLine').textContent = '';
+            document.getElementById('listNote').textContent = distinct > list.length
+                ? `${distinct.toLocaleString()} different tracks. Here are the ${list.length} played most. Tap one for links.`
+                : `${distinct.toLocaleString()} different track${distinct === 1 ? '' : 's'}, most played first. Tap one for links.`;
+            document.getElementById('statsWrap').hidden = false;
+            renderLeaderboard(
+                document.getElementById('decadeTracks'),
+                document.querySelector('.show-more[data-target="decadeTracks"]'),
+                list.map(([title, artist, count, year, t, c]) => ({ title, artist, count, year, t, c })),
+                t => nameCell(t.title, `by ${t.artist} \u00b7 ${t.year}`, 'track', t)
+            );
+        }).catch(() => showError('Couldn\u2019t load these tracks. Check your connection and refresh.'));
+    });
+</script>
+
+</body>
+</html>
