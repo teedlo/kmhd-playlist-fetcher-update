@@ -244,6 +244,7 @@
     // it server-side too.
     // ------------------------------------------------------------------
 
+    const FIRST_STEP = 10;
     const SHOW_MORE_STEP = 20;
 
     function friendlyDate(isoDate) {
@@ -342,7 +343,8 @@
         buttonEl.replaceWith(freshButton);
         let shown = 0;
         function renderNext() {
-            const slice = entries.slice(shown, shown + SHOW_MORE_STEP);
+            // First 10, then 20 more per tap.
+            const slice = entries.slice(shown, shown + (shown ? SHOW_MORE_STEP : FIRST_STEP));
             slice.forEach((entry, i) => {
                 const li = document.createElement('li');
                 const rank = document.createElement('span');
@@ -458,21 +460,22 @@
         setupDecadeLinks(document.getElementById('decadeBars'), d => `decade.html?d=${d}&headnod=1`);
     }
 
-    // Shows the first `n` bars and a button to show the rest (genres).
+    // Shows the first `n` bars, then 20 more per tap (genres).
     function collapseBars(container, n) {
         const rows = Array.from(container.querySelectorAll('.bar-row'));
         const old = container.nextElementSibling;
         if (old && old.classList.contains('bars-more')) old.remove();
         if (rows.length <= n) return;
         rows.slice(n).forEach(r => { r.style.display = 'none'; });
+        let shown = n;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'show-more bars-more';
-        btn.textContent = `Show all ${rows.length} genres`;
+        btn.textContent = `Show ${SHOW_MORE_STEP} more`;
         btn.addEventListener('click', () => {
-            const opening = rows[n].style.display === 'none';
-            rows.slice(n).forEach(r => { r.style.display = opening ? '' : 'none'; });
-            btn.textContent = opening ? `Show top ${n} only` : `Show all ${rows.length} genres`;
+            rows.slice(shown, shown + SHOW_MORE_STEP).forEach(r => { r.style.display = ''; });
+            shown += SHOW_MORE_STEP;
+            btn.hidden = shown >= rows.length;
         });
         container.after(btn);
     }
