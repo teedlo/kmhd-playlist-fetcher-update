@@ -59,7 +59,7 @@ jobs:
       # scripts/build-relations.js) — each must already be committed before
       # this list is extended to include it, or rsync fails looking for a
       # file that isn't in the checkout yet.
-      FILES: .htaccess track-rows.css index.html samples.html headnod.html headnod-tracklist.html headnod-stats.html show-stats.html show-stats headnod-tracks.json relations playlist-utils.js shows-schedule.js enrich
+      FILES: .htaccess track-rows.css index.html samples.html headnod.html headnod-tracklist.html headnod-stats.html show-stats.html show-stats station-stats.html station-stats headnod-tracks.json relations playlist-utils.js shows-schedule.js enrich
       REMOTE_DIR: playlist.teedlo.com/
       # 'true' replaces teedlo.com/kmhd/.htaccess with redirect/kmhd.htaccess,
       # which 301s every /kmhd/ URL to the same page on playlist.teedlo.com.
