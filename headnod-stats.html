@@ -216,12 +216,6 @@
             <h2>Decade of release</h2>
             <p class="section-note" id="decadeNote"></p>
             <div id="decadeBars"></div>
-            <div id="decadePanel" class="decade-panel" hidden>
-                <h3 id="decadeTitle"></h3>
-                <p class="section-note" id="decadePanelNote"></p>
-                <ol class="leaderboard" id="decadeTracks"></ol>
-                <button type="button" class="show-more" data-target="decadeTracks" hidden>Show 20 more</button>
-            </div>
         </section>
     </main>
 
@@ -271,7 +265,6 @@
         const albumCounts = new Map();     // normKey -> { artist, album, count }
         const genreCounts = new Map();    // genre string -> count
         const decadeCounts = new Map();   // decade (number) -> count
-        const decadeTracks = new Map();   // decade -> Map(track key -> {title, artist, year, count, t, c})
         let genreKnown = 0, genreUnknown = 0;
         let yearKnown = 0, yearUnknown = 0;
 
@@ -319,15 +312,6 @@
                 const decade = Math.floor(year / 10) * 10;
                 decadeCounts.set(decade, (decadeCounts.get(decade) || 0) + 1);
                 yearKnown++;
-                if (normArtist && title) {
-                    if (!decadeTracks.has(decade)) decadeTracks.set(decade, new Map());
-                    const dm = decadeTracks.get(decade);
-                    const dkey = normArtist + '|' + title.trim().toLowerCase();
-                    const drec = dm.get(dkey) || { title, artist, year, count: 0, t: null, c: null };
-                    drec.count++;
-                    if (!drec.t && item.t && item.c) { drec.t = item.t; drec.c = item.c; }
-                    dm.set(dkey, drec);
-                }
             } else {
                 yearUnknown++;
             }
@@ -342,14 +326,7 @@
             genres: topOf(new Map(Array.from(genreCounts, ([label, count]) => [label, { label, count }]))),
             genreKnown, genreUnknown,
             decades: Array.from(decadeCounts.entries()).map(([decade, count]) => ({ decade, count })).sort((a, b) => a.decade - b.decade),
-            yearKnown, yearUnknown,
-            // Same shape as the build's decades/ files, for the decade browser.
-            decadeTracks: Array.from(decadeTracks.keys()).sort((a, b) => a - b).map(d => {
-                const list = Array.from(decadeTracks.get(d).values())
-                    .sort((a, b) => b.count - a.count || a.year - b.year || a.title.localeCompare(b.title))
-                    .map(r => [r.title, r.artist, r.count, r.year, r.t, r.c]);
-                return [d, list.length, list];
-            })
+            yearKnown, yearUnknown
         };
     }
 
@@ -472,69 +449,46 @@
             `${stats.genreKnown.toLocaleString()} of ${stats.total.toLocaleString()} plays have a known genre `
             + `(${stats.genreUnknown.toLocaleString()} don't — no Apple Music match yet).`;
         renderBars(document.getElementById('genreBars'), stats.genres, { labelFor: r => r.label });
+        collapseBars(document.getElementById('genreBars'), 10);
 
         document.getElementById('decadeNote').textContent =
             `${stats.yearKnown.toLocaleString()} of ${stats.total.toLocaleString()} plays have a known release year `
             + `(${stats.yearUnknown.toLocaleString()} don't). Tap a decade to see its tracks.`;
         renderBars(document.getElementById('decadeBars'), stats.decades, { sortByCount: false, labelFor: r => `${r.decade}s` });
-        setupDecadeBrowser(document.getElementById('decadeBars'),
-            () => Promise.resolve({ decades: stats.decadeTracks }));
+        setupDecadeLinks(document.getElementById('decadeBars'), d => `decade.html?d=${d}&headnod=1`);
     }
 
-    // ---------------- decade browser ----------------
-    // Tapping a decade bar lists that decade's most-played tracks under the
-    // chart (tap again to close). loadDecades() resolves to
-    // {decades: [[decade, distinctTracks, [[title, artist, plays, year, t?, c?], ...]]]}
-    // and is only called on the first tap.
-    let decadesPromise = null;
-    let openDecade = null;
+    // Shows the first `n` bars and a button to show the rest (genres).
+    function collapseBars(container, n) {
+        const rows = Array.from(container.querySelectorAll('.bar-row'));
+        const old = container.nextElementSibling;
+        if (old && old.classList.contains('bars-more')) old.remove();
+        if (rows.length <= n) return;
+        rows.slice(n).forEach(r => { r.style.display = 'none'; });
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'show-more bars-more';
+        btn.textContent = `Show all ${rows.length} genres`;
+        btn.addEventListener('click', () => {
+            const opening = rows[n].style.display === 'none';
+            rows.slice(n).forEach(r => { r.style.display = opening ? '' : 'none'; });
+            btn.textContent = opening ? `Show top ${n} only` : `Show all ${rows.length} genres`;
+        });
+        container.after(btn);
+    }
 
-    function setupDecadeBrowser(barsEl, loadDecades) {
+    // ---------------- decade links ----------------
+    // Each decade bar opens decade.html, that decade's full tracklist.
+    function setupDecadeLinks(barsEl, urlFor) {
         barsEl.querySelectorAll('.bar-row').forEach(rowEl => {
             const decade = Number(rowEl.dataset.key);
+            const url = urlFor(decade);
             rowEl.classList.add('clickable');
-            rowEl.setAttribute('role', 'button');
+            rowEl.setAttribute('role', 'link');
             rowEl.tabIndex = 0;
-            rowEl.setAttribute('aria-expanded', 'false');
-            rowEl.title = `Show the ${decade}s tracks`;
-            const go = () => toggleDecade(barsEl, rowEl, decade, loadDecades);
-            rowEl.addEventListener('click', go);
-            rowEl.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-            });
-        });
-    }
-
-    function toggleDecade(barsEl, rowEl, decade, loadDecades) {
-        const panel = document.getElementById('decadePanel');
-        barsEl.querySelectorAll('.bar-row').forEach(r => { r.classList.remove('selected'); r.setAttribute('aria-expanded', 'false'); });
-        if (openDecade === decade) { openDecade = null; panel.hidden = true; return; }
-        openDecade = decade;
-        rowEl.classList.add('selected');
-        rowEl.setAttribute('aria-expanded', 'true');
-        panel.hidden = false;
-        document.getElementById('decadeTitle').textContent = `${decade}s tracks`;
-        const note = document.getElementById('decadePanelNote');
-        note.textContent = 'Loading\u2026';
-        document.getElementById('decadeTracks').innerHTML = '';
-        if (!decadesPromise) decadesPromise = loadDecades().catch(e => { decadesPromise = null; throw e; });
-        decadesPromise.then(data => {
-            if (openDecade !== decade) return;
-            const entry = ((data && data.decades) || []).find(d => d[0] === decade);
-            const list = entry ? entry[2] : [];
-            const distinct = entry ? entry[1] : 0;
-            note.textContent = distinct > list.length
-                ? `${distinct.toLocaleString()} different tracks from the ${decade}s were played. Here are the ${list.length} played most. Tap one for links.`
-                : `${distinct.toLocaleString()} different track${distinct === 1 ? '' : 's'} from the ${decade}s, most played first. Tap one for links.`;
-            const tracks = list.map(([title, artist, count, year, t, c]) => ({ title, artist, count, year, t, c }));
-            renderLeaderboard(
-                document.getElementById('decadeTracks'),
-                document.querySelector('.show-more[data-target="decadeTracks"]'),
-                tracks,
-                t => nameCell(t.title, `by ${t.artist} \u00b7 ${t.year}`, 'track', t)
-            );
-        }).catch(() => {
-            if (openDecade === decade) note.textContent = 'Couldn\u2019t load this decade\u2019s tracks. Check your connection and try again.';
+            rowEl.title = `See the ${decade}s tracks`;
+            rowEl.addEventListener('click', () => { location.href = url; });
+            rowEl.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = url; });
         });
     }
 
