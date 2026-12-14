@@ -239,6 +239,9 @@
     // ------------------------------------------------------------------
 
     const SHOW_MORE_STEP = 20;
+    // Busts browser copies cached under the host's old 2-day JSON default
+    // (before .htaccess gave JSON an hour). Bump if the stats format changes.
+    const STATS_V = '20261214h';
 
     function friendlyDate(isoDate) {
         const d = new Date(isoDate + 'T00:00:00');
@@ -484,7 +487,7 @@
         back.textContent = `\u2190 ${show.name}`;
 
         Promise.all([
-            fetch(`show-stats/${KmhdShows.showSlug(show.name)}.json`).then(r => {
+            fetch(`show-stats/${KmhdShows.showSlug(show.name)}.json?v=${STATS_V}`).then(r => {
                 if (!r.ok) throw new Error(`stats responded ${r.status}`);
                 return r.json();
             }),

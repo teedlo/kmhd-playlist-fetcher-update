@@ -324,6 +324,9 @@
     }
 
     const SHOW_MORE_STEP = 20;
+    // Busts browser copies cached under the host's old 2-day JSON default
+    // (before .htaccess gave JSON an hour). Bump if the stats format changes.
+    const STATS_V = '20261214h';
 
     function friendlyDate(isoDate) {
         const d = new Date(isoDate + 'T00:00:00');
@@ -660,7 +663,7 @@
             return;
         }
 
-        fetch('station-stats/index.json')
+        fetch(`station-stats/index.json?v=${STATS_V}`)
             .then(r => { if (!r.ok) throw new Error(`index responded ${r.status}`); return r.json(); })
             .then(index => {
                 const periods = (index && index.periods) || [];
@@ -673,7 +676,7 @@
                 document.getElementById('pageTitle').textContent = `KMHD in ${name}`;
                 document.title = `KMHD in ${name} — KMHD Playlist`;
                 return Promise.all([
-                    fetch(`station-stats/${current}.json`).then(r => {
+                    fetch(`station-stats/${current}.json?v=${STATS_V}`).then(r => {
                         if (!r.ok) throw new Error(`stats responded ${r.status}`);
                         return r.json();
                     }),

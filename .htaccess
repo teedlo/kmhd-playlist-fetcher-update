@@ -7,6 +7,13 @@
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
+    # Every other JSON file (show-stats/, station-stats/ and their decades/
+    # files, rebuilt daily) gets an hour instead of the host's 2-day
+    # default, which kept serving stats from before an update. The rules
+    # below override this for files that change faster.
+    <FilesMatch "\.json$">
+        Header set Cache-Control "max-age=3600, must-revalidate"
+    </FilesMatch>
     # The per-day Apple Music link files (enrich/YYYY-MM-DD.json) are
     # rebuilt every few hours for the current day, so they must not inherit
     # the server's 2-day default for JSON. A day's file is reused for 5
