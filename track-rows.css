@@ -318,3 +318,14 @@ ol.leaderboard .entry-actions { margin-top: 8px; }
     border-radius: 8px;
 }
 .decade-panel h3 { margin: 0 0 4px; font-size: 1.1em; }
+
+/* Theme toggle (and, on the playlist page, the KMHD stats pill) sit in the
+   top-right corner above each page's heading. */
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+}
+.top-bar .samples-filter-toggle { margin: 0; }

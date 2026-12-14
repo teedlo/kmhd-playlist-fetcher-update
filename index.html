@@ -288,7 +288,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214g">
+    <link rel="stylesheet" href="track-rows.css?v=20261214k">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -296,6 +296,13 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="400bbf90-f5a1-455c-bb64-2a2d92e345de" data-domains="playlist.teedlo.com"></script>
 </head>
 <body>
+
+    <!-- Top-right corner, above the heading. -->
+    <div class="top-bar">
+        <!-- Date view only: each show has its own stats pill. -->
+        <a class="samples-filter-toggle" id="stationStatsLink" href="station-stats.html">KMHD stats</a>
+        <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </div>
 
     <h1 id="pageHeader">KMHD Playlist</h1>
 
@@ -305,7 +312,6 @@
         <select id="showSelect" aria-label="Browse by show">
             <option value="">By Show ▾</option>
         </select>
-        <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
     </form>
 
     <!-- Lives outside #dateForm (which is hidden while browsing "By Show")
@@ -316,8 +322,6 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
-        <!-- Date view only: each show has its own stats pill. -->
-        <a class="samples-filter-toggle" id="stationStatsLink" href="station-stats.html">KMHD stats</a>
         <!-- Shown only while browsing a show (startShowHistory). -->
         <a class="samples-filter-toggle" id="showStatsLink" href="show-stats.html" style="display: none">Show stats</a>
     </div>
