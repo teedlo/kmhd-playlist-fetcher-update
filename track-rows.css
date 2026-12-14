@@ -206,7 +206,7 @@
 
     tr.track-row {
         display: grid;
-        grid-template-columns: 56px minmax(0, 1fr) auto;
+        grid-template-columns: 56px minmax(0, 1fr);
         column-gap: 12px;
         align-items: start;
         padding: 12px 0 6px 12px;
@@ -225,23 +225,38 @@
     /* art */
     tr.track-row > td:nth-child(2) {
         grid-column: 1;
-        grid-row: 1 / span 4;
+        grid-row: 2 / span 4;
     }
     tr.track-row .album-cover-container {
         width: 56px;
         height: 56px;
         margin: 0;
     }
-    /* time (or year, in Year sort), top right */
+    /* time (or year, in Year sort) and the show it aired on: one full-width
+       line above the art, "9:05 PM · The Archive", so the title gets the
+       whole width beside the art. */
     tr.track-row > td.start-time {
-        grid-column: 3;
-        grid-row: 1 / span 2;   /* spans title+artist, so a 2-line time
-                                   (headnod-tracklist adds the date) doesn't
-                                   push the artist line down */
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 6px;
         padding-right: 12px;
         font-size: 0.85em;
         color: var(--muted);
-        text-align: right;
+        text-align: left;
+    }
+    tr.track-row > td.start-time a.row-show,
+    tr.track-row > td.start-time .played-date {
+        display: inline;
+        margin: 0;
+        font-size: 1em;
+    }
+    tr.track-row > td.start-time a.row-show::before,
+    tr.track-row > td.start-time .played-date::before {
+        content: "\00b7";
+        display: inline-block;
+        margin: 0 0.45em;
+        color: var(--muted);
+        text-decoration: none;
     }
     /* the details cell's lines become grid items of the row itself, so the
        chip row can span the full width under the art */
