@@ -286,7 +286,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214q">
+    <link rel="stylesheet" href="track-rows.css?v=20261214r">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -347,7 +347,7 @@
          breaks anything that calls a function the cached copy doesn't have
          yet (this has bitten us twice: "trackYear is not a function" after
          the dark-mode deploy, and a blank "By Show" page after this one). -->
-    <script src="playlist-utils.js?v=20261214m"></script>
+    <script src="playlist-utils.js?v=20261214r"></script>
     <script src="shows-schedule.js?v=20261214f"></script>
     <script>
         // ------------------------------------------------------------------
@@ -404,6 +404,18 @@
         // (renderPlaylist) and the "By Show" view (renderShowHistory) so
         // both get identical rendering, album art, links and iTunes
         // enrichment behavior.
+        // The show a track aired on, from shows-schedule.js: the slot for its
+        // Portland weekday and time, skipping a slot before its `since`
+        // date. Null outside any known show.
+        function showForItem(item) {
+            const date = PlaylistUtils.trackDate(item);
+            if (!date) return null;
+            const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
+            return KmhdShows.uniqueShows().find(show => show.slots.some(slot =>
+                slot.weekday === weekday && (!slot.since || date >= slot.since)
+                && PlaylistUtils.trackInSlot(item, slot))) || null;
+        }
+
         function buildTrackRow(item) {
             const startTime = PlaylistUtils.trackStartDate(item);
             const options = { hour: 'numeric', minute: 'numeric', hour12: true };
@@ -422,6 +434,17 @@
             const timeCell = document.createElement('td');
             timeCell.className = 'start-time';
             timeCell.textContent = currentSort === 'year' ? (rowYear ? String(rowYear) : '') : localTime;
+            // Which show it aired on, linking to that show's view (where its
+            // stats pill lives). Left off inside a single show's view.
+            const airedOn = currentShow ? null : showForItem(item);
+            if (airedOn) {
+                const link = document.createElement('a');
+                link.className = 'row-show';
+                link.href = `./?show=${encodeURIComponent(airedOn.name)}`;
+                link.textContent = airedOn.name;
+                link.title = `More from ${airedOn.name}`;
+                timeCell.appendChild(link);
+            }
             row.appendChild(timeCell);
 
             // Artwork cell
@@ -1406,7 +1429,17 @@
             document.getElementById('showSelect').addEventListener('change', e => {
                 if (e.target.value && !showFetchInFlight) startShowHistory(e.target.value);
             });
-            document.getElementById('backToDateLink').addEventListener('click', backToDateView);
+            // "< Back": if a show's view was opened from another page here
+            // (?show= link from a stats page or a track's show name), go
+            // back there; otherwise switch to the date view.
+            const openedWithShow = new URLSearchParams(location.search).has('show');
+            const goBack = () => {
+                if (openedWithShow && PlaylistUtils.cameFromThisSite(document) && history.length > 1) history.back();
+                else backToDateView();
+            };
+            const backLink = document.getElementById('backToDateLink');
+            backLink.addEventListener('click', goBack);
+            backLink.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goBack(); } });
             document.getElementById('loadMoreButton').addEventListener('click', loadMoreShowHistory);
         }
 

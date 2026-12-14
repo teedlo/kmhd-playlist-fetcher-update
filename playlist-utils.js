@@ -742,7 +742,33 @@
         return btn;
     }
 
+    // ---------------- "< Back" buttons ----------------
+    // The top-left "< Back" link (a.top-back) goes to the page the visitor
+    // actually came from when that was this site, like the browser's own
+    // back button; opened directly (or from elsewhere) it follows its href.
+    function cameFromThisSite(doc) {
+        try {
+            return !!doc.referrer && new URL(doc.referrer).origin === doc.location.origin
+                && doc.referrer !== doc.location.href;
+        } catch (e) { return false; }
+    }
+    function wireBackButtons(doc) {
+        doc.querySelectorAll('a.top-back[href]').forEach(a => {
+            a.addEventListener('click', e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                if (!cameFromThisSite(doc) || doc.defaultView.history.length < 2) return;
+                e.preventDefault();
+                doc.defaultView.history.back();
+            });
+        });
+    }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => wireBackButtons(document));
+        else wireBackButtons(document);
+    }
+
     return {
+        cameFromThisSite,
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
         HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks,
