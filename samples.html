@@ -229,7 +229,7 @@
             table.tracks td { padding: 10px 4px; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261214n">
+    <link rel="stylesheet" href="track-rows.css?v=20261214q">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -254,6 +254,7 @@
 <body>
     <!-- Top-right corner, above the heading. -->
     <div class="top-bar">
+        <a title="Back" class="top-back" id="backLink" href="./">&lt; Back</a>
         <button type="button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
     </div>
 <div class="wrap">
@@ -263,7 +264,6 @@
         <p class="tagline">Songs KMHD has played that sample other music, or that other music has sampled.</p>
         <p class="subline" id="subline">From MusicBrainz. Grows every few hours as more of the playlist history is checked.</p>
         <nav class="page">
-            <a class="back-link" id="backLink" href="./">&larr; KMHD playlist</a>
             <a class="back-link" id="allShowsLink" href="samples.html" hidden>All shows</a>
         </nav>
     </header>
@@ -533,7 +533,6 @@
                 document.title = `Sample discovery: ${show.name} — KMHD Playlist`;
                 document.getElementById('subline').textContent = `Songs played on ${show.name} that sample other music or were sampled. From MusicBrainz.`;
                 document.getElementById('backLink').href = `./?show=${encodeURIComponent(show.name)}`;
-                document.getElementById('backLink').innerHTML = '&larr; ' + show.name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
                 document.getElementById('allShowsLink').hidden = false;
                 document.getElementById('moreWeeksWrap').style.display = 'block';
                 document.getElementById('moreWeeks').addEventListener('click', checkMoreWeeks);
