@@ -1,14 +1,9 @@
-# NOT the live Worker yet: see CLAUDE.md before deploying.
-# Deploy (from this folder): npx wrangler deploy
-# Secret (once):            npx wrangler secret put PURGE_KEY
+# Matches the live kmhd-playlist-cache Worker (see worker.js header).
+# Deploy from this folder: npx wrangler deploy
+# Secret (once, before the first deploy from here): npx wrangler secret put PURGE_KEY
+#   It must equal ENRICH_STORE_KEY in index.html / headnod.html, or the
+#   pages' shared-cache writes are refused.
 name = "kmhd-playlist-cache"
-main = "index.mjs"
-compatibility_date = "2026-12-01"
+main = "worker.js"
+compatibility_date = "2026-08-17"
 workers_dev = true
-
-# Shared Apple Music lookup cache. The live Worker has no KV binding (2026-12-13);
-# create a free KV namespace and put its id here before deploying, or the enrich
-# endpoints just answer null and drop writes.
-# [[kv_namespaces]]
-# binding = "ENRICH"
-# id = "REPLACE_WITH_EXISTING_NAMESPACE_ID"
