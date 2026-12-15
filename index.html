@@ -399,6 +399,8 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
+        <!-- The Headnod Show only: its episode page, with the Mixcloud audio. -->
+        <a class="samples-filter-toggle" id="headnodAudioLink" href="headnod.html" style="display: none" title="The Headnod Show: every episode with audio">★ Headnod audio</a>
     </div>
 
 
@@ -1342,6 +1344,7 @@
             statsLink.href = name === 'The Headnod Show' ? 'headnod-stats.html' : `show-stats.html?show=${encodeURIComponent(name)}`;
             statsLink.textContent = `${name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
+            document.getElementById('headnodAudioLink').style.display = name === 'The Headnod Show' ? '' : 'none';
             document.getElementById('stationStatsLink').style.display = 'none';
             updateEpisodeHeader(date);
             return true;
@@ -1441,6 +1444,7 @@
                 : `show-stats.html?show=${encodeURIComponent(show.name)}`;
             statsLink.textContent = `${show.name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
+            document.getElementById('headnodAudioLink').style.display = show.name === 'The Headnod Show' ? '' : 'none';
             document.getElementById('stationStatsLink').style.display = 'none';
 
             loadMoreShowHistory();
@@ -1456,6 +1460,7 @@
             document.getElementById('showSelect').value = '';
             document.getElementById('sampleDiscoveryLink').href = 'samples.html';
             document.getElementById('showStatsLink').style.display = 'none';
+            document.getElementById('headnodAudioLink').style.display = 'none';
             document.getElementById('stationStatsLink').style.display = '';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
