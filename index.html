@@ -425,7 +425,7 @@
          breaks anything that calls a function the cached copy doesn't have
          yet (this has bitten us twice: "trackYear is not a function" after
          the dark-mode deploy, and a blank "By Show" page after this one). -->
-    <script src="playlist-utils.js?v=20261214t"></script>
+    <script src="playlist-utils.js?v=20261215a"></script>
     <script src="shows-schedule.js?v=20261214f"></script>
     <script>
         // ------------------------------------------------------------------
@@ -906,7 +906,7 @@
                     if (!r.ok) throw new Error('enrich proxy responded ' + r.status);
                     return r.json();
                 })
-                .then(data => done(data || null))
+                .then(data => done(PlaylistUtils.safeEnrichEntry(data)))
                 .catch(() => done(undefined));
         }
 
@@ -979,6 +979,7 @@
 
             // Links
             const linkify = (el, url) => {
+                url = PlaylistUtils.safeAppleLink(url);
                 if (!el || !url) return;
                 const a = document.createElement('a');
                 a.href = url;

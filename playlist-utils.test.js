@@ -443,3 +443,15 @@ test('appleSlug makes a URL-safe slug, "_" when empty', () => {
     assert.strictEqual(U.appleSlug(''), '_');
     assert.strictEqual(U.appleSlug('日本'), '_');
 });
+
+test('safeAppleLink / safeEnrichEntry: only https Apple links survive', () => {
+    assert.equal(PlaylistUtils.safeAppleLink('javascript:alert(1)'), null);
+    assert.equal(PlaylistUtils.safeAppleLink('https://evil.example/x'), null);
+    assert.equal(PlaylistUtils.safeAppleLink('http://music.apple.com/x'), null);
+    assert.equal(PlaylistUtils.safeAppleLink('https://music.apple.com/us/album/x/1?i=2'), 'https://music.apple.com/us/album/x/1?i=2');
+    const e = PlaylistUtils.safeEnrichEntry({ trackViewUrl: 'https://music.apple.com/us/album/x/1?i=2', artistViewUrl: 'javascript:1', artworkUrl100: 'https://evil.example/a.jpg', extra: 1 });
+    assert.equal(e.artistViewUrl, null);
+    assert.equal(e.artworkUrl100, null);
+    assert.equal(e.extra, undefined);
+    assert.equal(PlaylistUtils.safeEnrichEntry({ trackViewUrl: 'javascript:1' }), null);
+});

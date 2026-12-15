@@ -361,7 +361,7 @@
 <!-- Cache-busting query param: bump whenever these files change (see the
      same note in index.html — a stale cached copy silently breaks any
      function the old copy doesn't have yet). -->
-<script src="playlist-utils.js?v=20261214t"></script>
+<script src="playlist-utils.js?v=20261215a"></script>
 <script src="shows-schedule.js?v=20261214f"></script>
 <script>
     // ------------------------------------------------------------------
@@ -1107,7 +1107,7 @@
         const url = `${ENRICH_PROXY_URL}?type=enrich&title=${encodeURIComponent(meta.title)}&artist=${encodeURIComponent(meta.artist)}`;
         fetch(url)
             .then(r => { if (!r.ok) throw new Error('enrich proxy responded ' + r.status); return r.json(); })
-            .then(data => done(data || null))
+            .then(data => done(PlaylistUtils.safeEnrichEntry(data)))
             .catch(() => done(undefined));
     }
 
@@ -1163,6 +1163,7 @@
         }
 
         const linkify = (el, url) => {
+            url = PlaylistUtils.safeAppleLink(url);
             if (!el || !url) return;
             const a = document.createElement('a');
             a.href = url;

@@ -166,7 +166,10 @@ async function handleEnrich(url, ctx) {
 
   const cached = await cache.match(cacheKey);
   if (cached) {
-    const r = new Response(cached.body, cached);
+    // Re-clean on the way out too, for entries stored before cleanEnrich existed.
+    let data = null; try { data = cleanEnrich(await cached.json()); } catch (e) {}
+    const r = json(data, 200);
+    r.headers.set('Cache-Control', `public, max-age=${ENRICH_TTL_SECONDS}`);
     r.headers.set('X-Cache', 'HIT');
     return r;
   }
@@ -199,11 +202,34 @@ async function handleEnrichStore(request, url, ctx) {
   headers.set('Content-Type', 'application/json');
   headers.set('Cache-Control', `public, max-age=${ENRICH_TTL_SECONDS}`);
   headers.set('X-Cache', 'STORED');
-  const response = new Response(JSON.stringify(data || null), { status: 200, headers });
+  const response = new Response(JSON.stringify(cleanEnrich(data)), { status: 200, headers });
 
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
 
   return json({ ok: true }, 200);
+}
+
+// Only known fields, and only https links on Apple hosts (art: mzstatic.com).
+// The write key is visible in the page source, so data here is untrusted.
+function cleanEnrich(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const url = (v, art) => {
+    if (typeof v !== 'string' || v.length > 2048) return null;
+    let u; try { u = new URL(v); } catch (e) { return null; }
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+    const h = u.hostname.toLowerCase();
+    const ok = art ? (h === 'mzstatic.com' || h.endsWith('.mzstatic.com'))
+                   : (h === 'music.apple.com' || h === 'itunes.apple.com' || h.endsWith('.itunes.apple.com'));
+    return ok ? u.href : null;
+  };
+  const text = v => (typeof v === 'string' && v.length <= 300 ? v : null);
+  const out = {
+    artworkUrl100: url(data.artworkUrl100, true), previewUrl: url(data.previewUrl),
+    trackViewUrl: url(data.trackViewUrl), artistViewUrl: url(data.artistViewUrl),
+    collectionViewUrl: url(data.collectionViewUrl), collectionName: text(data.collectionName),
+    primaryGenreName: text(data.primaryGenreName), releaseDate: text(data.releaseDate)
+  };
+  return out.trackViewUrl ? out : null;
 }
 
 function enrichCacheKeyFor(title, artist) {
