@@ -341,6 +341,37 @@
         return IMAGE_HOSTS.some(h => host === h || host.endsWith('.' + h)) ? u.href : null;
     }
 
+    // Links from the shared Worker cache are written by browsers with a key
+    // that is visible in the page source, so treat them as untrusted: only
+    // https links on Apple's own hosts survive (no javascript:, no other sites).
+    const APPLE_LINK_HOSTS = ['music.apple.com', 'itunes.apple.com', 'audio-ssl.itunes.apple.com'];
+    function safeAppleLink(url) {
+        if (typeof url !== 'string' || url.length > 2048) return null;
+        let u;
+        try { u = new URL(url); } catch (e) { return null; }
+        if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+        const host = u.hostname.toLowerCase();
+        return APPLE_LINK_HOSTS.includes(host) || host.endsWith('.itunes.apple.com') ? u.href : null;
+    }
+
+    // An enrichment entry from the shared cache, cut down to known fields
+    // with every URL checked. null if nothing usable is left.
+    function safeEnrichEntry(data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+        const text = v => (typeof v === 'string' && v.length <= 300 ? v : null);
+        const out = {
+            artworkUrl100: safeImageUrl(data.artworkUrl100),
+            previewUrl: safeAppleLink(data.previewUrl),
+            trackViewUrl: safeAppleLink(data.trackViewUrl),
+            artistViewUrl: safeAppleLink(data.artistViewUrl),
+            collectionViewUrl: safeAppleLink(data.collectionViewUrl),
+            collectionName: text(data.collectionName),
+            primaryGenreName: text(data.primaryGenreName),
+            releaseDate: text(data.releaseDate)
+        };
+        return out.trackViewUrl ? out : null;
+    }
+
     // The row of link "chips" under each track (Apple Music, YouTube, ...),
     // in display order. Pure data: label, an optional muted sub-label (the
     // store behind Vinyl/CD), a 24x24 stroke-icon path, and the className /
@@ -774,7 +805,7 @@
         cameFromThisSite,
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, trackLinkChips, renderTrackLinks,
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks,
         relationsShard, relationsChip, attachRelations, loadRelationsIndex,
         statsEntryLinks, renderStatsActions, makeStatsEntryToggle, appleSlug, trackUrlFor
     };
