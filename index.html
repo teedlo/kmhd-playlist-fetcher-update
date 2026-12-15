@@ -697,7 +697,13 @@
             }
 
             let lastHour = null;
-            data.forEach(item => {
+            // Morning first, evening last (KMHD's log comes newest-first).
+            const chrono = data.slice().sort((a, b) => {
+                const da = PlaylistUtils.trackStartDate(a);
+                const db = PlaylistUtils.trackStartDate(b);
+                return (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+            });
+            chrono.forEach(item => {
                 const startTime = PlaylistUtils.trackStartDate(item);
                 const currentHour = startTime ? startTime.toLocaleTimeString([], { hour: 'numeric', hour12: true }).replace(/^0/, '') : '';
 
