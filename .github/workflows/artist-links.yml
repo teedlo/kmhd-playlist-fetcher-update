@@ -1,0 +1,89 @@
+name: Update artist Bandcamp/website links
+
+# scripts/build-artist-links.js: each artist's own Bandcamp page and official
+# website from MusicBrainz url-rels (CC0), most-played artists first, one
+# MusicBrainz call per 1.5 s. Never re-queries an artist already checked.
+# Writes artist-links.json (cache, not deployed) and artist-links/index.json
+# (what the pages load), then calls deploy.yml.
+
+on: push" deploy (GitHub's loop protection), so this
+# workflow calls deploy.yml directly when something changed.
+
+on:
+  schedule:
+    # Every 3 hours while the daily-playlist backlog is being worked
+    # through. Each run stops itself at 150 min and the concurrency group
+    # below queues the next, so lookups run near-continuously but never
+    # faster than one MusicBrainz call per 1.5 s and one iTunes call per
+    # 3.5 s (both services' published limits). Once caught up a run is a
+    # few seconds and commits nothing; could go back to daily then.
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      args:
+        description: 'Arguments for scripts/build-artist-links.js'
+        default: '--max-lookups 3000 --interval-ms 1500 --time-budget-ms 9000000'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artist-links
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Look up artist links
+        env:
+          ARGS: ${{ inputs.args || '--max-lookups 3000 --interval-ms 1500 --time-budget-ms 9000000' }}
+        run: node scripts/build-artist-links.js $ARGS
+
+      - name: Commit any changes
+        id: commit
+        run: |
+          git add artist-links.json artist-links
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name teedlo
+          git config user.email 213245817+teedlo@users.noreply.github.com
+          git commit -m "Update artist links ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          # This workflow is the only writer of artist-links.json (its own
+          # concurrency group above rules out a concurrent run of itself),
+          # so "-X theirs" never has to discard anything of this run's.
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then pushed=true; break; fi
+            git pull --rebase -X theirs origin main || exit 1
+            sleep $((attempt * 7))
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not push to main after 5 attempts"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.build.outputs.sha }}
+    secrets: inherit
