@@ -1,0 +1,16 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-16",
+  "complete": true,
+  "tracks": {
+    "\"george shearing (marjorie hyams, vibraphone)\"|jumpin' with symphony sid": null,
+    "charles brown|save your love for me": {"t":1881051170,"c":1881051168,"r":2863754,"a":"Music221/v4/3b/de/12/3bde121b-368c-9065-fc8e-538d93af1d47/110414.jpg","h":1,"g":"Blues","y":1989},
+    "dorothy ashby|satin doll": null,
+    "jean-luc ponty|rhythms of hope": {"t":698626703,"c":698626392,"r":197119,"a":"Music124/v4/6c/29/ca/6c29ca82-8ecf-27ba-52d6-0dfec3114541/081227773960.jpg","h":1,"g":"Jazz","y":1981},
+    "kool & the gang|you don't have to change": {"t":1443798977,"c":1443798401,"r":128491,"a":"Music116/v4/b8/e5/f3/b8e5f3fd-d515-2e3b-6151-e8f3dd2728e0/06UMGIM14844.rgb.jpg","h":1,"g":"R&B/Soul","y":1974},
+    "miles davis|surrey with the fringe on top": {"t":1472635374,"c":1472635367,"r":802609,"a":"Music123/v4/14/dd/7c/14dd7c41-0085-ca25-186b-1959432598ae/07UMGIM10077.rgb.jpg","h":1,"g":"Jazz","y":1956},
+    "vic feldman w-buddy defranco|blues for space travellers": null,
+    "waltel branco|zoraia": {"t":1240981789,"c":1240981590,"r":79898438,"a":"Music117/v4/64/b1/dc/64b1dc0e-9827-c330-ae7c-4beba660760b/884977308167.jpg","h":1,"g":"MPB","y":1975},
+    "woo|baa lamb": {"t":688143486,"c":688143474,"r":1436057325,"a":"Music4/v4/29/2b/e9/292be928-a26a-e421-217a-b5438807b2a4/885767023321.jpg","h":1,"g":"Electronic","y":1981}
+  }
+}
