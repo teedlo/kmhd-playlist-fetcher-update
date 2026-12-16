@@ -402,43 +402,45 @@
     // Builds the chip row for trackLinkChips(links) as a <div class="track-links">.
     // The one helper here that makes elements: it takes the document as an
     // argument (never the global), so it still loads fine in Node.
-    function renderTrackLinks(doc, links) {
+    function renderChip(doc, c) {
         const SVG = 'http://www.w3.org/2000/svg';
+        const a = doc.createElement('a');
+        a.href = c.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        if (c.className) a.className = c.className;
+        if (c.title) a.title = c.title;
+        const svg = doc.createElementNS(SVG, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = doc.createElementNS(SVG, 'path');
+        path.setAttribute('d', c.icon);
+        svg.appendChild(path);
+        a.appendChild(svg);
+        const label = doc.createElement('span');
+        label.className = 'chip-label';
+        label.textContent = c.label;
+        a.appendChild(label);
+        // Shorter label the phone layout swaps in (track-rows.css).
+        if (c.short) {
+            const short = doc.createElement('span');
+            short.className = 'chip-short';
+            short.textContent = c.short;
+            a.appendChild(short);
+        }
+        if (c.sub) {
+            const sub = doc.createElement('span');
+            sub.className = 'chip-sub';
+            sub.textContent = c.sub;
+            a.appendChild(sub);
+        }
+        return a;
+    }
+
+    function renderTrackLinks(doc, links) {
         const row = doc.createElement('div');
         row.className = 'track-links';
-        for (const c of trackLinkChips(links)) {
-            const a = doc.createElement('a');
-            a.href = c.url;
-            a.target = '_blank';
-            a.rel = 'noopener';
-            if (c.className) a.className = c.className;
-            if (c.title) a.title = c.title;
-            const svg = doc.createElementNS(SVG, 'svg');
-            svg.setAttribute('viewBox', '0 0 24 24');
-            svg.setAttribute('aria-hidden', 'true');
-            const path = doc.createElementNS(SVG, 'path');
-            path.setAttribute('d', c.icon);
-            svg.appendChild(path);
-            a.appendChild(svg);
-            const label = doc.createElement('span');
-            label.className = 'chip-label';
-            label.textContent = c.label;
-            a.appendChild(label);
-            // Shorter label the phone layout swaps in (track-rows.css).
-            if (c.short) {
-                const short = doc.createElement('span');
-                short.className = 'chip-short';
-                short.textContent = c.short;
-                a.appendChild(short);
-            }
-            if (c.sub) {
-                const sub = doc.createElement('span');
-                sub.className = 'chip-sub';
-                sub.textContent = c.sub;
-                a.appendChild(sub);
-            }
-            row.appendChild(a);
-        }
+        for (const c of trackLinkChips(links)) row.appendChild(renderChip(doc, c));
         return row;
     }
 
@@ -503,6 +505,40 @@
         return relState.shards[shard];
     }
 
+    // ---------------- artist's own pages (Bandcamp, website) ----------------
+    // artist-links/index.json (scripts/build-artist-links.js, MusicBrainz):
+    // { "<lowercase artist>": [bandcamp, website] }, "" for none. Fetched once.
+    const artistState = { index: null, promise: null };
+    function loadArtistLinks() {
+        if (!artistState.promise) {
+            artistState.promise = fetchJson('artist-links/index.json')
+                .catch(() => ({}))
+                .then(i => { artistState.index = i || {}; return artistState.index; });
+        }
+        return artistState.promise;
+    }
+    function artistLinkChips(entry) {
+        if (!Array.isArray(entry)) return [];
+        const bc = typeof entry[0] === 'string' ? entry[0] : '';
+        const site = typeof entry[1] === 'string' ? entry[1] : '';
+        return [
+            bc && /^https:\/\//.test(bc) && { url: bc, label: 'Bandcamp', short: 'Bandcamp', icon: LINK_ICONS.disc, title: 'Buy music and merch from the artist on Bandcamp' },
+            site && /^https:\/\//.test(site) && { url: site, label: 'Artist site', short: 'Site', icon: LINK_ICONS.book, title: "The artist's own website (merch, tour dates)" }
+        ].filter(Boolean);
+    }
+    function attachArtistLinks(doc, linksRow, artist) {
+        const add = () => {
+            const chips = artistLinkChips(artistState.index && artistState.index[String(artist).toLowerCase().replace(/\s+/g, ' ').trim()]);
+            if (!chips.length || linksRow.querySelector('.artist-chip')) return;
+            for (const c of chips) {
+                const a = renderChip(doc, c);
+                a.classList.add('artist-chip');
+                linksRow.appendChild(a);
+            }
+        };
+        if (artistState.index) add(); else loadArtistLinks().then(add);
+    }
+
     const RELATIONS_ICON = 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9';
 
     // Adds a "Samples" (or "Versions") chip to a chip row made by
@@ -513,6 +549,7 @@
     function attachRelations(doc, linksRow, meta) {
         if (!linksRow || !meta || !meta.artist || !meta.title) return;
         if (typeof fetch !== 'function') return;
+        attachArtistLinks(doc, linksRow, meta.artist);
         const key = enrichKey(meta);
         if (relState.index) { addRelationsChip(doc, linksRow, key); return; }
         loadRelationsIndex().then(() => addRelationsChip(doc, linksRow, key));
