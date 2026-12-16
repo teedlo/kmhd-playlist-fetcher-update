@@ -6,17 +6,9 @@ name: Update artist Bandcamp/website links
 # Writes artist-links.json (cache, not deployed) and artist-links/index.json
 # (what the pages load), then calls deploy.yml.
 
-on: push" deploy (GitHub's loop protection), so this
-# workflow calls deploy.yml directly when something changed.
-
 on:
   schedule:
-    # Every 3 hours while the daily-playlist backlog is being worked
-    # through. Each run stops itself at 150 min and the concurrency group
-    # below queues the next, so lookups run near-continuously but never
-    # faster than one MusicBrainz call per 1.5 s and one iTunes call per
-    # 3.5 s (both services' published limits). Once caught up a run is a
-    # few seconds and commits nothing; could go back to daily then.
+    # Every 6 hours; each run stops itself at 150 min.
     - cron: '15 */6 * * *'
   workflow_dispatch:
     inputs:
