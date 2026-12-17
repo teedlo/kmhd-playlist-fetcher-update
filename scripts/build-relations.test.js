@@ -188,12 +188,20 @@ test('makeThrottledCall: an ordinary 4xx is skipped, not retried', async () => {
     assert.equal(call.stats.retries, 0);
 });
 
-test('makeThrottledCall: gives up after maxAttempts and refuses every later call', async () => {
-    const fetch = scriptedFetch([jsonResponse(503, {}), jsonResponse(503, {}), jsonResponse(503, {})]);
-    const call = R.makeThrottledCall(fastCallOptions({ fetch, maxAttempts: 3 }));
-    await assert.rejects(() => call('https://x'), R.LookupUnavailable);
-    await assert.rejects(() => call('https://y'), R.LookupUnavailable);
-    assert.equal(fetch.calls.length, 3, 'no further network calls once unavailable');
+test('makeThrottledCall: skips one stuck call, stops after maxExhausted in a row', async () => {
+    const fetch = scriptedFetch([
+        jsonResponse(503, {}), jsonResponse(503, {}),            // x: gives up -> skipped
+        jsonResponse(200, { ok: 1 }),                             // y: fine, resets the streak
+        jsonResponse(503, {}), jsonResponse(503, {}),            // z1: give-up 1
+        jsonResponse(503, {}), jsonResponse(503, {})             // z2: give-up 2 -> unavailable
+    ]);
+    const call = R.makeThrottledCall(fastCallOptions({ fetch, maxAttempts: 2, maxExhausted: 2, cooldownMs: 1000 }));
+    assert.ok((await call('https://x')).skipped);
+    assert.deepEqual((await call('https://y')).data, { ok: 1 });
+    assert.ok((await call('https://z1')).skipped);
+    await assert.rejects(() => call('https://z2'), R.LookupUnavailable);
+    await assert.rejects(() => call('https://w'), R.LookupUnavailable);
+    assert.equal(fetch.calls.length, 7, 'no further network calls once unavailable');
 });
 
 test('makeThrottledCall: sends a descriptive User-Agent', async () => {
@@ -419,4 +427,17 @@ test('buildDiscovery lists only sampling tracks, newest played first, with names
 
 test('displayCase capitalizes word starts only', () => {
     assert.equal(R.displayCase("don't stop (live) a-ha"), "Don't Stop (Live) A-Ha");
+});
+
+test('buildSampleStats counts totals and ranks samplers by songs sampled', () => {
+    const tracks = {
+        'a|one': { mbid: 'm', samples: [], sampledBy: [{ artist: 'J Dilla', title: 'x' }, { artist: 'j dilla', title: 'y' }], otherVersions: [] },
+        'b|two': { mbid: 'n', samples: [{ artist: 'Z', title: 'z' }], sampledBy: [{ artist: 'J Dilla', title: 'q' }, { artist: 'Madlib', title: 'r' }], otherVersions: [] },
+        'c|three': { mbid: null, samples: [], sampledBy: [], otherVersions: [] }
+    };
+    const st = R.buildSampleStats(tracks, [{ key: 'a|one' }, { key: 'b|two' }]);
+    assert.deepEqual(st.totals, { checked: 3, matched: 2, sample: 1, sampled: 2, links: 5 });
+    assert.equal(st.samplers[0].artist, 'J Dilla');
+    assert.deepEqual(st.samplers[0].keys, ['a|one', 'b|two']);
+    assert.equal(st.samplers[1].artist, 'Madlib');
 });

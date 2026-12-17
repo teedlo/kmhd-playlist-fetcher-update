@@ -124,7 +124,9 @@ const DEFAULTS = {
     maxLookups: Infinity,
     timeBudgetMs: Infinity,
     maxAttempts: 6,
-    backoffMs: 2000,
+    backoffMs: 3000,
+    maxExhausted: 5,          // give-ups in a row before the run stops looking things up
+    cooldownMs: 180000,       // pause after one give-up (MusicBrainz 503s come in waves)
     fetchTimeoutMs: 20000,
     matchScoreThreshold: 90,
     dryRun: false
@@ -381,6 +383,50 @@ function buildDiscovery(tracks, names, plays) {
     return out;
 }
 
+// Headline numbers and leaderboards for the top of samples.html. Uses the
+// full relations.json lists (discovery.json only carries 3 previews each).
+//   totals: tracks checked, matched on MusicBrainz, songs that sample,
+//           songs that were sampled, sample links in all
+//   samplers: artists who sampled songs KMHD played the most, each with
+//             the discovery keys they sampled (so the page can filter)
+function buildSampleStats(tracks, discovery) {
+    const inDiscovery = new Set(discovery.map(i => i.key));
+    const totals = { checked: 0, matched: 0, sample: 0, sampled: 0, links: 0 };
+    const samplers = new Map();
+    for (const [key, e] of Object.entries(tracks)) {
+        totals.checked++;
+        if (e && e.mbid) totals.matched++;
+        const s = (e && e.samples) || [];
+        const b = (e && e.sampledBy) || [];
+        if (s.length) totals.sample++;
+        if (b.length) totals.sampled++;
+        totals.links += s.length + b.length;
+        if (!inDiscovery.has(key)) continue;
+        const seen = new Set();
+        b.forEach(r => {
+            const name = (r.artist || '').trim();
+            const k = PlaylistUtils.normalizeArtistKey(name);
+            if (!k || seen.has(k)) return;
+            seen.add(k);
+            if (!samplers.has(k)) samplers.set(k, { artist: name, keys: [] });
+            samplers.get(k).keys.push(key);
+        });
+    }
+    const top = [...samplers.values()]
+        .sort((a, b) => b.keys.length - a.keys.length || a.artist.localeCompare(b.artist))
+        .slice(0, 20);
+    return { totals, samplers: top };
+}
+
+function writeSampleStatsFile(dir, stats) {
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'sample-stats.json');
+    const body = JSON.stringify(stats) + '\n';
+    let old = null;
+    try { old = fs.readFileSync(file, 'utf8'); } catch (e) { /* new */ }
+    if (old !== body) fs.writeFileSync(file, body);
+}
+
 function writeDiscoveryFile(dir, list) {
     fs.mkdirSync(dir, { recursive: true });
     const body = `[\n${list.map(i => JSON.stringify(i)).join(',\n')}\n]\n`;
@@ -564,6 +610,7 @@ function makeThrottledCall(options) {
             stats.calls++;
             try {
                 const result = await attempt(url);
+                stats.exhausted = 0;
                 if (result.skipped) {
                     opts.log(`  skip  ${url}: ${result.skipped}`);
                     return { skipped: result.skipped };
@@ -571,8 +618,18 @@ function makeThrottledCall(options) {
                 return { data: result.data };
             } catch (e) {
                 if (n >= opts.maxAttempts) {
-                    unavailable = true;
-                    throw new LookupUnavailable(`MusicBrainz call failed ${n} times (${e.message}); stopping lookups for this run`);
+                    // MusicBrainz answers 503 a lot to shared CI IPs. One
+                    // stuck call shouldn't end the run: cool down for a few
+                    // minutes, skip this item (a later run retries it), and
+                    // only give up after several in a row.
+                    stats.exhausted = (stats.exhausted || 0) + 1;
+                    if (stats.exhausted >= opts.maxExhausted) {
+                        unavailable = true;
+                        throw new LookupUnavailable(`MusicBrainz call failed ${n} times (${e.message}), ${stats.exhausted} calls in a row; stopping lookups for this run`);
+                    }
+                    opts.log(`  giving up on ${url} for this run; cooling down ${opts.cooldownMs / 1000}s`);
+                    nextAllowed = opts.now() + opts.cooldownMs;
+                    return { skipped: e.message };
                 }
                 const backoff = opts.backoffMs * Math.pow(2, n - 1);
                 stats.retries++;
@@ -766,7 +823,7 @@ async function main(argv) {
     log(`${keys.size} unique track(s) in ${sourceFile}, ${keys.size - headnodCount} already known, ${headnodCount} to look up (most-played first); `
         + `${unresolved.length - headnodCount} more from ${dailyKeys.size} unique daily-playlist track(s) (newest first)`);
 
-    const call = makeThrottledCall({ intervalMs: opts.intervalMs, maxAttempts: opts.maxAttempts, backoffMs: opts.backoffMs, log });
+    const call = makeThrottledCall({ intervalMs: opts.intervalMs, maxAttempts: opts.maxAttempts, backoffMs: opts.backoffMs, maxExhausted: opts.maxExhausted, cooldownMs: opts.cooldownMs, log });
     const tracks = { ...known };
     let budget = opts.maxLookups;
     let stopped = false;
@@ -886,7 +943,9 @@ async function main(argv) {
             const k = PlaylistUtils.enrichKey(m);
             if (!names.has(k)) names.set(k, { artist: m.artist, title: m.title, album: m.album || '' });
         });
-        writeDiscoveryFile(liteDir, buildDiscovery(tracks, names, enrichPlays(opts.enrichDir || DEFAULT_ENRICH_DIR)));
+        const discovery = buildDiscovery(tracks, names, enrichPlays(opts.enrichDir || DEFAULT_ENRICH_DIR));
+        writeDiscoveryFile(liteDir, discovery);
+        writeSampleStatsFile(liteDir, buildSampleStats(tracks, discovery));
     }
 
     const leftForNextRun = unresolved.length - (matched + unmatched + skipped);
@@ -905,7 +964,7 @@ module.exports = {
     enrichKeys, playsKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
     pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums,
     appleIds, seedItunesRefsFromEnrich, loadItunesRefs,
-    enrichPlays, displayCase, buildDiscovery, writeDiscoveryFile
+    enrichPlays, displayCase, buildDiscovery, writeDiscoveryFile, buildSampleStats
 };
 
 if (require.main === module) {
