@@ -33,8 +33,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Keep the previous file for comparison
+        run: git show HEAD:artist-links/index.json > "$RUNNER_TEMP/previous.json" || echo '{}' > "$RUNNER_TEMP/previous.json"
+
       - name: Look up artist links
         run: node scripts/build-artist-links.js
+
+      # Quality gate: wrong categories, repeats, odd URLs, hub pages, a big
+      # drop vs. last week, and a random 150-URL spot check for dead links.
+      # A failure stops the run before anything is committed or deployed.
+      - name: Check artist links
+        run: node scripts/check-artist-links.js --baseline "$RUNNER_TEMP/previous.json" --live-sample 150
 
       - name: Commit any changes
         id: commit
