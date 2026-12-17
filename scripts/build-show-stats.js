@@ -37,6 +37,9 @@ const PLAYS_DIR = path.join(ROOT, 'plays');
 const OUT_DIR = path.join(ROOT, 'show-stats');
 const ENRICH_DIR = buildEnrich.ENRICH_DIR;
 
+// Stats start here, even though plays/ may hold earlier days.
+const STATS_START = '2025-01-01';
+
 const DEFAULTS = { days: 730, concurrency: 4, maxFetches: 1000, dryRun: false };
 const TOP_ARTISTS = 100, TOP_TRACKS = 200, TOP_ALBUMS = 100;
 
@@ -264,7 +267,7 @@ async function main(argv) {
         return 0;
     }
 
-    const dates = windowDates(opts.days);
+    const dates = windowDates(opts.days).filter(d => d >= STATS_START);
     const fetchList = datesToFetch(dates, d => fs.existsSync(path.join(PLAYS_DIR, `${d}.json`)))
         .slice(0, opts.maxFetches);
     console.log(`${dates.length} day(s) in window, ${fetchList.length} to fetch from KMHD`);
@@ -287,7 +290,7 @@ async function main(argv) {
     if (!opts.dryRun) fs.mkdirSync(OUT_DIR, { recursive: true });
     // Year pages use every day in plays/, so a year stays put after it
     // slides out of the rolling window above.
-    const allDays = listPlayDates(PLAYS_DIR).map(d => readDay(PLAYS_DIR, d)).filter(Boolean);
+    const allDays = listPlayDates(PLAYS_DIR).filter(d => d >= STATS_START).map(d => readDay(PLAYS_DIR, d)).filter(Boolean);
     const byYear = new Map();
     allDays.forEach(day => {
         const y = day.date.slice(0, 4);
@@ -324,7 +327,7 @@ async function main(argv) {
     return failed > 0 && fetched.size === 0 && fetchList.length > 0 ? 1 : 0;
 }
 
-module.exports = { vote, withId, addDecadeTrack, decadeFile, compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
+module.exports = { STATS_START, vote, withId, addDecadeTrack, decadeFile, compactPlay, compactDay, serializeDay, windowDates, datesToFetch, computeShowStats, parseArgs, weekdayOf };
 
 if (require.main === module) {
     main(process.argv.slice(2)).then(code => { process.exitCode = code; }, e => {
