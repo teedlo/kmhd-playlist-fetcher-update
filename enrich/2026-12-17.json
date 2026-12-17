@@ -3,17 +3,23 @@
   "date": "2026-12-17",
   "complete": true,
   "tracks": {
+    "amanita|more and more": {"t":1450346222,"c":1450346067,"r":196093256,"a":"Music114/v4/cb/32/a3/cb32a3a2-b5b3-3afa-04f1-19b95a579b86/193483381787.jpg","h":1,"g":"Funk","y":1978},
     "byard lancaster|last summer": {"t":68145020,"c":68147513,"r":238568,"a":"Music/y2005/m06/d02/h04/s05.xxvrvojo.jpg","h":1,"g":"Jazz","y":1966},
     "charles lloyd|both veils must go": {"t":1443270706,"c":1443270094,"r":18316083,"a":"Music128/v4/a3/71/3c/a3713cab-e109-6528-2b36-f721599180c5/00602498241301.rgb.jpg","h":1,"g":"Jazz","y":2005},
+    "chester thompson|powerhouse": {"t":1509136367,"c":1509136357,"r":648030,"a":"Music113/v4/1f/27/99/1f2799bf-0530-a08f-7be9-0c0a5a7b950a/195081413907.jpg","h":1,"g":"Hard Bop","y":1971},
     "chet baker|straight from the heart": {"t":579303290,"c":579303243,"r":118257,"a":"Music113/v4/e5/59/32/e55932e5-4172-1a2d-9ced-d78abe37655f/cover.jpg","h":1,"g":"Jazz","y":1988},
     "david axelrod|don't you worry 'bout a thing": {"t":1531407818,"c":1531407228,"r":1211603,"a":"Music114/v4/8a/f0/67/8af06733-d957-d6e1-336f-66463a0fd17a/20CRGIM23269.rgb.jpg","h":1,"g":"Jazz","y":1974},
     "eddie harris|mima": null,
+    "fonville x fribush r&b organ trio|what day is it (part 2)": {"t":6773366863,"c":6773366862,"r":1488982798,"a":"Music211/v4/b1/71/fb/b171fbce-e3e0-d6e4-014a-770a20a35fac/artwork.jpg","h":1,"g":"Jazz","y":2026},
     "hubert laws|undecided": {"t":1140702630,"c":1140702622,"r":486138,"a":"Music22/v4/c6/a3/d2/c6a3d211-0598-2ed0-d399-edae8c154c7e/886445876321.jpg","h":1,"g":"Jazz","y":1976},
+    "isaac hayes|hung up on my baby": {"t":1443215788,"c":1443215275,"r":46128,"a":"Music125/v4/3f/9a/0b/3f9a0b80-b8e8-27af-3055-3d77d19291b1/00888072394964.rgb.jpg","h":1,"g":"R&B/Soul","y":1974},
     "jack dejohnette|the rain forest": {"t":1327721772,"c":1327721571,"r":125516,"a":"Music128/v4/d7/ba/1a/d7ba1a2a-0959-4aa8-97eb-77388083557b/4540957001034.itmsp.jpg","h":1,"g":"Jazz","y":2001},
+    "jazzbois ft. telemakus|dream hands": {"t":1825639532,"c":1825639530,"r":1481330688,"a":"Music221/v4/0e/f7/c4/0ef7c45c-aeb3-9487-a2b9-e02e5c4ecdc0/cover.jpg","h":1,"g":"Jazz","y":2025},
     "jimmy smith|for everyone under the sun": {"t":1442940121,"c":1442939892,"r":119650,"a":"Music128/v4/71/04/1e/71041eb9-7b85-064c-9416-80b80e80be0c/00731455980523.rgb.jpg","h":1,"g":"Jazz","y":1972},
     "joao gilberto|aguas de marco": {"t":186066725,"c":186066669,"r":439789905,"a":"Music124/v4/a5/a9/17/a5a9176c-9a9b-7afe-416d-ecdc50851a75/mzi.pasrapzu.jpg","h":1,"g":"Brazilian","y":2017},
     "john coltrane|on a misty night": {"t":1442863370,"c":1442863364,"r":282880,"a":"Music118/v4/f5/d9/2c/f5d92ca0-c41b-5b0d-a496-07f7270c4446/00888072352636.rgb.jpg","h":1,"g":"Jazz","y":1957},
     "junior wells|what my mama told me": {"t":75643088,"c":75643783,"r":1166346,"a":"Music124/v4/75/55/cf/7555cfd1-e8e9-63b5-853b-8440633f4ce0/38153063528.jpg","h":1,"g":"Blues","y":1975},
+    "mccoy tyner (with alice coltrane)|his blessings": {"t":1442460809,"c":1442460628,"r":120199,"a":"Music211/v4/4a/71/e4/4a71e4f5-398e-8740-a3b0-54dd5d2939a9/06UMGIM07322.rgb.jpg","h":1,"g":"Jazz","y":1965},
     "mccoy tyner|impressions": {"t":1442917863,"c":1442917393,"r":27875,"a":"Music128/v4/65/d7/b5/65d7b5bd-1a51-6535-4222-f4c7fb00cabf/00025218672023.rgb.jpg","h":1,"g":"Jazz","y":1975},
     "nina simone|revolution (parts 1 and 2)": {"t":518086343,"c":518086331,"r":79798,"a":"Music114/v4/8c/af/de/8cafde56-fe5f-cb64-7a7c-aba324a4c98b/dj.fnhxnxyi.jpg","h":1,"g":"Jazz","y":2012},
     "norman connors|revelation": {"t":904171700,"c":904171675,"r":19570,"a":"Music3/v4/2b/12/c0/2b12c071-e9a2-aa48-be48-e729d040af02/886444333719.jpg","h":1,"g":"Pop","y":1974},
@@ -21,6 +27,7 @@
     "telemakus|you ready": {"t":1577183229,"c":1577183020,"r":1339493162,"a":"Music125/v4/bf/1b/10/bf1b10c4-0791-510a-3afa-5f39fe02630f/3663729165244_cover.jpg","h":1,"g":"Electronic","y":2021},
     "terumasa hino|this planet is ours": {"t":1524242911,"c":1524242909,"r":5324578,"a":"Music114/v4/5c/e5/de/5ce5de9b-dee3-a1ad-72e1-c7bff671edcc/VICJ-77052.jpg","h":1,"g":"Jazz","y":1978},
     "the jazz crusaders|thank you": {"t":1444118050,"c":1444117622,"r":1134235,"a":"Music115/v4/8d/cf/ef/8dcfef1a-2918-9fb9-0a21-381a0e4e7220/00602517654365.rgb.jpg","h":1,"g":"Jazz","y":1970},
+    "the sure fire soul ensemble|freddie": {"t":1783632804,"c":1783632555,"r":633163146,"a":"Music221/v4/1a/d6/62/1ad66296-b1b1-8fd5-c04e-f32bb13833bf/50841.jpg","h":1,"g":"Jazz","y":2025},
     "the three sounds|sermonette": {"t":1379052779,"c":1379052334,"r":16509135,"a":"Music118/v4/c9/cb/86/c9cb86f9-9b11-1fe0-cc1c-503c64527d24/00602567473541.rgb.jpg","h":1,"g":"Jazz","y":1962}
   }
 }
