@@ -515,8 +515,8 @@
             timeCell.className = 'start-time';
             timeCell.textContent = currentSort === 'year' ? (rowYear ? String(rowYear) : '') : localTime;
             // Which show it aired on, linking to that show's view (where its
-            // stats pill lives). Left off inside a single show's view.
-            const airedOn = (currentShow || currentEpisode) ? null : showForItem(item);
+            // stats pill lives). Left off inside a single show's view and in time order, where the show-start headers already say it.
+            const airedOn = (currentShow || currentEpisode || currentSort === 'time') ? null : showForItem(item);
             if (airedOn) {
                 const link = document.createElement('a');
                 link.className = 'row-show';
@@ -697,7 +697,10 @@
                 return;
             }
 
-            let lastHour = null;
+            let lastHeader = null;
+            // Day view: one header per show start (its name). Inside a single
+            // show's view there is no show change to mark, so hours stay.
+            const byShow = !currentShow && !currentEpisode;
             // Morning first, evening last (KMHD's log comes newest-first).
             const chrono = data.slice().sort((a, b) => {
                 const da = PlaylistUtils.trackStartDate(a);
@@ -706,17 +709,23 @@
             });
             chrono.forEach(item => {
                 const startTime = PlaylistUtils.trackStartDate(item);
-                const currentHour = startTime ? startTime.toLocaleTimeString([], { hour: 'numeric', hour12: true }).replace(/^0/, '') : '';
+                let label = '';
+                if (byShow) {
+                    const show = showForItem(item);
+                    label = show ? show.name : 'KMHD';
+                } else if (startTime) {
+                    label = startTime.toLocaleTimeString([], { hour: 'numeric', hour12: true }).replace(/^0/, '');
+                }
 
-                if (startTime && lastHour !== currentHour) {
+                if (startTime && lastHeader !== label) {
                     const hourHeaderRow = document.createElement('tr');
                     const hourHeaderCell = document.createElement('td');
                     hourHeaderCell.colSpan = 3;
                     hourHeaderCell.className = 'hour-header';
-                    hourHeaderCell.textContent = currentHour;
+                    hourHeaderCell.textContent = label;
                     hourHeaderRow.appendChild(hourHeaderCell);
                     tbody.appendChild(hourHeaderRow);
-                    lastHour = currentHour;
+                    lastHeader = label;
                 }
 
                 tbody.appendChild(buildTrackRow(item));
