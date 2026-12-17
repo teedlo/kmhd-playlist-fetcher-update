@@ -197,10 +197,6 @@
         <section class="stat-section">
             <h2>Most-played tracks</h2>
             <p class="section-note">The same song, by the same artist, played more than once.</p>
-            <label class="filter-toggle">
-                <input type="checkbox" id="samplesOnlyFilter">
-                Only tracks with known samples
-            </label>
             <ol class="leaderboard" id="topTracks"></ol>
             <button type="button" class="show-more" data-target="topTracks" hidden>Show 20 more</button>
         </section>
@@ -425,11 +421,6 @@
     // deliberately excludes other versions, which is cover/alternate-
     // recording data, not sampling. Index values are [samples, sampledBy,
     // otherVersions] counts.
-    function trackHasSampleData(track, relations) {
-        const counts = (relations || {})[PlaylistUtils.enrichKey(track)];
-        return !!(counts && (counts[0] || counts[1]));
-    }
-
     function renderStats(stats, relations) {
         renderLeaderboard(
             document.getElementById('topArtists'),
@@ -438,14 +429,12 @@
             a => nameCell(a.label, null, 'artist', { artist: a.label, r: a.r })
         );
 
-        const renderTopTracks = samplesOnly => renderLeaderboard(
+        renderLeaderboard(
             document.getElementById('topTracks'),
             document.querySelector('.show-more[data-target="topTracks"]'),
-            samplesOnly ? stats.tracks.filter(t => trackHasSampleData(t, relations)) : stats.tracks,
+            stats.tracks,
             t => nameCell(t.title, `by ${t.artist}`, 'track', t)
         );
-        renderTopTracks(false);
-        document.getElementById('samplesOnlyFilter').addEventListener('change', e => renderTopTracks(e.target.checked));
         renderLeaderboard(
             document.getElementById('topAlbums'),
             document.querySelector('.show-more[data-target="topAlbums"]'),
