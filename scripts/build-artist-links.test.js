@@ -40,3 +40,13 @@ test('extractLinks keeps shop, support and labelled socials, drops databases', (
     assert.deepStrictEqual(extractLinks(a), ['', '', 'https://shop.example/', 'https://www.patreon.com/band',
         [['Instagram', 'https://www.instagram.com/band/']]]);
 });
+
+test('Shop is mail-order only; Apple, Amazon and download stores are dropped', () => {
+    const a = { relations: [
+        rel('purchase for download', 'https://music.apple.com/us/artist/999447'),
+        rel('purchase for mail-order', 'https://www.amazon.com/dp/x'),
+        rel('purchase for download', 'https://store.example/dl'),
+        rel('purchase for mail-order', 'https://merch.example/')
+    ] };
+    assert.deepStrictEqual(extractLinks(a), ['', '', 'https://merch.example/', '', []]);
+});
