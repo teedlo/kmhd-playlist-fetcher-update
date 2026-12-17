@@ -158,6 +158,23 @@
             body { padding: 14px 10px 30px; }
             .bar-label { width: 5.5em; }
         }
+            /* ---------------- period picker ---------------- */
+        .period-picker {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+            gap: 8px; margin: 0 0 22px;
+        }
+        .period-picker a {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--header-bg);
+            text-decoration: none;
+        }
+        .period-picker a[aria-current="page"] {
+            background: var(--link); color: var(--bg); border-color: var(--link); font-weight: bold;
+        }
+        .period-picker a[aria-current="true"] { border-color: var(--link); font-weight: bold; }
+        .period-picker[hidden] { display: none; }
     </style>
     <link rel="stylesheet" href="track-rows.css?v=20261217a">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
@@ -177,6 +194,7 @@
     <header class="page">
         <h1 id="pageTitle">Show Stats</h1>
         <p class="tagline" id="tagline">Leaderboards and breakdowns for one KMHD show.</p>
+        <nav class="period-picker" id="yearPicker" aria-label="Pick a year" hidden></nav>
         <p class="subline" id="rangeLine">Loading&hellip;</p>
         <nav class="page">
         </nav>
@@ -244,11 +262,29 @@
     // the show's time slot), so this page makes one small fetch.
     // ------------------------------------------------------------------
 
+    // ?year=2026 narrows everything to that calendar year.
+    const YEAR = (new URLSearchParams(location.search).get('year') || '').match(/^\d{4}$/) ? new URLSearchParams(location.search).get('year') : '';
     const FIRST_STEP = 10;
     const SHOW_MORE_STEP = 20;
     // Busts browser copies cached under the host's old 2-day JSON default
     // (before .htaccess gave JSON an hour). Bump if the stats format changes.
-    const STATS_V = '20261214h';
+    const STATS_V = '20261217a';
+
+    // All-time link plus one per year; only shown when there's a choice.
+    function renderYearPicker(years) {
+        const nav = document.getElementById('yearPicker');
+        nav.innerHTML = '';
+        if (years.length < 2) { nav.hidden = true; return; }
+        const base = `?show=${encodeURIComponent(new URLSearchParams(location.search).get('show'))}`;
+        [['', 'All time']].concat(years.map(y => [y, y])).forEach(([y, label]) => {
+            const a = document.createElement('a');
+            a.href = y ? `${base}&year=${y}` : base;
+            a.textContent = label;
+            if (y === YEAR) a.setAttribute('aria-current', 'page');
+            nav.appendChild(a);
+        });
+        nav.hidden = false;
+    }
 
     function friendlyDate(isoDate) {
         const d = new Date(isoDate + 'T00:00:00');
@@ -397,7 +433,7 @@
             `${stats.yearKnown.toLocaleString()} of ${total} plays have a known release year `
             + `(${(stats.total - stats.yearKnown).toLocaleString()} don't). Tap a decade to see its tracks.`;
         renderBars(document.getElementById('decadeBars'), stats.decades, { sortByCount: false, labelFor: r => `${r.decade}s` });
-        setupDecadeLinks(document.getElementById('decadeBars'), d => `decade.html?d=${d}&show=${encodeURIComponent(stats.show)}`);
+        setupDecadeLinks(document.getElementById('decadeBars'), d => `decade.html?d=${d}&show=${encodeURIComponent(stats.show)}${YEAR ? `&year=${YEAR}` : ''}`);
     }
 
     // Shows the first `n` bars, then 20 more per tap (genres).
@@ -495,7 +531,7 @@
         back.href = `./?show=${encodeURIComponent(show.name)}`;
 
         Promise.all([
-            fetch(`show-stats/${KmhdShows.showSlug(show.name)}.json?v=${STATS_V}`).then(r => {
+            fetch(`show-stats/${YEAR ? `years/${YEAR}/` : ''}${KmhdShows.showSlug(show.name)}.json?v=${STATS_V}`).then(r => {
                 if (!r.ok) throw new Error(`stats responded ${r.status}`);
                 return r.json();
             }),
@@ -503,6 +539,7 @@
         ])
             .then(([raw, relationsData]) => {
                 document.getElementById('loading').style.display = 'none';
+                renderYearPicker(raw.years || []);
                 if (!raw || !raw.total) {
                     showError('No plays logged for this show yet. Check back tomorrow.');
                     return;

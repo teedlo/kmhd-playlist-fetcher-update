@@ -278,7 +278,8 @@
     // decade.html: every track from one decade of release that KMHD played,
     // most played first. Opened from a decade bar on a stats page:
     //   ?d=1970&period=2025        station-wide year or month (station-stats/decades/<period>.json)
-    //   ?d=1970&show=<name>        one show, last two years (show-stats/decades/<slug>.json)
+    //   ?d=1970&show=<name>        one show, last two years (show-stats/decades/<slug>.json);
+    //                              add &year=2026 for show-stats/years/2026/decades/<slug>.json
     //   ?d=1970&headnod=1          The Headnod Show back to 2022 (computed here from headnod-tracks.json)
     // Each decade file entry is [decade, distinct tracks, [[title, artist, plays, year, t?, c?], ...]].
     // ------------------------------------------------------------------
@@ -427,7 +428,9 @@
             label = show.name;
             back.href = `show-stats.html?show=${encodeURIComponent(show.name)}`;
             keep = `show=${encodeURIComponent(show.name)}`;
-            source = fetchJson(`show-stats/decades/${KmhdShows.showSlug(show.name)}.json`);
+            const yr = /^\d{4}$/.test(params.get('year') || '') ? params.get('year') : '';
+            if (yr) { back.href += `&year=${yr}`; keep += `&year=${yr}`; }
+            source = fetchJson(`show-stats/${yr ? `years/${yr}/` : ''}decades/${KmhdShows.showSlug(show.name)}.json`);
         } else if (period && /^\d{4}(-\d{2})?$/.test(period)) {
             label = `KMHD in ${periodName(period)}`;
             back.href = `station-stats.html?period=${period}`;
