@@ -78,7 +78,8 @@
 /* "Samples" chip (PlaylistUtils.attachRelations): a <button>, not a link,
    since it opens a panel in place. Same chip shape as the links; outlined
    in the link color so it reads as "opens something here". */
-.track-links button.relations-chip {
+.track-links button.relations-chip,
+.track-links button.artist-more-btn {
     flex: none;
     min-width: 0;
     justify-content: center;
@@ -97,7 +98,8 @@
     cursor: pointer;
     white-space: nowrap;
 }
-.track-links button.relations-chip[aria-expanded="true"] {
+.track-links button.relations-chip[aria-expanded="true"],
+.track-links button.artist-more-btn[aria-expanded="true"] {
     background: var(--badge-bg);
 }
 
@@ -437,3 +439,13 @@ td.start-time a.row-show:focus-visible { text-decoration: underline; }
 
 /* A closed stats chip row (hidden attribute) must stay closed. */
 .track-links[hidden] { display: none !important; }
+
+/* Artist's other links (socials, streaming), opened by "More links". */
+.artist-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0.4rem 0 0.2rem;
+}
+.artist-more[hidden] { display: none; }
+.artist-more a { color: inherit; text-decoration: underline; }
