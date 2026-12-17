@@ -18,7 +18,12 @@ name: Update show stats
 on:
   schedule:
     - cron: '0 7 * * *'   # daily (UTC)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      args:
+        description: 'Extra build-show-stats.js args, e.g. --from 2015-01-01 --to 2015-12-31 (fetch that year of KMHD playlists)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -43,7 +48,9 @@ jobs:
           node-version: 22
 
       - name: Build show stats
-        run: node scripts/build-show-stats.js
+        env:
+          ARGS: ${{ inputs.args }}
+        run: node scripts/build-show-stats.js $ARGS
 
       # Station-wide year/month pages (station-stats.html), from the same
       # plays/ files. No network.
