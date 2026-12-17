@@ -217,6 +217,12 @@ function computeShowStats(show, days, known, extras) {
     };
 }
 
+function listPlayDates(dir) {
+    try {
+        return fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)).sort();
+    } catch (e) { return []; }
+}
+
 // ---------------- command line ----------------
 
 function parseArgs(argv) {
@@ -279,14 +285,40 @@ async function main(argv) {
     const days = dates.map(d => fetched.get(d) || readDay(PLAYS_DIR, d)).filter(Boolean);
     const known = buildEnrich.loadKnown(ENRICH_DIR);
     if (!opts.dryRun) fs.mkdirSync(OUT_DIR, { recursive: true });
+    // Year pages use every day in plays/, so a year stays put after it
+    // slides out of the rolling window above.
+    const allDays = listPlayDates(PLAYS_DIR).map(d => readDay(PLAYS_DIR, d)).filter(Boolean);
+    const byYear = new Map();
+    allDays.forEach(day => {
+        const y = day.date.slice(0, 4);
+        if (!byYear.has(y)) byYear.set(y, []);
+        byYear.get(y).push(day);
+    });
     KmhdShows.uniqueShows().forEach(show => {
+        const slug = KmhdShows.showSlug(show.name);
         const extras = {};
         const stats = computeShowStats(show, days, known, extras);
-        console.log(`${show.name}: ${stats.total} plays over ${stats.airDates} day(s)`);
+        const yearOut = [];
+        byYear.forEach((yearDays, year) => {
+            const yExtras = {};
+            const ys = computeShowStats(show, yearDays, known, yExtras);
+            if (ys.total) yearOut.push({ year, ys, decades: yExtras.decadeTracks });
+        });
+        const years = yearOut.map(y => y.year).sort();
+        yearOut.forEach(({ year, ys, decades }) => {
+            ys.years = years;
+            if (opts.dryRun) return;
+            const dir = path.join(OUT_DIR, 'years', year);
+            fs.mkdirSync(path.join(dir, 'decades'), { recursive: true });
+            fs.writeFileSync(path.join(dir, `${slug}.json`), JSON.stringify(ys) + '\n');
+            fs.writeFileSync(path.join(dir, 'decades', `${slug}.json`), JSON.stringify(decades) + '\n');
+        });
+        stats.years = years;
+        console.log(`${show.name}: ${stats.total} plays over ${stats.airDates} day(s); years ${stats.years.join(', ') || 'none'}`);
         if (!opts.dryRun) {
-            fs.writeFileSync(path.join(OUT_DIR, `${KmhdShows.showSlug(show.name)}.json`), JSON.stringify(stats) + '\n');
+            fs.writeFileSync(path.join(OUT_DIR, `${slug}.json`), JSON.stringify(stats) + '\n');
             fs.mkdirSync(path.join(OUT_DIR, 'decades'), { recursive: true });
-            fs.writeFileSync(path.join(OUT_DIR, 'decades', `${KmhdShows.showSlug(show.name)}.json`), JSON.stringify(extras.decadeTracks) + '\n');
+            fs.writeFileSync(path.join(OUT_DIR, 'decades', `${slug}.json`), JSON.stringify(extras.decadeTracks) + '\n');
         }
     });
     return failed > 0 && fetched.size === 0 && fetchList.length > 0 ? 1 : 0;
