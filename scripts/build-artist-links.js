@@ -50,7 +50,7 @@ function labelFor(u) {
 // "More links" = socials and blogs only. The row already has Apple Music,
 // YouTube, Spotify and Tidal chips, so streaming/video links are dropped here.
 const OTHER_TYPES = new Set(['social network', 'soundcloud', 'blog', 'online community']);
-const ROW_HOSTS = /(^|\.)(youtube\.com|youtu\.be|spotify\.com|bandcamp\.com|patreon\.com|wikipedia\.org)$/;
+const ROW_HOSTS = /(^|\.)(youtube\.com|youtu\.be|spotify\.com|bandcamp\.com|patreon\.com|wikipedia\.org|facebook\.com|fb\.com|fb\.me)$/;
 // Shop = physical goods (mail-order). Download stores are left out, and so
 // are big stores and streaming services whatever the relation type
 // (Apple Music/iTunes, Amazon, Spotify...): the pages already have their own
@@ -72,7 +72,7 @@ function extractLinks(artist) {
     for (const r of rels) {
         const raw = r && r.url && r.url.resource;
         const u = raw && !r.ended ? safeHttps(raw) : '';
-        if (!u || isBigStore(u)) continue;
+        if (!u || isBigStore(u) || /(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(new URL(u).hostname)) continue;
         if (r.type === 'bandcamp' || /^https:\/\/[^/]*\.bandcamp\.com(\/|$)/.test(u)) { if (!bandcamp) bandcamp = u; continue; }
         if (r.type === 'official homepage') { if (!site) site = u; continue; }
         if (r.type === 'crowdfunding') { if (!support) support = u; continue; }
