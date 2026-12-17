@@ -487,13 +487,21 @@
         // The show a track aired on, from shows-schedule.js: the slot for its
         // Portland weekday and time, skipping a slot before its `since`
         // date. Null outside any known show.
-        function showForItem(item) {
+        function slotForItem(item) {
             const date = PlaylistUtils.trackDate(item);
             if (!date) return null;
             const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
-            return KmhdShows.uniqueShows().find(show => show.slots.some(slot =>
-                slot.weekday === weekday && (!slot.since || date >= slot.since)
-                && PlaylistUtils.trackInSlot(item, slot))) || null;
+            for (const show of KmhdShows.uniqueShows()) {
+                const slot = show.slots.find(slot =>
+                    slot.weekday === weekday && (!slot.since || date >= slot.since)
+                    && PlaylistUtils.trackInSlot(item, slot));
+                if (slot) return { show, slot };
+            }
+            return null;
+        }
+        function showForItem(item) {
+            const hit = slotForItem(item);
+            return hit ? hit.show : null;
         }
 
         function buildTrackRow(item) {
@@ -711,8 +719,8 @@
                 const startTime = PlaylistUtils.trackStartDate(item);
                 let label = '';
                 if (byShow) {
-                    const show = showForItem(item);
-                    label = show ? show.name : 'KMHD';
+                    const hit = slotForItem(item);
+                    label = hit ? `${hit.show.name}  ${slotTime(hit.slot).replace('–', ' – ')}` : 'KMHD';
                 } else if (startTime) {
                     label = startTime.toLocaleTimeString([], { hour: 'numeric', hour12: true }).replace(/^0/, '');
                 }
