@@ -129,7 +129,7 @@
         }
         .entry-name { flex: 1; min-width: 0; }
         .entry-name .primary { font-weight: bold; }
-        .entry-name .secondary { color: var(--muted); font-size: 0.9em; }
+        .entry-name .secondary { display: block; color: var(--muted); font-size: 0.9em; }
         .entry-count {
             color: var(--muted);
             font-size: 0.9em;
@@ -458,7 +458,7 @@
         const renderTopTracks = samplesOnly => renderLeaderboard(
             document.getElementById('topTracks'),
             document.querySelector('.show-more[data-target="topTracks"]'),
-            samplesOnly ? stats.tracks.filter(t => trackHasSampleData(t, relations)) : stats.tracks,
+            (samplesOnly ? stats.tracks.filter(t => trackHasSampleData(t, relations)) : stats.tracks).filter(t => t.count > 1),
             t => nameCell(t.title, `by ${t.artist}`, 'track', t)
         );
         renderTopTracks(false);
