@@ -47,7 +47,10 @@ function labelFor(u) {
     for (const [re, label] of HOSTS) if (re.test(host)) return label;
     return host;
 }
-const OTHER_TYPES = new Set(['social network', 'youtube', 'soundcloud', 'streaming', 'free streaming', 'blog', 'online community']);
+// "More links" = socials and blogs only. The row already has Apple Music,
+// YouTube, Spotify and Tidal chips, so streaming/video links are dropped here.
+const OTHER_TYPES = new Set(['social network', 'soundcloud', 'blog', 'online community']);
+const ROW_HOSTS = /(^|\.)(youtube\.com|youtu\.be|spotify\.com|bandcamp\.com|patreon\.com|wikipedia\.org)$/;
 // Shop = physical goods (mail-order). Download stores are left out, and so
 // are big stores and streaming services whatever the relation type
 // (Apple Music/iTunes, Amazon, Spotify...): the pages already have their own
@@ -74,12 +77,20 @@ function extractLinks(artist) {
         if (r.type === 'official homepage') { if (!site) site = u; continue; }
         if (r.type === 'crowdfunding') { if (!support) support = u; continue; }
         if (SHOP_TYPES.has(r.type)) { if (!shop) shop = u; continue; }
-        if (OTHER_TYPES.has(r.type) && !seen.has(u) && others.length < MAX_OTHER) {
-            seen.add(u);
-            others.push([labelFor(u), u]);
+        if (OTHER_TYPES.has(r.type) && others.length < MAX_OTHER && !ROW_HOSTS.test(new URL(u).hostname)) {
+            const label = labelFor(u);
+            if (!seen.has(label)) {   // one link per site (Instagram twice is noise)
+                seen.add(label);
+                others.push([label, u]);
+            }
         }
     }
-    return [bandcamp, site, shop, support, others];
+    // One URL, one slot: a shop/support link that is the homepage or Bandcamp
+    // is dropped, and "More links" never repeats a chip.
+    if (shop && (shop === site || shop === bandcamp)) shop = '';
+    if (support && (support === site || support === bandcamp || support === shop)) support = '';
+    const chips = new Set([bandcamp, site, shop, support]);
+    return [bandcamp, site, shop, support, others.filter(o => !chips.has(o[1]))];
 }
 const hasAny = l => !!(l[0] || l[1] || l[2] || l[3] || l[4].length);
 
@@ -98,6 +109,23 @@ function considerArtist(artist, wanted, found) {
         if (hasAny(links)) f.withLinks.push({ links, primary: n === primary });
         found.set(n, f);
     }
+}
+
+// A URL claimed by more than MAX_SHARED_URL different artists is a label or
+// group page, not any one artist's own: remove it everywhere, drop entries
+// left empty.
+const MAX_SHARED_URL = 4;
+function pruneShared(index) {
+    const count = new Map();
+    const urlsOf = v => [v[0], v[1], v[2], v[3], ...v[4].map(m => m[1])].filter(Boolean);
+    for (const v of Object.values(index)) for (const u of new Set(urlsOf(v))) count.set(u, (count.get(u) || 0) + 1);
+    const bad = u => count.get(u) > MAX_SHARED_URL;
+    const out = {};
+    for (const [k, v] of Object.entries(index)) {
+        const n = [bad(v[0]) ? '' : v[0], bad(v[1]) ? '' : v[1], bad(v[2]) ? '' : v[2], bad(v[3]) ? '' : v[3], v[4].filter(m => !bad(m[1]))];
+        if (n[0] || n[1] || n[2] || n[3] || n[4].length) out[k] = n;
+    }
+    return out;
 }
 
 // Exactly one artist carries that name and it has links -> use them.
@@ -150,7 +178,7 @@ async function main(argv) {
     }
     if (rl.exitPromise) await rl.exitPromise;
     if (n < 1000 && !o.file) throw new Error(`only ${n} artists read; refusing to overwrite`);
-    const result = resolve(found);
+    const result = pruneShared(resolve(found));
     const sorted = Object.fromEntries(Object.keys(result).sort().map(k => [k, result[k]]));
     fs.mkdirSync(o.outDir, { recursive: true });
     fs.writeFileSync(path.join(o.outDir, 'index.json'), JSON.stringify(sorted) + '\n');
@@ -159,5 +187,5 @@ async function main(argv) {
     return 0;
 }
 
-module.exports = { extractLinks, considerArtist, resolve, safeHttps };
+module.exports = { MAX_SHARED_URL, pruneShared, BIG_STORES, ROW_HOSTS, OTHER_TYPES, extractLinks, considerArtist, resolve, safeHttps };
 if (require.main === module) main(process.argv.slice(2)).then(c => { process.exitCode = c; }, e => { console.error(e); process.exitCode = 1; });
