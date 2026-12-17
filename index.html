@@ -407,6 +407,7 @@
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
         <!-- The Headnod Show only: its episode page, with the Mixcloud audio. -->
         <a class="samples-filter-toggle" id="kmhdShowLink" href="https://www.kmhd.org/schedule/" target="_blank" rel="noopener" style="display: none">On KMHD &#8599;</a>
+        <a class="samples-filter-toggle" id="kmhdHostLink" href="#" target="_blank" rel="noopener" style="display: none">Host page &#8599;</a>
         <a class="samples-filter-toggle" id="headnodAudioLink" href="headnod.html" style="display: none" title="The Headnod Show: every episode with audio">★ Headnod audio</a>
     </div>
 
@@ -1434,12 +1435,35 @@
 
         // Show -> numeric id of its page at kmhd.org/schedule/search/<id>/.
         // Shows not listed here link to the KMHD schedule page instead.
-        const KMHD_SHOW_IDS = { 'Bright Moments': 458, 'Hot Notes': 1822 };
+        const KMHD_SHOW_IDS = {
+            'A Smooth Ride': 737, 'Arrivals': 470, 'Bright Moments': 458, 'Common Groove': 518,
+            'Homeward Bound': 1049, 'Hot Notes': 1822, 'I Like It Like That': 447,
+            'Jukebox Saturday Night': 453, "Loungin'": 471, 'Manteca': 468,
+            'Out of the Night': 437, 'Positive Vibrations': 473, 'Smooth Sailing': 454,
+            'Songs From Cloud 9': 451, 'Soulful Strut': 444, 'Sounds for Plant Lovers': 834,
+            "Steppin' Out": 477, 'Stellar Regions': 464, "Takin' Off": 462, 'The Archive': 446,
+            'The Brazilian Beat': 449, 'The Drop Shop': 455, 'The Funky Elegance': 456,
+            'The Headnod Show': 445, 'The Message': 459, 'The Morning Session': 439,
+            'The Needle Drop': 1612, 'The New Format': 474, 'The Wind Down': 1611,
+            "Today's Good News": 472, 'Universal Language': 469, 'Zoot Pursuits': 466
+        };
+        // Host/show pages found on kmhd.org or opb.org.
+        const KMHD_HOST_PAGES = {
+            'Positive Vibrations': 'https://www.opb.org/author/bryson-wallace/',
+            'Songs From Cloud 9': 'https://www.opb.org/author/nicole-damato/',
+            "Steppin' Out": 'https://www.opb.org/author/bri-drennon/',
+            "Takin' Off": 'https://www.opb.org/author/bri-drennon/',
+            'The New Format': 'https://www.kmhd.org/author/alex-newman/',
+            'A Smooth Ride': 'https://kmhd.org/author/anthony-deanharris'
+        };
         function setKmhdShowLink(name) {
             const a = document.getElementById('kmhdShowLink');
             const id = KMHD_SHOW_IDS[name];
             a.href = id ? `https://www.kmhd.org/schedule/search/${id}/` : 'https://www.kmhd.org/schedule/';
             a.style.display = '';
+            const h = document.getElementById('kmhdHostLink');
+            const host = KMHD_HOST_PAGES[name];
+            if (host) { h.href = host; h.style.display = ''; } else { h.style.display = 'none'; }
         }
 
         function populateShowSelect() {
@@ -1508,6 +1532,7 @@
             document.getElementById('showStatsLink').style.display = 'none';
             document.getElementById('headnodAudioLink').style.display = 'none';
             document.getElementById('kmhdShowLink').style.display = 'none';
+            document.getElementById('kmhdHostLink').style.display = 'none';
             document.getElementById('stationStatsLink').style.display = '';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
