@@ -1,44 +1,32 @@
 #!/usr/bin/env node
 'use strict';
-// Finds each artist's own Bandcamp page and official website (where fans can
-// buy music and merch) from MusicBrainz's free URL relationships (CC0).
-// Plain links to the artist's own pages: no affiliate or tracking codes.
+// Each artist's own Bandcamp page and official website, from MusicBrainz's
+// free JSON data dump (CC0 core data) instead of ~38,000 API calls.
 //
-// Reads every artist in enrich/ (most-played first), looks each up once
-// (search by exact name, then one detail call for url-rels) and keeps:
-//   artist-links.json         full cache incl. "checked, nothing" (not deployed)
-//   artist-links/index.json   what the pages load: { "<lowercase artist>": [bandcamp, website] }
-// "" = none. Only https links are kept. Resumable; never re-queries an artist.
+// Downloads artist.tar.xz from data.metabrainz.org (MusicBrainz's intended
+// bulk route; one file, a few minutes), streams it, and keeps only artists
+// whose name or alias matches someone KMHD has played. One pass covers every
+// artist in the database, so it also fixes the old search's misses.
 //
-// Usage: node scripts/build-artist-links.js [--max-lookups N] [--interval-ms N]
-//        [--time-budget-ms N] [--enrich-dir D] [--cache F] [--out-dir D]
+// Matching is deliberately strict: a name shared by two MusicBrainz artists
+// is skipped (we'd rather show nothing than the wrong band's page).
+//
+// Writes artist-links/index.json: { "<lowercase artist>": [bandcamp, website] }
+// ("" = none; https only). Usage:
+//   node scripts/build-artist-links.js [--dump-url U | --file artist.jsonl]
+//        [--enrich-dir D] [--out-dir D]
 
 const fs = require('fs');
 const path = require('path');
+const readline = require('readline');
+const { spawn } = require('child_process');
 const Relations = require('./build-relations.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const USER_AGENT = 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)';
-const MB_ARTIST = 'https://musicbrainz.org/ws/2/artist';
+const DUMPS = 'https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/';
+const UA = 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)';
 
-function lucene(s) { return String(s).replace(/["\\]/g, '\\$&'); }
 const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-function searchUrl(name) {
-    return `${MB_ARTIST}?query=${encodeURIComponent(`artist:"${lucene(name)}"`)}&fmt=json&limit=5`;
-}
-function detailUrl(mbid) {
-    return `${MB_ARTIST}/${encodeURIComponent(mbid)}?inc=url-rels&fmt=json`;
-}
-
-// Only an exact (case-insensitive) name match with a high score counts; if
-// two artists tie on the name it is ambiguous and we skip it rather than
-// link the wrong band.
-function pickArtist(data, name, threshold = 95) {
-    const hits = ((data && data.artists) || []).filter(a =>
-        (a.score || 0) >= threshold && norm(a.name) === norm(name));
-    return hits.length === 1 ? hits[0] : null;
-}
 
 function safeHttps(u) {
     try {
@@ -48,17 +36,17 @@ function safeHttps(u) {
 }
 
 // -> [bandcamp, website]
-function extractLinks(detail) {
+function extractLinks(artist) {
     let bandcamp = '', site = '';
-    for (const r of (detail && detail.relations) || []) {
+    const rels = (artist && artist.relations) || [];
+    for (const r of rels) {
         const u = r && r.url && r.url.resource;
         if (!u || r.ended) continue;
         if (r.type === 'bandcamp' && !bandcamp) bandcamp = safeHttps(u);
         else if (r.type === 'official homepage' && !site) site = safeHttps(u);
     }
-    // Bandcamp sometimes sits under "social network"/"purchase for download".
     if (!bandcamp) {
-        for (const r of (detail && detail.relations) || []) {
+        for (const r of rels) {
             const u = r && r.url && r.url.resource;
             if (u && !r.ended && /^https:\/\/[^/]*\.bandcamp\.com(\/|$)/.test(u)) { bandcamp = safeHttps(u); break; }
         }
@@ -66,67 +54,81 @@ function extractLinks(detail) {
     return [bandcamp, site];
 }
 
-function artistsByPopularity(enrichDir) {
-    const counts = new Map();
-    for (const { artist } of Relations.enrichKeys(enrichDir).values()) {
-        counts.set(artist, (counts.get(artist) || 0) + 1);
+// Folds one dump artist into `found` ({ key: {primary: n, links: [[b,s]...] } })
+// for the wanted names it matches (primary name, or an alias).
+function considerArtist(artist, wanted, found) {
+    if (!artist) return;
+    const names = new Set([norm(artist.name)]);
+    const primary = norm(artist.name);
+    for (const a of artist.aliases || []) if (a && a.name && !a.ended) names.add(norm(a.name));
+    const links = extractLinks(artist);
+    for (const n of names) {
+        if (!wanted.has(n)) continue;
+        const f = found.get(n) || { count: 0, withLinks: [] };
+        f.count++;
+        if (links[0] || links[1]) f.withLinks.push({ links, primary: n === primary });
+        found.set(n, f);
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(e => e[0]);
 }
 
-function loadCache(file) {
-    try { return JSON.parse(fs.readFileSync(file, 'utf8')).artists || {}; } catch (e) { return {}; }
+// Exactly one artist carries that name and it has links -> use them.
+function resolve(found) {
+    const out = {};
+    for (const [key, f] of found) {
+        if (f.count === 1 && f.withLinks.length === 1) out[key] = f.withLinks[0].links;
+    }
+    return out;
 }
 
-function writeOutputs(cache, cacheFile, outDir) {
-    const sorted = Object.fromEntries(Object.keys(cache).sort().map(k => [k, cache[k]]));
-    fs.writeFileSync(cacheFile, JSON.stringify({
-        note: 'Built by scripts/build-artist-links.js from MusicBrainz url-rels (CC0). [bandcamp, website]; null = checked, no confident match. Do not edit by hand.',
-        artists: sorted
-    }) + '\n');
-    const lite = {};
-    for (const [k, v] of Object.entries(sorted)) if (v && (v[0] || v[1])) lite[k] = v;
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(lite) + '\n');
-    return Object.keys(lite).length;
+function wantedArtists(enrichDir) {
+    const set = new Set();
+    for (const { artist } of Relations.enrichKeys(enrichDir).values()) set.add(norm(artist));
+    return set;
+}
+
+function lines(o) {
+    if (o.file) return readline.createInterface({ input: fs.createReadStream(o.file) });
+    const cmd = `curl -fsSL -A '${UA}' '${o.dumpUrl}' | xz -dc | tar -xO mbdump/artist`;
+    const child = spawn('sh', ['-c', `set -o pipefail 2>/dev/null; ${cmd}`], { stdio: ['ignore', 'pipe', 'inherit'] });
+    const rl = readline.createInterface({ input: child.stdout });
+    rl.exitPromise = new Promise((res, rej) => child.on('close', c => c ? rej(new Error(`dump pipeline exited ${c}`)) : res()));
+    return rl;
+}
+
+async function latestDumpUrl() {
+    const res = await fetch(DUMPS + 'LATEST', { headers: { 'User-Agent': UA } });
+    if (!res.ok) throw new Error(`LATEST: ${res.status}`);
+    return `${DUMPS}${(await res.text()).trim()}/artist.tar.xz`;
 }
 
 async function main(argv) {
-    const o = { maxLookups: 3000, intervalMs: 1500, timeBudgetMs: 9000000,
-        enrichDir: path.join(ROOT, 'enrich'), cache: path.join(ROOT, 'artist-links.json'),
-        outDir: path.join(ROOT, 'artist-links') };
+    const o = { enrichDir: path.join(ROOT, 'enrich'), outDir: path.join(ROOT, 'artist-links') };
     for (let i = 0; i < argv.length; i += 2) {
-        const k = argv[i].replace(/^--/, '').replace(/-(\w)/g, (_, c) => c.toUpperCase());
-        o[k] = /Dir$|cache/.test(k) ? argv[i + 1] : Number(argv[i + 1]);
+        o[argv[i].replace(/^--/, '').replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[i + 1];
     }
-    const cache = loadCache(o.cache);
-    const call = Relations.makeThrottledCall({ intervalMs: o.intervalMs, userAgent: USER_AGENT, log: console.log });
-    const started = Date.now();
-    let looked = 0;
-    try {
-        for (const artist of artistsByPopularity(o.enrichDir)) {
-            const key = norm(artist);
-            if (key in cache) continue;
-            if (looked >= o.maxLookups || Date.now() - started > o.timeBudgetMs) break;
-            looked++;
-            const s = await call(searchUrl(artist));
-            if (s.skipped) continue;
-            const hit = pickArtist(s.data, artist);
-            if (!hit) { cache[key] = null; continue; }
-            const d = await call(detailUrl(hit.id));
-            if (d.skipped) continue;
-            const links = extractLinks(d.data);
-            cache[key] = (links[0] || links[1]) ? links : null;
-            if (looked % 50 === 0) writeOutputs(cache, o.cache, o.outDir);
-        }
-    } catch (e) {
-        if (!(e instanceof Relations.LookupUnavailable)) throw e;
-        console.log(e.message);
+    if (!o.file && !o.dumpUrl) o.dumpUrl = await latestDumpUrl();
+    console.log(o.file ? `reading ${o.file}` : `streaming ${o.dumpUrl}`);
+    const wanted = wantedArtists(o.enrichDir);
+    const found = new Map();
+    let n = 0;
+    const rl = lines(o);
+    for await (const line of rl) {
+        if (!line) continue;
+        let a;
+        try { a = JSON.parse(line); } catch (e) { continue; }
+        n++;
+        considerArtist(a, wanted, found);
     }
-    const n = writeOutputs(cache, o.cache, o.outDir);
-    console.log(`looked up ${looked}; ${n} artists with links; ${Object.keys(cache).length} checked`);
+    if (rl.exitPromise) await rl.exitPromise;
+    if (n < 1000 && !o.file) throw new Error(`only ${n} artists read; refusing to overwrite`);
+    const result = resolve(found);
+    const sorted = Object.fromEntries(Object.keys(result).sort().map(k => [k, result[k]]));
+    fs.mkdirSync(o.outDir, { recursive: true });
+    fs.writeFileSync(path.join(o.outDir, 'index.json'), JSON.stringify(sorted) + '\n');
+    const hasBc = Object.values(sorted).filter(v => v[0]).length;
+    console.log(`dump artists ${n}; KMHD artists ${wanted.size}; matched ${found.size}; with links ${Object.keys(sorted).length} (bandcamp ${hasBc})`);
     return 0;
 }
 
-module.exports = { pickArtist, extractLinks, safeHttps, searchUrl, detailUrl };
+module.exports = { extractLinks, considerArtist, resolve, safeHttps };
 if (require.main === module) main(process.argv.slice(2)).then(c => { process.exitCode = c; }, e => { console.error(e); process.exitCode = 1; });

@@ -1,21 +1,30 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { pickArtist, extractLinks } = require('./build-artist-links.js');
+const { extractLinks, considerArtist, resolve } = require('./build-artist-links.js');
 
-test('pickArtist needs one exact, high-score name match', () => {
-    const d = { artists: [{ id: 'a', name: 'Kamasi Washington', score: 100 }, { id: 'b', name: 'Kamasi Washington Jr', score: 90 }] };
-    assert.strictEqual(pickArtist(d, 'kamasi washington').id, 'a');
-    assert.strictEqual(pickArtist({ artists: [{ id: 'a', name: 'X', score: 100 }, { id: 'b', name: 'x', score: 100 }] }, 'x'), null);
-    assert.strictEqual(pickArtist({ artists: [{ id: 'a', name: 'X', score: 60 }] }, 'x'), null);
-});
+const rel = (type, resource, extra) => ({ type, url: { resource }, ...extra });
 
 test('extractLinks takes bandcamp and homepage, https only, skips ended', () => {
-    const rels = [
-        { type: 'official homepage', url: { resource: 'http://insecure.example/' } },
-        { type: 'official homepage', url: { resource: 'https://band.example/' } },
-        { type: 'bandcamp', ended: true, url: { resource: 'https://old.bandcamp.com/' } },
-        { type: 'social network', url: { resource: 'https://band.bandcamp.com/' } }
-    ];
-    assert.deepStrictEqual(extractLinks({ relations: rels }), ['https://band.bandcamp.com/', 'https://band.example/']);
+    const a = { relations: [
+        rel('official homepage', 'http://insecure.example/'),
+        rel('official homepage', 'https://band.example/'),
+        rel('bandcamp', 'https://old.bandcamp.com/', { ended: true }),
+        rel('social network', 'https://band.bandcamp.com/')
+    ] };
+    assert.deepStrictEqual(extractLinks(a), ['https://band.bandcamp.com/', 'https://band.example/']);
+});
+
+test('resolve uses a unique name, matches aliases, skips shared names', () => {
+    const wanted = new Set(['kamasi washington', 'the band', 'prince']);
+    const found = new Map();
+    considerArtist({ name: 'Kamasi Washington', relations: [rel('bandcamp', 'https://k.bandcamp.com/')] }, wanted, found);
+    considerArtist({ name: 'Band, The', aliases: [{ name: 'The Band' }], relations: [rel('official homepage', 'https://band.example/')] }, wanted, found);
+    considerArtist({ name: 'Prince', relations: [rel('official homepage', 'https://prince.example/')] }, wanted, found);
+    considerArtist({ name: 'Prince', relations: [] }, wanted, found);
+    considerArtist({ name: 'Someone Else', relations: [rel('bandcamp', 'https://x.bandcamp.com/')] }, wanted, found);
+    assert.deepStrictEqual(resolve(found), {
+        'kamasi washington': ['https://k.bandcamp.com/', ''],
+        'the band': ['', 'https://band.example/']
+    });
 });

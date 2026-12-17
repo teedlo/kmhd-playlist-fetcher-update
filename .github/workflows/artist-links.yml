@@ -1,21 +1,15 @@
 name: Update artist Bandcamp/website links
 
-# scripts/build-artist-links.js: each artist's own Bandcamp page and official
-# website from MusicBrainz url-rels (CC0), most-played artists first, one
-# MusicBrainz call per 1.5 s. Never re-queries an artist already checked.
-# Writes artist-links.json (cache, not deployed) and artist-links/index.json
-# (what the pages load), then calls deploy.yml.
+# scripts/build-artist-links.js: streams MusicBrainz's JSON data dump (CC0,
+# refreshed twice a week) and keeps each KMHD artist's own Bandcamp page and
+# official website. One download, no API calls. Weekly. Writes
+# artist-links/index.json and calls deploy.yml.
 
 on:
   schedule:
-    # Every 6 hours; each run stops itself at 150 min.
-    - cron: '15 */6 * * *'
+    # Mondays 07:20 UTC
+    - cron: '20 7 * * 1'
   workflow_dispatch:
-    inputs:
-      args:
-        description: 'Arguments for scripts/build-artist-links.js'
-        default: '--max-lookups 3000 --interval-ms 1500 --time-budget-ms 9000000'
-        required: false
 
 permissions:
   contents: write
@@ -27,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
@@ -40,14 +34,12 @@ jobs:
           node-version: 22
 
       - name: Look up artist links
-        env:
-          ARGS: ${{ inputs.args || '--max-lookups 3000 --interval-ms 1500 --time-budget-ms 9000000' }}
-        run: node scripts/build-artist-links.js $ARGS
+        run: node scripts/build-artist-links.js
 
       - name: Commit any changes
         id: commit
         run: |
-          git add artist-links.json artist-links
+          git add artist-links
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
