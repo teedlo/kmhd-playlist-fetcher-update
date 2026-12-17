@@ -517,24 +517,56 @@
         }
         return artistState.promise;
     }
+    const httpsOnly = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : '';
     function artistLinkChips(entry) {
         if (!Array.isArray(entry)) return [];
-        const bc = typeof entry[0] === 'string' ? entry[0] : '';
-        const site = typeof entry[1] === 'string' ? entry[1] : '';
+        const [bc, site, shop, support] = [1, 2, 3, 4].map((_, i) => httpsOnly(entry[i]));
         return [
-            bc && /^https:\/\//.test(bc) && { url: bc, label: 'Bandcamp', short: 'Bandcamp', icon: LINK_ICONS.disc, title: 'Buy music and merch from the artist on Bandcamp' },
-            site && /^https:\/\//.test(site) && { url: site, label: 'Artist site', short: 'Site', icon: LINK_ICONS.book, title: "The artist's own website (merch, tour dates)" }
+            bc && { url: bc, label: 'Bandcamp', short: 'Bandcamp', icon: LINK_ICONS.disc, title: 'Buy music and merch from the artist on Bandcamp' },
+            site && { url: site, label: 'Artist site', short: 'Site', icon: LINK_ICONS.book, title: "The artist's own website (merch, tour dates)" },
+            shop && { url: shop, label: 'Shop', short: 'Shop', icon: LINK_ICONS.disc, title: 'Buy from the artist or label' },
+            support && { url: support, label: 'Support', short: 'Support', icon: LINK_ICONS.book, title: 'Support the artist directly (Patreon and similar)' }
         ].filter(Boolean);
+    }
+    // Remaining links (socials, streaming): [[label, url], ...]
+    function artistMoreLinks(entry) {
+        const list = Array.isArray(entry) && Array.isArray(entry[4]) ? entry[4] : [];
+        return list.filter(x => Array.isArray(x) && typeof x[0] === 'string' && httpsOnly(x[1])).map(x => ({ label: x[0], url: x[1] }));
     }
     function attachArtistLinks(doc, linksRow, artist) {
         const add = () => {
-            const chips = artistLinkChips(artistState.index && artistState.index[String(artist).toLowerCase().replace(/\s+/g, ' ').trim()]);
-            if (!chips.length || linksRow.querySelector('.artist-chip')) return;
+            const entry = artistState.index && artistState.index[String(artist).toLowerCase().replace(/\s+/g, ' ').trim()];
+            const chips = artistLinkChips(entry);
+            const more = artistMoreLinks(entry);
+            if ((!chips.length && !more.length) || linksRow.querySelector('.artist-chip')) return;
             for (const c of chips) {
                 const a = renderChip(doc, c);
                 a.classList.add('artist-chip');
                 linksRow.appendChild(a);
             }
+            if (!more.length) return;
+            const btn = doc.createElement('button');
+            btn.type = 'button';
+            btn.className = 'artist-chip artist-more-btn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = 'More links';
+            const box = doc.createElement('div');
+            box.className = 'artist-more';
+            box.hidden = true;
+            for (const m of more) {
+                const a = doc.createElement('a');
+                a.href = m.url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = m.label;
+                box.appendChild(a);
+            }
+            btn.addEventListener('click', () => {
+                box.hidden = !box.hidden;
+                btn.setAttribute('aria-expanded', String(!box.hidden));
+            });
+            linksRow.appendChild(btn);
+            linksRow.insertAdjacentElement('afterend', box);
         };
         if (artistState.index) add(); else loadArtistLinks().then(add);
     }

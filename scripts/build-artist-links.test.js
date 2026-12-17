@@ -12,7 +12,7 @@ test('extractLinks takes bandcamp and homepage, https only, skips ended', () => 
         rel('bandcamp', 'https://old.bandcamp.com/', { ended: true }),
         rel('social network', 'https://band.bandcamp.com/')
     ] };
-    assert.deepStrictEqual(extractLinks(a), ['https://band.bandcamp.com/', 'https://band.example/']);
+    assert.deepStrictEqual(extractLinks(a), ['https://band.bandcamp.com/', 'https://band.example/', '', '', []]);
 });
 
 test('resolve uses a unique name, matches aliases, skips shared names', () => {
@@ -24,7 +24,19 @@ test('resolve uses a unique name, matches aliases, skips shared names', () => {
     considerArtist({ name: 'Prince', relations: [] }, wanted, found);
     considerArtist({ name: 'Someone Else', relations: [rel('bandcamp', 'https://x.bandcamp.com/')] }, wanted, found);
     assert.deepStrictEqual(resolve(found), {
-        'kamasi washington': ['https://k.bandcamp.com/', ''],
-        'the band': ['', 'https://band.example/']
+        'kamasi washington': ['https://k.bandcamp.com/', '', '', '', []],
+        'the band': ['', 'https://band.example/', '', '', []]
     });
+});
+
+test('extractLinks keeps shop, support and labelled socials, drops databases', () => {
+    const a = { relations: [
+        rel('purchase for mail-order', 'https://shop.example/'),
+        rel('crowdfunding', 'https://www.patreon.com/band'),
+        rel('social network', 'https://www.instagram.com/band/'),
+        rel('social network', 'https://www.instagram.com/band/'),
+        rel('discogs', 'https://www.discogs.com/artist/1')
+    ] };
+    assert.deepStrictEqual(extractLinks(a), ['', '', 'https://shop.example/', 'https://www.patreon.com/band',
+        [['Instagram', 'https://www.instagram.com/band/']]]);
 });

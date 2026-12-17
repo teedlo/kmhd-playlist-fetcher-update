@@ -11,8 +11,8 @@
 // Matching is deliberately strict: a name shared by two MusicBrainz artists
 // is skipped (we'd rather show nothing than the wrong band's page).
 //
-// Writes artist-links/index.json: { "<lowercase artist>": [bandcamp, website] }
-// ("" = none; https only). Usage:
+// Writes artist-links/index.json: { "<lowercase artist>": [bandcamp, website,
+// shop, support, [[label, url]...]] } ("" = none; https only). Usage:
 //   node scripts/build-artist-links.js [--dump-url U | --file artist.jsonl]
 //        [--enrich-dir D] [--out-dir D]
 
@@ -35,24 +35,47 @@ function safeHttps(u) {
     } catch (e) { return ''; }
 }
 
-// -> [bandcamp, website]
+const HOSTS = [
+    [/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)facebook\.com$/, 'Facebook'],
+    [/(^|\.)(twitter|x)\.com$/, 'X'], [/(^|\.)youtube\.com$|^youtu\.be$/, 'YouTube'],
+    [/(^|\.)soundcloud\.com$/, 'SoundCloud'], [/(^|\.)tiktok\.com$/, 'TikTok'],
+    [/(^|\.)spotify\.com$/, 'Spotify'], [/(^|\.)patreon\.com$/, 'Patreon'],
+    [/(^|\.)bsky\.app$/, 'Bluesky'], [/(^|\.)mixcloud\.com$/, 'Mixcloud']
+];
+function labelFor(u) {
+    const host = new URL(u).hostname.replace(/^www\./, '');
+    for (const [re, label] of HOSTS) if (re.test(host)) return label;
+    return host;
+}
+const OTHER_TYPES = new Set(['social network', 'youtube', 'soundcloud', 'streaming', 'free streaming', 'blog', 'online community']);
+const SHOP_TYPES = new Set(['purchase for download', 'purchase for mail-order']);
+const MAX_OTHER = 8;
+
+// -> [bandcamp, website, shop, support, [[label, url], ...]]
+// support = crowdfunding (Patreon etc.), shop = purchase links; everything
+// else useful (socials, streaming) goes in the last list. Databases and
+// lyrics sites are left out.
 function extractLinks(artist) {
-    let bandcamp = '', site = '';
+    let bandcamp = '', site = '', shop = '', support = '';
+    const others = [];
+    const seen = new Set();
     const rels = (artist && artist.relations) || [];
     for (const r of rels) {
-        const u = r && r.url && r.url.resource;
-        if (!u || r.ended) continue;
-        if (r.type === 'bandcamp' && !bandcamp) bandcamp = safeHttps(u);
-        else if (r.type === 'official homepage' && !site) site = safeHttps(u);
-    }
-    if (!bandcamp) {
-        for (const r of rels) {
-            const u = r && r.url && r.url.resource;
-            if (u && !r.ended && /^https:\/\/[^/]*\.bandcamp\.com(\/|$)/.test(u)) { bandcamp = safeHttps(u); break; }
+        const raw = r && r.url && r.url.resource;
+        const u = raw && !r.ended ? safeHttps(raw) : '';
+        if (!u) continue;
+        if (r.type === 'bandcamp' || /^https:\/\/[^/]*\.bandcamp\.com(\/|$)/.test(u)) { if (!bandcamp) bandcamp = u; continue; }
+        if (r.type === 'official homepage') { if (!site) site = u; continue; }
+        if (r.type === 'crowdfunding') { if (!support) support = u; continue; }
+        if (SHOP_TYPES.has(r.type)) { if (!shop) shop = u; continue; }
+        if (OTHER_TYPES.has(r.type) && !seen.has(u) && others.length < MAX_OTHER) {
+            seen.add(u);
+            others.push([labelFor(u), u]);
         }
     }
-    return [bandcamp, site];
+    return [bandcamp, site, shop, support, others];
 }
+const hasAny = l => !!(l[0] || l[1] || l[2] || l[3] || l[4].length);
 
 // Folds one dump artist into `found` ({ key: {primary: n, links: [[b,s]...] } })
 // for the wanted names it matches (primary name, or an alias).
@@ -66,7 +89,7 @@ function considerArtist(artist, wanted, found) {
         if (!wanted.has(n)) continue;
         const f = found.get(n) || { count: 0, withLinks: [] };
         f.count++;
-        if (links[0] || links[1]) f.withLinks.push({ links, primary: n === primary });
+        if (hasAny(links)) f.withLinks.push({ links, primary: n === primary });
         found.set(n, f);
     }
 }
