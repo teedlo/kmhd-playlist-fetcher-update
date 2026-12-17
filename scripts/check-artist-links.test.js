@@ -96,3 +96,10 @@ test('pruneShared removes hub URLs and empty entries; extractLinks keeps one URL
     assert.deepStrictEqual(extractLinks({ relations: [rel('official homepage', 'https://x.example/'), rel('purchase for mail-order', 'https://x.example/')] }),
         ['', 'https://x.example/', '', '', []]);
 });
+
+test('Facebook links never appear anywhere', () => {
+    assert.ok(errs({ x: ['', '', '', '', [['Facebook', 'https://www.facebook.com/x']]] }).some(e => /repeats the row/.test(e)));
+    const rel = (type, resource) => ({ type, url: { resource } });
+    assert.deepStrictEqual(extractLinks({ relations: [rel('social network', 'https://www.facebook.com/x'), rel('official homepage', 'https://x.example/')] }),
+        ['', 'https://x.example/', '', '', []]);
+});
