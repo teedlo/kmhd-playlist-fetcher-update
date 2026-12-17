@@ -493,9 +493,10 @@
         // The show a track aired on, from shows-schedule.js: the slot for its
         // Portland weekday and time, skipping a slot before its `since`
         // date. Null outside any known show.
+        const SCHEDULE_FROM = '2025-01-01';
         function slotForItem(item) {
             const date = PlaylistUtils.trackDate(item);
-            if (!date) return null;
+            if (!date || date < SCHEDULE_FROM) return null;
             const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
             for (const show of KmhdShows.uniqueShows()) {
                 const slot = show.slots.find(slot =>
@@ -724,7 +725,9 @@
             chrono.forEach(item => {
                 const startTime = PlaylistUtils.trackStartDate(item);
                 let label = '';
-                if (byShow) {
+                // The schedule only describes today's lineup (checked back to
+                // 2025), so older days get plain hour headers and no show names.
+                if (byShow && PlaylistUtils.trackDate(item) >= SCHEDULE_FROM) {
                     const hit = slotForItem(item);
                     label = hit ? `${hit.show.name}  ${slotTime(hit.slot).replace('–', ' – ')}` : 'KMHD';
                 } else if (startTime) {
