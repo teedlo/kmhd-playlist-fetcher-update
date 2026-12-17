@@ -26,6 +26,7 @@ const buildEnrich = require('./build-enrich.js');
 const { vote, withId, addDecadeTrack, decadeFile } = require('./build-show-stats.js');
 
 const ROOT = path.resolve(__dirname, '..');
+const { STATS_START } = require('./build-show-stats.js');
 const PLAYS_DIR = path.join(ROOT, 'plays');
 const OUT_DIR = path.join(ROOT, 'station-stats');
 const TOP_ARTISTS = 100, TOP_TRACKS = 200, TOP_ALBUMS = 100;
@@ -40,7 +41,7 @@ function cleanName(s) {
 
 function readAllDays(dir) {
     if (!fs.existsSync(dir)) return [];
-    return fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().map(f => {
+    return fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) >= STATS_START).sort().map(f => {
         try {
             const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
             return data && Array.isArray(data.plays) ? { date: f.slice(0, 10), plays: data.plays } : null;
