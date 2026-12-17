@@ -389,12 +389,12 @@
     function trackLinkChips(links) {
         const l = links || {};
         return [
-            { url: l.appleMusic, label: 'Apple Music', short: 'Apple', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
-            { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
-            { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
             { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
+            { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
+            { url: l.appleMusic, label: 'Apple Music', short: 'Apple', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
             { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
             { url: l.spotify, label: 'Spotify', icon: LINK_ICONS.spotify, title: 'Search Spotify' },
+            { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
             { url: l.wiki, label: 'Wikipedia', short: 'Wiki', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
         ].filter(c => c.url);
     }
@@ -542,7 +542,7 @@
             for (const c of chips) {
                 const a = renderChip(doc, c);
                 a.classList.add('artist-chip');
-                linksRow.appendChild(a);
+                if (c.label === 'Bandcamp') linksRow.prepend(a); else linksRow.appendChild(a);
             }
             if (!more.length) return;
             const btn = doc.createElement('button');
@@ -637,7 +637,9 @@
         // First chip after Apple Music: it's the one thing here that isn't a
         // search link, so it shouldn't hide at the far end of a swipe row.
         const apple = linksRow.querySelector('.apple-music-link');
-        if (apple) apple.after(btn); else linksRow.prepend(btn);
+        // Order: Bandcamp, CD, Vinyl, Apple, Tidal, Spotify, then the rest.
+        const spotify = linksRow.querySelector('a[title="Search Spotify"]');
+        if (spotify) spotify.after(btn); else if (apple) apple.after(btn); else linksRow.prepend(btn);
     }
 
     // Live iTunes lookup for a song the build hasn't covered yet: JSONP
