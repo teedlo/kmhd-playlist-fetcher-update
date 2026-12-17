@@ -1,0 +1,73 @@
+name: Sample links from the MusicBrainz dump
+
+# Weekly: streams MusicBrainz's recording dump (scripts/build-sample-dump.js)
+# and fills in sample links for every KMHD song the API sweep hasn't reached
+# yet, then rebuilds relations/ (no API lookups in that step). Shares the
+# "relations" concurrency group with relations.yml so the two never write
+# relations.json at the same time.
+
+on:
+  schedule:
+    - cron: '40 8 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relations
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Match samples from the dump
+        run: node --max-old-space-size=6144 scripts/build-sample-dump.js
+
+      - name: Rebuild page files (no lookups)
+        run: node scripts/build-relations.js --max-lookups 0 --no-itunes
+
+      - name: Commit any changes
+        id: commit
+        run: |
+          git add relations.json relations
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name teedlo
+          git config user.email 213245817+teedlo@users.noreply.github.com
+          git commit -m "Sample links from the MusicBrainz dump ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then pushed=true; break; fi
+            git pull --rebase -X theirs origin main || exit 1
+            sleep $((attempt * 7))
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not push to main after 5 attempts"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.build.outputs.sha }}
+    secrets: inherit
