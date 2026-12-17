@@ -400,6 +400,7 @@
         </select>
         <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
         <!-- The Headnod Show only: its episode page, with the Mixcloud audio. -->
+        <a class="samples-filter-toggle" id="kmhdShowLink" href="https://www.kmhd.org/schedule/" target="_blank" rel="noopener" style="display: none">On KMHD &#8599;</a>
         <a class="samples-filter-toggle" id="headnodAudioLink" href="headnod.html" style="display: none" title="The Headnod Show: every episode with audio">★ Headnod audio</a>
     </div>
 
@@ -1351,6 +1352,7 @@
             statsLink.href = name === 'The Headnod Show' ? 'headnod-stats.html' : `show-stats.html?show=${encodeURIComponent(name)}`;
             statsLink.textContent = `${name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
+            setKmhdShowLink(name);
             document.getElementById('headnodAudioLink').style.display = name === 'The Headnod Show' ? '' : 'none';
             document.getElementById('stationStatsLink').style.display = 'none';
             updateEpisodeHeader(date);
@@ -1404,6 +1406,16 @@
         let showDatesShown = null;   // Set of dates already rendered, to avoid duplicates across slots
         let showAllItems = [];       // { date, item } accumulated so far, so switching sort can re-render without refetching
 
+        // Show -> numeric id of its page at kmhd.org/schedule/search/<id>/.
+        // Shows not listed here link to the KMHD schedule page instead.
+        const KMHD_SHOW_IDS = { 'Bright Moments': 458, 'Hot Notes': 1822 };
+        function setKmhdShowLink(name) {
+            const a = document.getElementById('kmhdShowLink');
+            const id = KMHD_SHOW_IDS[name];
+            a.href = id ? `https://www.kmhd.org/schedule/search/${id}/` : 'https://www.kmhd.org/schedule/';
+            a.style.display = '';
+        }
+
         function populateShowSelect() {
             const select = document.getElementById('showSelect');
             if (typeof KmhdShows === 'undefined') return;
@@ -1451,6 +1463,7 @@
                 : `show-stats.html?show=${encodeURIComponent(show.name)}`;
             statsLink.textContent = `${show.name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
+            setKmhdShowLink(show.name);
             document.getElementById('headnodAudioLink').style.display = show.name === 'The Headnod Show' ? '' : 'none';
             document.getElementById('stationStatsLink').style.display = 'none';
 
@@ -1468,6 +1481,7 @@
             document.getElementById('sampleDiscoveryLink').href = 'samples.html';
             document.getElementById('showStatsLink').style.display = 'none';
             document.getElementById('headnodAudioLink').style.display = 'none';
+            document.getElementById('kmhdShowLink').style.display = 'none';
             document.getElementById('stationStatsLink').style.display = '';
             const date = document.getElementById('dateInput').value || getYesterday();
             fetchPlaylist(date);
