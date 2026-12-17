@@ -19,6 +19,7 @@
 // Usage:
 //   node scripts/build-show-stats.js                # last 730 days
 //   node scripts/build-show-stats.js --days 60      # shorter window
+//   node scripts/build-show-stats.js --from 2015-01-01 --to 2015-12-31   # also fetch any missing days in that range
 //   node scripts/build-show-stats.js --dry-run      # fetch + report, write nothing
 //   node scripts/build-show-stats.js --max-fetches 200   # cap KMHD requests this run
 //
@@ -37,10 +38,12 @@ const PLAYS_DIR = path.join(ROOT, 'plays');
 const OUT_DIR = path.join(ROOT, 'show-stats');
 const ENRICH_DIR = buildEnrich.ENRICH_DIR;
 
-// Stats start here, even though plays/ may hold earlier days.
+// Per-show stats start here: shows-schedule.js only knows today's lineup,
+// so older days can't be cut to a show's slot. (plays/ and the station-wide
+// stats can reach back further.)
 const STATS_START = '2025-01-01';
 
-const DEFAULTS = { days: 730, concurrency: 4, maxFetches: 1000, dryRun: false };
+const DEFAULTS = { from: null, to: null, days: 730, concurrency: 4, maxFetches: 1000, dryRun: false };
 const TOP_ARTISTS = 100, TOP_TRACKS = 200, TOP_ALBUMS = 100;
 
 const PLAYS_NOTE = 'Built by scripts/build-show-stats.js: one day of KMHD\'s playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.';
@@ -239,6 +242,8 @@ function parseArgs(argv) {
     while (args.length) {
         const a = args.shift();
         switch (a) {
+            case '--from': opts.from = args.shift(); break;
+            case '--to': opts.to = args.shift(); break;
             case '--days': opts.days = num(a, args.shift()); break;
             case '--concurrency': opts.concurrency = num(a, args.shift()); break;
             case '--max-fetches': opts.maxFetches = num(a, args.shift()); break;
@@ -267,8 +272,19 @@ async function main(argv) {
         return 0;
     }
 
-    const dates = windowDates(opts.days).filter(d => d >= STATS_START);
-    const fetchList = datesToFetch(dates, d => fs.existsSync(path.join(PLAYS_DIR, `${d}.json`)))
+    const windowDays = windowDates(opts.days).filter(d => d >= STATS_START);
+    // --from/--to: extra days (history older than the window) to fetch if missing.
+    let rangeDays = [];
+    if (opts.from || opts.to) {
+        if (!buildEnrich.isIsoDate(opts.from) || !buildEnrich.isIsoDate(opts.to) || opts.from > opts.to) {
+            console.error('--from and --to need YYYY-MM-DD dates, from <= to'); return 2;
+        }
+        rangeDays = buildEnrich.dateRange(opts.from, opts.to);
+    }
+    const have = d => fs.existsSync(path.join(PLAYS_DIR, `${d}.json`));
+    const dates = windowDays;
+    const fetchList = datesToFetch(dates, have).concat(rangeDays.filter(d => !have(d)).reverse())
+        .filter((d, i, a) => a.indexOf(d) === i)
         .slice(0, opts.maxFetches);
     console.log(`${dates.length} day(s) in window, ${fetchList.length} to fetch from KMHD`);
 
@@ -285,7 +301,10 @@ async function main(argv) {
     });
     console.log(`fetched ${fetched.size}, failed ${failed}`);
 
-    const days = dates.map(d => fetched.get(d) || readDay(PLAYS_DIR, d)).filter(Boolean);
+    // Every day on disk (plus anything just fetched) from STATS_START on.
+    const allDates = Array.from(new Set(listPlayDates(PLAYS_DIR).concat(Array.from(fetched.keys()), dates)))
+        .filter(d => d >= STATS_START).sort();
+    const days = allDates.map(d => fetched.get(d) || readDay(PLAYS_DIR, d)).filter(Boolean);
     const known = buildEnrich.loadKnown(ENRICH_DIR);
     if (!opts.dryRun) fs.mkdirSync(OUT_DIR, { recursive: true });
     // Year pages use every day in plays/, so a year stays put after it

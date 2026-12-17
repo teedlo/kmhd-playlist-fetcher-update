@@ -105,6 +105,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_SOURCE = path.join(ROOT, 'headnod-tracks.json');
 const DEFAULT_OUT = path.join(ROOT, 'relations.json');
 const DEFAULT_ENRICH_DIR = path.join(ROOT, 'enrich');
+const DEFAULT_PLAYS_DIR = path.join(ROOT, 'plays');
 const DEFAULT_ALBUMS = path.join(ROOT, 'albums.json');
 const DEFAULT_ITUNES_REFS = path.join(ROOT, 'itunes-refs.json');
 const DEFAULT_LITE_DIR = path.join(ROOT, 'relations');
@@ -219,6 +220,33 @@ function enrichKeys(dir) {
         });
     }
     return keys;
+}
+
+// Same, from plays/YYYY-MM-DD.json (KMHD's raw daily playlists, which exist
+// for days with no enrich/ file yet, e.g. backfilled history). Each play is
+// [HH:MM, artist, title, album, year]. Keys already in `keys` are kept.
+function playsKeys(dir, keys) {
+    const out = keys || new Map();
+    let files;
+    try {
+        files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+    } catch (e) {
+        return out;
+    }
+    for (const f of files) {
+        let data;
+        try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
+        ((data && data.plays) || []).forEach(p => {
+            const artist = p[1], title = p[2];
+            if (!artist || !title || PlaylistUtils.isStationLegalId(title)) return;
+            const key = PlaylistUtils.enrichKey({ artist, title });
+            if (out.has(key)) return;
+            const parts = key.split('|');
+            if (parts.length !== 2 || !parts[0] || !parts[1]) return;
+            out.set(key, { artist: parts[0], title: parts[1] });
+        });
+    }
+    return out;
 }
 
 // ---------------- MusicBrainz ----------------
@@ -717,7 +745,7 @@ async function main(argv) {
     const keys = relationKeys(source.tracks);
     const known = loadKnown(outFile);
     const liteDir = opts.liteDir || DEFAULT_LITE_DIR;
-    const dailyKeys = opts.noEnrich ? new Map() : enrichKeys(opts.enrichDir || DEFAULT_ENRICH_DIR);
+    const dailyKeys = opts.noEnrich ? new Map() : playsKeys(opts.playsDir || DEFAULT_PLAYS_DIR, enrichKeys(opts.enrichDir || DEFAULT_ENRICH_DIR));
     // Most-played first: headnod-tracks.json lists tracks chronologically
     // (earliest Friday first), and a budget-limited run — every run, given
     // MusicBrainz's rate limit — would otherwise spend years of real-world
@@ -874,7 +902,7 @@ module.exports = {
     relationKeys, luceneEscape, mbSearchUrl, mbRecordingUrl, mbWorkUrl, creditName, pickBestMatch,
     parseRecordingRelations, parseWorkRecordings, makeThrottledCall, LookupUnavailable, resolveTrack,
     loadKnown, serializeRelationsFile, parseArgs, DEFAULT_SOURCE, DEFAULT_OUT,
-    enrichKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
+    enrichKeys, playsKeys, liteEntry, buildLiteFiles, writeLiteFiles, LITE_MAX_VERSIONS,
     pickAlbum, visibleRefs, mbRecordingReleasesUrl, loadAlbums,
     appleIds, seedItunesRefsFromEnrich, loadItunesRefs,
     enrichPlays, displayCase, buildDiscovery, writeDiscoveryFile
