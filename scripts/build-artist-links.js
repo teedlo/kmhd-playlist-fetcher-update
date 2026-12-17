@@ -48,7 +48,13 @@ function labelFor(u) {
     return host;
 }
 const OTHER_TYPES = new Set(['social network', 'youtube', 'soundcloud', 'streaming', 'free streaming', 'blog', 'online community']);
-const SHOP_TYPES = new Set(['purchase for download', 'purchase for mail-order']);
+// Shop = physical goods (mail-order). Download stores are left out, and so
+// are big stores and streaming services whatever the relation type
+// (Apple Music/iTunes, Amazon, Spotify...): the pages already have their own
+// Apple/Spotify chips, and those aren't "merch".
+const SHOP_TYPES = new Set(['purchase for mail-order']);
+const BIG_STORES = /(^|\.)(apple\.com|itunes\.com|amazon\.[a-z.]+|spotify\.com|deezer\.com|tidal\.com|play\.google\.com|music\.youtube\.com|napster\.com|7digital\.com|qobuz\.com|beatport\.com|junodownload\.com|emusic\.com)$/;
+const isBigStore = u => BIG_STORES.test(new URL(u).hostname);
 const MAX_OTHER = 8;
 
 // -> [bandcamp, website, shop, support, [[label, url], ...]]
@@ -63,7 +69,7 @@ function extractLinks(artist) {
     for (const r of rels) {
         const raw = r && r.url && r.url.resource;
         const u = raw && !r.ended ? safeHttps(raw) : '';
-        if (!u) continue;
+        if (!u || isBigStore(u)) continue;
         if (r.type === 'bandcamp' || /^https:\/\/[^/]*\.bandcamp\.com(\/|$)/.test(u)) { if (!bandcamp) bandcamp = u; continue; }
         if (r.type === 'official homepage') { if (!site) site = u; continue; }
         if (r.type === 'crowdfunding') { if (!support) support = u; continue; }
