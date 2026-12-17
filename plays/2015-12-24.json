@@ -1,0 +1,17 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2015-12-24",
+  "plays": [
+    ["12:00","Hot Club of Detroit","Skating","It's Christmas on Mack Avenue",2014],
+    ["12:02","The New Mastersounds","Cigar Time","Made for Pleasure",2015],
+    ["12:09","Twin Danger","Pointless Satisfaction","Twin Danger",2015],
+    ["12:14","Quentin Coaxum","Brown Bear","Current",2014],
+    ["12:19","Joey DeFrancesco","Silent Night","Home For the Holidays",2014],
+    ["12:24","Bill Frisell, Greg Leisz, Tony Scherr & Kenny Wollesen","Pipeline","Guitar in the Space Age",2014],
+    ["12:31","Marcin Wasilewski Trio","Diamonds and Pearls","January",2008],
+    ["12:37","Bud Shank Quartet","Let It Snow","Jazz Yule Love II",2006],
+    ["12:41","Dexter Story","Eastern Prayer (feat. Nia Andrews)","Wondem",2015],
+    ["12:44","Enrico Rava Quintet","Choctaw","Tribe",2012],
+    ["12:50","Kate Davis","What Are You Doing New Year's Eve","A Kate Davis Holiday",null]
+  ]
+}
