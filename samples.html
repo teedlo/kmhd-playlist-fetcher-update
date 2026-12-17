@@ -251,6 +251,28 @@
         .seg input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
         .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         @media (max-width: 600px) { .seg { display: flex; width: 100%; box-sizing: border-box; } .seg label { flex: 1 1 auto; display: flex; } .seg span { flex: 1; justify-content: center; padding: 0 8px; font-size: 0.9em; } }
+        /* ---- stats landing ---- */
+        #statsSection { margin: 4px 0 24px; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+        .tile .num { font-size: 1.8em; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .tile .lbl { color: var(--muted); font-size: 0.9em; margin-top: 2px; }
+        .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+        .board { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+        .board h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+        .bars { list-style: none; margin: 0; padding: 0; }
+        .bars li button { display: grid; grid-template-columns: minmax(0, 1fr) 2.5em; gap: 2px 10px; width: 100%; padding: 6px 0; background: none; border: 0; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+        .bars li + li button { border-top: 1px solid var(--border); }
+        .bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bars .name small { color: var(--muted); }
+        .bars .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+        .bars .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+        .bars .bar i { display: block; height: 100%; background: var(--link); border-radius: 3px; }
+        .bars li button:hover .name, .bars li button:focus-visible .name { text-decoration: underline; }
+        .stats-note { color: var(--muted); font-size: 0.85em; text-align: center; margin: 10px 0 0; }
+        #focusBar { text-align: center; margin: 0 0 6px; }
+        #focusBar #focusLabel { font-weight: 600; }
+        #focusClear { margin-left: 8px; border: 1px solid var(--border); border-radius: 14px; background: none; color: var(--fg); font: inherit; padding: 2px 10px; cursor: pointer; }
         #countLine { text-align: center; color: var(--muted); margin: 0 0 12px; }
     </style>
 </head>
@@ -271,6 +293,18 @@
         </nav>
     </header>
 
+    <section id="statsSection" hidden aria-label="Sample stats">
+        <div class="tiles" id="tiles"></div>
+        <div class="boards">
+            <div class="board"><h2>Most sampled songs</h2><ol class="bars" id="boardSongs"></ol></div>
+            <div class="board"><h2>Artists who get sampled most</h2><ol class="bars" id="boardArtists"></ol></div>
+            <div class="board"><h2>Who samples them</h2><ol class="bars" id="boardSamplers"></ol></div>
+            <div class="board"><h2>Sampled songs by decade</h2><ol class="bars" id="boardDecades"></ol></div>
+            <div class="board"><h2>Sampled songs by genre</h2><ol class="bars" id="boardGenres"></ol></div>
+        </div>
+        <p class="stats-note">Tap any row to see those songs below.</p>
+    </section>
+
     <div class="track-controls">
         <label>
             <select id="sortSelect" aria-label="Sort songs">
@@ -288,6 +322,7 @@
         </fieldset>
     </div>
 
+    <div id="focusBar" hidden><span id="focusLabel"></span> <button type="button" id="focusClear" aria-label="Clear filter">Clear &times;</button></div>
     <p id="countLine"></p>
     <div id="moreWeeksWrap" style="text-align:center; display:none"><button type="button" id="moreWeeks" class="samples-filter-toggle">Check 12 more weeks</button></div>
     <div id="loading">Loading&hellip;</div>
@@ -436,7 +471,7 @@
         const sort = document.getElementById('sortSelect').value;
         const checked = document.querySelector('input[name="kind"]:checked');
         const kind = checked ? checked.value : '';
-        const list = visibleList().filter(i => !kind || i[kind] > 0).sort(sorters[sort] || sorters.recent);
+        const list = visibleList().filter(i => (!kind || i[kind] > 0) && (!focus || focus.test(i))).sort(sorters[sort] || sorters.recent);
         const tbody = document.querySelector('#discoveryTable tbody');
         tbody.innerHTML = '';
         // First 10 rows, then 20 more per tap.
@@ -445,6 +480,126 @@
         showMoreRows();
         const n = `${list.length} song${list.length === 1 ? '' : 's'}`;
         document.getElementById('countLine').textContent = show ? `${n} from ${show.name}'s last ${weeksChecked} weeks` : n;
+    }
+
+    // ---------------- stats landing ----------------
+    // Headline tiles + leaderboards built from discovery.json and
+    // relations/sample-stats.json. Each leaderboard row sets `focus`, which
+    // narrows the song list below to the songs behind that number.
+    let focus = null;
+    function setFocus(label, test) {
+        focus = { label, test };
+        document.getElementById('focusLabel').textContent = label;
+        document.getElementById('focusBar').hidden = false;
+        render();
+        document.getElementById('focusBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('focusClear').addEventListener('click', () => {
+        focus = null;
+        document.getElementById('focusBar').hidden = true;
+        render();
+    });
+
+    function fillBoard(id, rows) {
+        const ol = document.getElementById(id);
+        ol.innerHTML = '';
+        const max = Math.max(1, ...rows.map(r => r.value));
+        rows.forEach(r => {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const name = document.createElement('span');
+            name.className = 'name';
+            name.textContent = r.name;
+            if (r.sub) {
+                const sm = document.createElement('small');
+                sm.textContent = ' ' + r.sub;
+                name.appendChild(sm);
+            }
+            const val = document.createElement('span');
+            val.className = 'val';
+            val.textContent = r.value;
+            const bar = document.createElement('span');
+            bar.className = 'bar';
+            const fill = document.createElement('i');
+            fill.style.width = `${Math.round((r.value / max) * 100)}%`;
+            bar.appendChild(fill);
+            btn.append(name, val, bar);
+            btn.title = r.hint || '';
+            btn.addEventListener('click', r.onClick);
+            li.appendChild(btn);
+            ol.appendChild(li);
+        });
+    }
+
+    function tally(list, keyFn) {
+        const m = new Map();
+        list.forEach(i => {
+            const k = keyFn(i);
+            if (k == null || k === '') return;
+            m.set(k, (m.get(k) || 0) + 1);
+        });
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+    }
+
+    function renderStats(stats) {
+        const fmt = n => Number(n || 0).toLocaleString('en-US');
+        const t = (stats && stats.totals) || {};
+        const sampled = all.filter(i => i.b > 0);
+        const tiles = [
+            [fmt(t.checked), 'songs checked so far'],
+            [fmt(all.filter(i => i.s > 0).length), 'sample other music'],
+            [fmt(sampled.length), 'were sampled by others'],
+            [fmt(t.links), 'sample links found']
+        ];
+        const tilesEl = document.getElementById('tiles');
+        tilesEl.innerHTML = '';
+        tiles.forEach(([num, lbl]) => {
+            const d = document.createElement('div');
+            d.className = 'tile';
+            d.innerHTML = '<div class="num"></div><div class="lbl"></div>';
+            d.querySelector('.num').textContent = num;
+            d.querySelector('.lbl').textContent = lbl;
+            tilesEl.appendChild(d);
+        });
+
+        fillBoard('boardSongs', sampled.slice().sort((a, b) => b.b - a.b || b.days - a.days).slice(0, 8).map(i => ({
+            name: i.title, sub: i.artist, value: i.b, hint: `Sampled in ${i.b} songs`,
+            onClick: () => setFocus(`${i.title} by ${i.artist}`, x => x.key === i.key)
+        })));
+
+        const byArtist = new Map();
+        sampled.forEach(i => {
+            const k = i.artist.toLowerCase();
+            const a = byArtist.get(k) || { name: i.artist, songs: 0, links: 0 };
+            a.songs++; a.links += i.b;
+            byArtist.set(k, a);
+        });
+        fillBoard('boardArtists', [...byArtist.entries()].sort((a, b) => b[1].links - a[1].links).slice(0, 8).map(([k, a]) => ({
+            name: a.name, sub: `${a.songs} song${a.songs === 1 ? '' : 's'}`, value: a.links, hint: `${a.links} samples of their music`,
+            onClick: () => setFocus(`Songs by ${a.name}`, x => x.artist.toLowerCase() === k)
+        })));
+
+        fillBoard('boardSamplers', ((stats && stats.samplers) || []).slice(0, 8).map(sm => {
+            const keys = new Set(sm.keys);
+            return {
+                name: sm.artist, value: sm.keys.length, hint: `Sampled ${sm.keys.length} songs KMHD played`,
+                onClick: () => setFocus(`Songs sampled by ${sm.artist}`, x => keys.has(x.key))
+            };
+        }));
+
+        const decadeOf = i => (i.e && i.e.y) ? Math.floor(i.e.y / 10) * 10 : null;
+        fillBoard('boardDecades', tally(sampled, decadeOf).sort((a, b) => a[0] - b[0]).map(([d, n]) => ({
+            name: `${d}s`, value: n,
+            onClick: () => setFocus(`Sampled songs from the ${d}s`, x => x.b > 0 && decadeOf(x) === d)
+        })));
+
+        fillBoard('boardGenres', tally(sampled, i => i.e && i.e.g).slice(0, 8).map(([g, n]) => ({
+            name: g, value: n,
+            onClick: () => setFocus(`Sampled ${g} songs`, x => x.b > 0 && x.e && x.e.g === g)
+        })));
+
+        document.getElementById('statsSection').hidden = false;
     }
 
     document.getElementById('showMoreRows').addEventListener('click', showMoreRows);
@@ -542,6 +697,10 @@
                 checkMoreWeeks();
             } else {
                 render();
+                fetch('relations/sample-stats.json')
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+                    .then(renderStats);
             }
         })
         .catch(() => {
