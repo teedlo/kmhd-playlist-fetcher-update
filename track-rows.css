@@ -55,6 +55,16 @@
     border-color: var(--link);
 }
 .track-links .chip-short { display: none; }
+/* Group labels (Listen / Buy / About) between chip groups. */
+.track-links .chip-group {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+.track-links [hidden] { display: none !important; }
 .track-links svg {
     width: 15px;
     height: 15px;
@@ -445,3 +455,6 @@ td.start-time a.row-show:focus-visible { text-decoration: underline; }
 }
 .artist-more[hidden] { display: none; }
 .artist-more a { color: inherit; text-decoration: underline; }
+
+/* Inside a Samples panel the chips stay one plain strip, no group labels. */
+.relations-panel .track-links .chip-group { display: none; }
