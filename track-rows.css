@@ -54,10 +54,6 @@
 .track-links a:focus-visible {
     border-color: var(--link);
 }
-.track-links a.apple-music-link {
-    background: var(--badge-bg);
-    color: var(--badge-fg);
-}
 .track-links .chip-short { display: none; }
 .track-links svg {
     width: 15px;
