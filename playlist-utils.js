@@ -526,12 +526,38 @@
         // Anything we don't know about stays at the very end.
         for (const c of chips) if (!c.slot) row.appendChild(c.el);
     }
+    // Exact Spotify / Tidal / YouTube links from xlinks/DATE.json
+    // ([spotifyId, tidalId, youtubeId], built by scripts/build-odesli.js).
+    // Ids are checked here, so a tampered file can only ever point at those
+    // three sites' track pages.
+    function expandXlinks(ids) {
+        if (!Array.isArray(ids)) return null;
+        const [sp, ti, yt] = ids;
+        const out = {};
+        if (typeof sp === 'string' && /^[A-Za-z0-9]{22}$/.test(sp)) out.spotify = `https://open.spotify.com/track/${sp}`;
+        if ((typeof ti === 'string' || typeof ti === 'number') && /^\d{1,12}$/.test(String(ti))) out.tidal = `https://tidal.com/browse/track/${ti}`;
+        if (typeof yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(yt)) out.youtube = `https://www.youtube.com/watch?v=${yt}`;
+        return Object.keys(out).length ? out : null;
+    }
+    // Points a row's Spotify / Tidal / YouTube chips at the exact track.
+    function applyExactLinks(linksRow, xl) {
+        if (!linksRow || !xl) return;
+        const names = { spotify: 'Spotify', tidal: 'Tidal', youtube: 'YouTube' };
+        for (const id of Object.keys(names)) {
+            if (!xl[id]) continue;
+            const a = linksRow.querySelector(`a[data-chip="${id}"]`);
+            if (!a) continue;
+            a.href = xl[id];
+            a.title = `Open this track in ${names[id]}`;
+        }
+    }
     // The URL a track/artist/album name should open: the exact Apple link, or
     // (for someone whose player is Spotify etc. and who left "follow" on) a
     // search in that service. kind: 'track' | 'artist' | 'album'.
-    function playerUrl(kind, appleUrl, meta, prefs) {
+    function playerUrl(kind, appleUrl, meta, prefs, xl) {
         const p = prefs || getLinkPrefs();
         if (!p.follow || p.player === 'apple') return appleUrl;
+        if (kind === 'track' && xl && xl[p.player]) return xl[p.player];
         const m = meta || {};
         const q = kind === 'track' ? [m.artist, m.title] : kind === 'album' ? [m.artist, m.album] : [m.artist];
         const term = q.filter(Boolean).join(' ').trim();
@@ -1089,7 +1115,7 @@
         cameFromThisSite,
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks, organizeChips, getLinkPrefs, setLinkPrefs, normalizePrefs, playerUrl, openLinkSettings, addLinkSettingsButton, CHIP_GROUPS, CHIP_NAMES, PLAYERS,
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks, organizeChips, getLinkPrefs, setLinkPrefs, normalizePrefs, playerUrl, expandXlinks, applyExactLinks, openLinkSettings, addLinkSettingsButton, CHIP_GROUPS, CHIP_NAMES, PLAYERS,
         relationsShard, relationsChip, attachRelations, loadRelationsIndex,
         statsEntryLinks, renderStatsActions, makeStatsEntryToggle, appleSlug, trackUrlFor
     };
