@@ -1,0 +1,13 @@
+name: dump-diag
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -o pipefail
+          U=https://data.metabrainz.org/pub/musicbrainz/data/json-dumps
+          L=$(curl -fsSL -A 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)' $U/LATEST)
+          curl -sI -A 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)' $U/$L/recording.tar.xz
+          curl -fsSL -A 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)' $U/$L/ | grep -o 'href="[^"]*"' | head -40
+          curl -fsSL -A 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)' $U/$L/recording.tar.xz | xz -dc | tar -tv
