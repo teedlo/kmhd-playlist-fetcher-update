@@ -480,3 +480,17 @@ test('playerUrl: Apple stays exact; other players get a search for the name', ()
     assert.equal(playerUrl('artist', apple, meta, { hide: {}, player: 'tidal', follow: true }), 'https://listen.tidal.com/search?q=Ahmad%20Jamal');
     assert.equal(playerUrl('album', apple, meta, { hide: {}, player: 'youtube', follow: true }), 'https://www.youtube.com/results?search_query=Ahmad%20Jamal%20Jamalca');
 });
+
+test('expandXlinks: builds track urls from ids, rejects malformed ids; playerUrl prefers an exact link', () => {
+    const { expandXlinks, playerUrl } = require('./playlist-utils.js');
+    assert.deepEqual(expandXlinks(['4uLU6hMCjMI75M1A2tKUQC', '12345', 'dQw4w9WgXcQ']), {
+        spotify: 'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC',
+        tidal: 'https://tidal.com/browse/track/12345',
+        youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    });
+    assert.equal(expandXlinks(['../x', 'abc', '"><script>']), null);
+    assert.equal(expandXlinks(null), null);
+    const xl = expandXlinks(['4uLU6hMCjMI75M1A2tKUQC', null, null]);
+    assert.equal(playerUrl('track', 'https://music.apple.com/x', { artist: 'A', title: 'T' }, { hide: {}, player: 'spotify', follow: true }, xl), 'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC');
+    assert.equal(playerUrl('artist', 'https://music.apple.com/x', { artist: 'A' }, { hide: {}, player: 'spotify', follow: true }, xl), 'https://open.spotify.com/search/A');
+});
