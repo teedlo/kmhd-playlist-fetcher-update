@@ -7,9 +7,13 @@ name: Update exact Spotify/Tidal/YouTube links
 # xlinks/DATE.json for the pages. Until a track is covered, its chips stay
 # search links.
 
+# PAUSED 2026-12-18: Odesli's keyless public API now answers 401
+# PUBLIC_API_ACCESS_DEPRECATED, so this needs an API key (pass it as a
+# repository secret ODESLI_KEY and add &key=... in build-odesli.js) before
+# the schedule below is turned back on.
 on:
-  schedule:
-    - cron: '20 */3 * * *'
+  # schedule:
+  #   - cron: '20 */3 * * *'
   workflow_dispatch:
     inputs:
       args:
