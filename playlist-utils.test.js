@@ -374,11 +374,12 @@ test('safeImageUrl: allows only https album-art hosts', () => {
 
 const { trackLinkChips, renderTrackLinks } = require('./playlist-utils.js');
 
-test('trackLinkChips: seven chips in order (CD, Vinyl, Apple, Tidal, Spotify, YouTube, Wiki), Apple Music keeps its hook class', () => {
+test('trackLinkChips: seven chips in group order (Apple, YouTube, Spotify, Tidal, Vinyl, CD, Wiki), Apple Music keeps its hook class', () => {
     const chips = trackLinkChips(searchLinks({ artist: 'Allen Toussaint', title: 'Sweet Dreams', album: 'Connected' }));
-    assert.deepEqual(chips.map(c => c.label), ['CD', 'Vinyl', 'Apple Music', 'Tidal', 'Spotify', 'YouTube', 'Wikipedia']);
-    assert.equal(chips[2].className, 'apple-music-link');
-    assert.deepEqual(chips.filter(c => c.sub).map(c => c.sub), ['eBay', 'eBay', 'live']);
+    assert.deepEqual(chips.map(c => c.label), ['Apple Music', 'YouTube', 'Spotify', 'Tidal', 'Vinyl', 'CD', 'Wikipedia']);
+    assert.equal(chips[0].className, 'apple-music-link');
+    assert.deepEqual(chips.map(c => c.id), ['apple', 'youtube', 'spotify', 'tidal', 'vinyl', 'cd', 'wiki']);
+    assert.deepEqual(chips.filter(c => c.sub).map(c => c.sub), ['live', 'eBay', 'eBay']);
     assert.ok(chips.every(c => typeof c.icon === 'string' && c.icon.startsWith('M')));
 });
 
@@ -397,7 +398,7 @@ test('renderTrackLinks: builds a .track-links row of <a> chips using the given d
     const row = renderTrackLinks(doc, { appleMusic: 'https://a', ebayCd: 'https://c' });
     assert.equal(row.className, 'track-links');
     assert.equal(row.children.length, 2);
-    const [cd, apple] = row.children;
+    const [apple, cd] = row.children;
     assert.equal(apple.href, 'https://a');
     assert.equal(apple.className, 'apple-music-link');
     assert.equal(apple.rel, 'noopener');
@@ -454,4 +455,28 @@ test('safeAppleLink / safeEnrichEntry: only https Apple links survive', () => {
     assert.equal(e.artworkUrl100, null);
     assert.equal(e.extra, undefined);
     assert.equal(PlaylistUtils.safeEnrichEntry({ trackViewUrl: 'javascript:1' }), null);
+});
+
+test('link prefs: defaults, normalizing junk, round trip through a storage object', () => {
+    const { getLinkPrefs, setLinkPrefs, normalizePrefs } = require('./playlist-utils.js');
+    assert.deepEqual(normalizePrefs(null), { hide: {}, player: 'apple', follow: true });
+    assert.deepEqual(normalizePrefs({ hide: { tidal: true, bogus: true, apple: 'yes' }, player: 'napster', follow: 0 }),
+        { hide: { tidal: true }, player: 'apple', follow: true });
+    const mem = {}, st = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = v; } };
+    assert.deepEqual(getLinkPrefs(st), { hide: {}, player: 'apple', follow: true });
+    setLinkPrefs({ hide: { cd: true }, player: 'spotify', follow: false }, st);
+    assert.deepEqual(getLinkPrefs(st), { hide: { cd: true }, player: 'spotify', follow: false });
+    mem['kmhd-link-prefs'] = '{not json';
+    assert.deepEqual(getLinkPrefs(st), { hide: {}, player: 'apple', follow: true });
+});
+
+test('playerUrl: Apple stays exact; other players get a search for the name', () => {
+    const { playerUrl } = require('./playlist-utils.js');
+    const apple = 'https://music.apple.com/us/album/x/1?i=2';
+    const meta = { artist: 'Ahmad Jamal', title: 'Misdemeanor', album: 'Jamalca' };
+    assert.equal(playerUrl('track', apple, meta, { hide: {}, player: 'apple', follow: true }), apple);
+    assert.equal(playerUrl('track', apple, meta, { hide: {}, player: 'spotify', follow: false }), apple);
+    assert.equal(playerUrl('track', apple, meta, { hide: {}, player: 'spotify', follow: true }), 'https://open.spotify.com/search/Ahmad%20Jamal%20Misdemeanor');
+    assert.equal(playerUrl('artist', apple, meta, { hide: {}, player: 'tidal', follow: true }), 'https://listen.tidal.com/search?q=Ahmad%20Jamal');
+    assert.equal(playerUrl('album', apple, meta, { hide: {}, player: 'youtube', follow: true }), 'https://www.youtube.com/results?search_query=Ahmad%20Jamal%20Jamalca');
 });

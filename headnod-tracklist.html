@@ -232,7 +232,7 @@
             table.tracks td { padding: 10px 4px; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261218a">
+    <link rel="stylesheet" href="track-rows.css?v=20261218b">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -296,7 +296,7 @@
      silently breaks any function the old copy doesn't have yet). This page
      doesn't need shows-schedule.js: slot filtering already happened when
      headnod-tracks.json was built. -->
-<script src="playlist-utils.js?v=20261217d"></script>
+<script src="playlist-utils.js?v=20261218b"></script>
 <script>
     // ------------------------------------------------------------------
     // Every track logged on The Headnod Show, across every Friday we have
@@ -931,9 +931,10 @@
             coverContainer.appendChild(img);
         }
 
-        const linkify = (el, url) => {
+        const linkify = (el, url, kind, meta) => {
             url = PlaylistUtils.safeAppleLink(url);
             if (!el || !url) return;
+            url = PlaylistUtils.playerUrl(kind, url, meta);
             const a = document.createElement('a');
             a.href = url;
             a.target = '_blank';
@@ -942,9 +943,11 @@
             a.textContent = el.textContent;
             el.replaceWith(a);
         };
-        linkify(row.querySelector('.track-title'), info.trackViewUrl);
-        linkify(row.querySelector('.track-artist'), info.artistViewUrl);
-        linkify(row.querySelector('.track-album'), info.collectionViewUrl);
+        const txt = sel => ((row.querySelector(sel) || {}).textContent || '').trim();
+        const meta = { title: txt('.track-title'), artist: txt('.track-artist'), album: txt('.track-album') };
+        linkify(row.querySelector('.track-title'), info.trackViewUrl, 'track', meta);
+        linkify(row.querySelector('.track-artist'), info.artistViewUrl, 'artist', meta);
+        linkify(row.querySelector('.track-album'), info.collectionViewUrl, 'album', meta);
 
         const linksRow = row.querySelector('.track-links');
         if (linksRow && info.trackViewUrl) {

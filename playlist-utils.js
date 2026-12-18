@@ -389,13 +389,13 @@
     function trackLinkChips(links) {
         const l = links || {};
         return [
-            { url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
-            { url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
-            { url: l.appleMusic, label: 'Apple Music', short: 'Apple', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
-            { url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
-            { url: l.spotify, label: 'Spotify', icon: LINK_ICONS.spotify, title: 'Search Spotify' },
-            { url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
-            { url: l.wiki, label: 'Wikipedia', short: 'Wiki', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
+            { id: 'apple', url: l.appleMusic, label: 'Apple Music', short: 'Apple', icon: LINK_ICONS.apple, className: 'apple-music-link', title: 'Search Apple Music for this track' },
+            { id: 'youtube', url: l.youtube, label: 'YouTube', sub: 'live', icon: LINK_ICONS.video, title: 'Live videos on YouTube' },
+            { id: 'spotify', url: l.spotify, label: 'Spotify', icon: LINK_ICONS.spotify, title: 'Search Spotify' },
+            { id: 'tidal', url: l.tidal, label: 'Tidal', icon: LINK_ICONS.tidal },
+            { id: 'vinyl', url: l.ebayVinyl, label: 'Vinyl', sub: 'eBay', icon: LINK_ICONS.disc, title: 'Vinyl on eBay' },
+            { id: 'cd', url: l.ebayCd, label: 'CD', sub: 'eBay', icon: LINK_ICONS.disc, title: 'CDs on eBay' },
+            { id: 'wiki', url: l.wiki, label: 'Wikipedia', short: 'Wiki', icon: LINK_ICONS.book, title: 'The artist on Wikipedia' }
         ].filter(c => c.url);
     }
 
@@ -409,6 +409,7 @@
         a.target = '_blank';
         a.rel = 'noopener';
         if (c.className) a.className = c.className;
+        if (c.id) a.setAttribute('data-chip', c.id);
         if (c.title) a.title = c.title;
         const svg = doc.createElementNS(SVG, 'svg');
         svg.setAttribute('viewBox', '0 0 24 24');
@@ -441,7 +442,105 @@
         const row = doc.createElement('div');
         row.className = 'track-links';
         for (const c of trackLinkChips(links)) row.appendChild(renderChip(doc, c));
+        organizeChips(row);
         return row;
+    }
+
+    // ---------------- link groups + preferences ----------------
+    // Chips are grouped Listen / Buy / About, each under a small label, and
+    // a person can hide the ones they never use (saved in localStorage, so
+    // no account is needed). Chips get their data-chip id when they are
+    // made; organizeChips() is run whenever one is added or the prefs change.
+    const CHIP_GROUPS = [
+        ['Listen', ['apple', 'youtube', 'spotify', 'tidal']],
+        ['Buy', ['bandcamp', 'vinyl', 'cd', 'shop']],
+        ['About', ['wiki', 'samples', 'site', 'support', 'more']]
+    ];
+    const CHIP_NAMES = {
+        apple: 'Apple Music', youtube: 'YouTube', spotify: 'Spotify', tidal: 'Tidal',
+        bandcamp: 'Bandcamp', vinyl: 'Vinyl (eBay)', cd: 'CD (eBay)', shop: 'Artist shop',
+        wiki: 'Wikipedia', samples: 'Samples and versions', site: 'Artist site', support: 'Support the artist', more: 'More links'
+    };
+    const PLAYERS = ['apple', 'youtube', 'spotify', 'tidal'];
+    const PREFS_KEY = 'kmhd-link-prefs';
+    function normalizePrefs(p) {
+        const out = { hide: {}, player: 'apple', follow: true };
+        if (p && typeof p === 'object') {
+            if (p.hide && typeof p.hide === 'object') {
+                for (const id of Object.keys(CHIP_NAMES)) if (p.hide[id] === true) out.hide[id] = true;
+            }
+            if (PLAYERS.includes(p.player)) out.player = p.player;
+            if (p.follow === false) out.follow = false;
+        }
+        return out;
+    }
+    function getLinkPrefs(storage) {
+        try {
+            const st = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+            return normalizePrefs(st && JSON.parse(st.getItem(PREFS_KEY)));
+        } catch (e) { return normalizePrefs(null); }
+    }
+    function setLinkPrefs(p, storage) {
+        try {
+            const st = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+            if (st) st.setItem(PREFS_KEY, JSON.stringify(normalizePrefs(p)));
+        } catch (e) { /* private mode: the choice just lasts until reload */ }
+    }
+    // Which group/rank a chip id sits in, or null for an unknown chip.
+    function chipSlot(id) {
+        for (let g = 0; g < CHIP_GROUPS.length; g++) {
+            const i = CHIP_GROUPS[g][1].indexOf(id);
+            if (i >= 0) return { g, i };
+        }
+        return null;
+    }
+    // Re-sorts a .track-links row into groups, drops hidden chips and puts a
+    // label row above each group that still has chips. Safe to call again.
+    function organizeChips(row, prefs) {
+        if (!row || typeof row.querySelectorAll !== 'function' || !row.ownerDocument) return;
+        const doc = row.ownerDocument;
+        const hide = (prefs || getLinkPrefs()).hide;
+        row.querySelectorAll(':scope > .chip-group').forEach(el => el.remove());
+        const chips = Array.from(row.children).map((el, n) => {
+            let id = el.getAttribute('data-chip');
+            if (!id) {
+                if (el.classList.contains('relations-chip')) id = 'samples';
+                else if (el.classList.contains('artist-more-btn')) id = 'more';
+            }
+            return { el, id, slot: id && chipSlot(id), n };
+        });
+        const known = chips.filter(c => c.slot).sort((a, b) => a.slot.g - b.slot.g || a.slot.i - b.slot.i || a.n - b.n);
+        let lastGroup = -1;
+        for (const c of known) {
+            c.el.hidden = !!hide[c.id];
+            if (c.el.hidden) { row.appendChild(c.el); continue; }
+            if (c.slot.g !== lastGroup) {
+                lastGroup = c.slot.g;
+                const label = doc.createElement('div');
+                label.className = 'chip-group';
+                label.textContent = CHIP_GROUPS[c.slot.g][0];
+                row.appendChild(label);
+            }
+            row.appendChild(c.el);
+        }
+        // Anything we don't know about stays at the very end.
+        for (const c of chips) if (!c.slot) row.appendChild(c.el);
+    }
+    // The URL a track/artist/album name should open: the exact Apple link, or
+    // (for someone whose player is Spotify etc. and who left "follow" on) a
+    // search in that service. kind: 'track' | 'artist' | 'album'.
+    function playerUrl(kind, appleUrl, meta, prefs) {
+        const p = prefs || getLinkPrefs();
+        if (!p.follow || p.player === 'apple') return appleUrl;
+        const m = meta || {};
+        const q = kind === 'track' ? [m.artist, m.title] : kind === 'album' ? [m.artist, m.album] : [m.artist];
+        const term = q.filter(Boolean).join(' ').trim();
+        if (!term) return appleUrl;
+        const e = encodeURIComponent(term);
+        if (p.player === 'spotify') return `https://open.spotify.com/search/${e}`;
+        if (p.player === 'tidal') return `https://listen.tidal.com/search?q=${e}`;
+        if (p.player === 'youtube') return `https://www.youtube.com/results?search_query=${e}`;
+        return appleUrl;
     }
 
     // ---------------- samples / other versions ----------------
@@ -542,9 +641,10 @@
             for (const c of chips) {
                 const a = renderChip(doc, c);
                 a.classList.add('artist-chip');
-                if (c.label === 'Bandcamp') linksRow.prepend(a); else linksRow.appendChild(a);
+                a.setAttribute('data-chip', c.label === 'Bandcamp' ? 'bandcamp' : c.label === 'Shop' ? 'shop' : c.label === 'Support' ? 'support' : 'site');
+                linksRow.appendChild(a);
             }
-            if (!more.length) return;
+            if (!more.length) { organizeChips(linksRow); return; }
             const btn = doc.createElement('button');
             btn.type = 'button';
             btn.className = 'artist-chip artist-more-btn';
@@ -566,6 +666,7 @@
                 btn.setAttribute('aria-expanded', String(!box.hidden));
             });
             linksRow.appendChild(btn);
+            organizeChips(linksRow);
             linksRow.insertAdjacentElement('afterend', box);
         };
         if (artistState.index) add(); else loadArtistLinks().then(add);
@@ -634,12 +735,8 @@
                 btn.addEventListener('click', () => failed.remove(), { once: true });
             });
         });
-        // First chip after Apple Music: it's the one thing here that isn't a
-        // search link, so it shouldn't hide at the far end of a swipe row.
-        const apple = linksRow.querySelector('.apple-music-link');
-        // Order: Bandcamp, CD, Vinyl, Apple, Tidal, Spotify, then the rest.
-        const spotify = linksRow.querySelector('a[title="Search Spotify"]');
-        if (spotify) spotify.after(btn); else if (apple) apple.after(btn); else linksRow.prepend(btn);
+        linksRow.appendChild(btn);
+        organizeChips(linksRow);
     }
 
     // Live iTunes lookup for a song the build hasn't covered yet: JSONP
@@ -872,11 +969,127 @@
         else wireBackButtons(document);
     }
 
+    // ---------------- link settings sheet ----------------
+    // A small gear button next to the theme toggle opens a sheet with a
+    // switch per link, grouped like the chips, plus the preferred player.
+    const SHEET_CSS = `
+.link-sheet-back{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.link-sheet{box-sizing:border-box;width:100%;max-width:30em;max-height:88vh;overflow-y:auto;background:var(--bg,#16181c);color:var(--fg,#fff);border:1px solid var(--border,#444);border-radius:12px 12px 0 0;padding:16px 18px 24px;font-size:1rem}
+.link-sheet h2{margin:0 0 4px;font-size:1.15em}
+.link-sheet p.hint{margin:0 0 8px;color:var(--muted,#aaa);font-size:.9em}
+.link-sheet h3{margin:16px 0 2px;font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#aaa)}
+.link-sheet label.opt{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--border,#444);cursor:pointer}
+.link-sheet input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--border,#555);position:relative;cursor:pointer;margin:0}
+.link-sheet input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .12s}
+.link-sheet input[type=checkbox]:checked{background:var(--link,#4da3ff)}
+.link-sheet input[type=checkbox]:checked::after{left:21px}
+.link-sheet select{font:inherit;min-height:40px;background:var(--header-bg,#222);color:var(--fg,#fff);border:1px solid var(--border,#444);border-radius:6px;padding:0 8px}
+.link-sheet .done{display:block;width:100%;margin-top:18px;min-height:44px;font:inherit;font-weight:600;border:1px solid var(--link,#4da3ff);border-radius:22px;background:none;color:var(--fg,#fff);cursor:pointer}`;
+    function openLinkSettings(doc) {
+        if (doc.querySelector('.link-sheet-back')) return;
+        if (!doc.getElementById('linkSheetCss')) {
+            const st = doc.createElement('style');
+            st.id = 'linkSheetCss';
+            st.textContent = SHEET_CSS;
+            doc.head.appendChild(st);
+        }
+        const prefs = getLinkPrefs();
+        const startPlayer = prefs.player + String(prefs.follow);
+        const back = doc.createElement('div');
+        back.className = 'link-sheet-back';
+        const sheet = doc.createElement('div');
+        sheet.className = 'link-sheet';
+        sheet.setAttribute('role', 'dialog');
+        sheet.setAttribute('aria-label', 'Link settings');
+        const h = doc.createElement('h2'); h.textContent = 'Link settings'; sheet.appendChild(h);
+        const hint = doc.createElement('p'); hint.className = 'hint';
+        hint.textContent = 'Saved on this device. Turn off links you never use.';
+        sheet.appendChild(hint);
+        const save = () => { setLinkPrefs(prefs); doc.querySelectorAll('.track-links').forEach(r => organizeChips(r, prefs)); };
+        const addSwitch = (parent, text, checked, onChange) => {
+            const lab = doc.createElement('label'); lab.className = 'opt';
+            const span = doc.createElement('span'); span.textContent = text;
+            const cb = doc.createElement('input'); cb.type = 'checkbox'; cb.checked = checked;
+            cb.addEventListener('change', () => onChange(cb.checked));
+            lab.appendChild(span); lab.appendChild(cb); parent.appendChild(lab);
+        };
+        for (const [name, ids] of CHIP_GROUPS) {
+            const gh = doc.createElement('h3'); gh.textContent = name; sheet.appendChild(gh);
+            for (const id of ids) {
+                addSwitch(sheet, CHIP_NAMES[id], !prefs.hide[id], on => {
+                    if (on) delete prefs.hide[id]; else prefs.hide[id] = true;
+                    save();
+                });
+            }
+        }
+        const ph = doc.createElement('h3'); ph.textContent = 'Preferred player'; sheet.appendChild(ph);
+        const lab = doc.createElement('label'); lab.className = 'opt';
+        const span = doc.createElement('span'); span.textContent = 'Song, artist and album names open in';
+        const sel = doc.createElement('select');
+        for (const id of PLAYERS) {
+            const o = doc.createElement('option'); o.value = id; o.textContent = CHIP_NAMES[id]; sel.appendChild(o);
+        }
+        sel.value = prefs.player;
+        sel.addEventListener('change', () => { prefs.player = sel.value; save(); });
+        lab.appendChild(span); lab.appendChild(sel); sheet.appendChild(lab);
+        addSwitch(sheet, 'Names follow my player', prefs.follow, on => { prefs.follow = on; save(); });
+        const done = doc.createElement('button'); done.type = 'button'; done.className = 'done'; done.textContent = 'Done';
+        const close = () => {
+            back.remove();
+            if (startPlayer !== prefs.player + String(prefs.follow)) doc.defaultView.location.reload();
+        };
+        done.addEventListener('click', close);
+        back.addEventListener('click', e => { if (e.target === back) close(); });
+        doc.addEventListener('keydown', function onKey(e) {
+            if (e.key === 'Escape' && back.isConnected) { doc.removeEventListener('keydown', onKey); close(); }
+        });
+        sheet.appendChild(done);
+        back.appendChild(sheet);
+        doc.body.appendChild(back);
+        done.focus();
+    }
+    // Adds the gear button beside the theme toggle, copying its look so the
+    // top bar stays the same size on every page.
+    function addLinkSettingsButton(doc) {
+        const theme = doc.getElementById('themeToggle');
+        if (!theme || doc.getElementById('linkSettingsBtn')) return;
+        const SVG = 'http://www.w3.org/2000/svg';
+        const btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.id = 'linkSettingsBtn';
+        btn.className = theme.className;
+        btn.title = 'Link settings';
+        btn.setAttribute('aria-label', 'Link settings');
+        const svg = doc.createElementNS(SVG, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '1em');
+        svg.setAttribute('height', '1em');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-0.12em';
+        const path = doc.createElementNS(SVG, 'path');
+        path.setAttribute('d', 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6');
+        svg.appendChild(path);
+        btn.appendChild(svg);
+        const cs = doc.defaultView.getComputedStyle(theme);
+        for (const k of ['fontSize', 'padding', 'margin', 'background', 'color', 'border', 'borderRadius', 'cursor', 'lineHeight', 'minWidth', 'minHeight', 'boxSizing', 'verticalAlign'])
+            btn.style[k] = cs[k];
+        btn.addEventListener('click', () => openLinkSettings(doc));
+        theme.before(btn);
+        // Same size as the theme toggle, whatever its emoji measures.
+        const w = theme.getBoundingClientRect();
+        if (w.width) { btn.style.width = w.width + 'px'; btn.style.height = w.height + 'px'; }
+    }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+        const go = () => { addLinkSettingsButton(document); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+        else go();
+    }
+
     return {
         cameFromThisSite,
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks,
+        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks, organizeChips, getLinkPrefs, setLinkPrefs, normalizePrefs, playerUrl, openLinkSettings, addLinkSettingsButton, CHIP_GROUPS, CHIP_NAMES, PLAYERS,
         relationsShard, relationsChip, attachRelations, loadRelationsIndex,
         statsEntryLinks, renderStatsActions, makeStatsEntryToggle, appleSlug, trackUrlFor
     };
