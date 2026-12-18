@@ -101,12 +101,17 @@ async function lookup(t, fetchFn) {
         if (res && res.status === 404) return { ids: [] };
         if (res && res.status === 429) return { stop: 'rate limited (429)' };
         if (res && res.ok) {
+            if (process.argv.includes('--debug')) { try { console.log('sample reply', t, JSON.stringify(await res.clone().json()).slice(0, 600)); } catch (e) { /* ignore */ } }
             try {
                 const ids = parseOdesli(await res.json());
                 return { ids: hasAny(ids) ? ids : [] };
             } catch (e) { /* fall through to retry */ }
         }
-        if (res && res.status >= 400 && res.status < 500) return { ids: [] };
+        if (res && res.status >= 400 && res.status < 500) {
+            let body = '';
+            try { body = (await res.text()).slice(0, 200); } catch (e) { /* ignore */ }
+            return { stop: `Odesli answered ${res.status}: ${body}` };
+        }
         await new Promise(r => setTimeout(r, delay));
         delay *= 2;
     }
