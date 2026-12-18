@@ -1,6 +1,6 @@
 name: Sample links from the MusicBrainz dump
 
-# Weekly: streams MusicBrainz's recording dump (scripts/build-sample-dump.js)
+# Weekly: reads MusicBrainz's full database export (scripts/build-sample-dump.js)
 # and fills in sample links for every KMHD song the API sweep hasn't reached
 # yet, then rebuilds relations/ (no API lookups in that step). Shares the
 # "relations" concurrency group with relations.yml so the two never write
@@ -33,8 +33,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: Match samples from the dump
-        run: node --max-old-space-size=6144 scripts/build-sample-dump.js
+      - name: Download MusicBrainz tables
+        run: |
+          set -o pipefail
+          sudo apt-get install -y -q lbzip2 >/dev/null
+          U=https://data.metabrainz.org/pub/musicbrainz/data/fullexport
+          UA='kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)'
+          L=$(curl -fsSL -A "$UA" $U/LATEST)
+          echo "export $L"
+          mkdir -p "$RUNNER_TEMP/mb"
+          curl -fsSL --retry 5 -A "$UA" "$U/$L/mbdump.tar.bz2" | lbzip2 -dc \
+            | tar -x -C "$RUNNER_TEMP/mb" mbdump/link_type mbdump/link mbdump/artist_credit \
+                mbdump/recording mbdump/l_recording_recording mbdump/l_recording_work
+          ls -la "$RUNNER_TEMP/mb/mbdump"
+
+      - name: Match samples and versions from the tables
+        run: node --max-old-space-size=6144 scripts/build-sample-dump.js --dir "$RUNNER_TEMP/mb/mbdump"
 
       - name: Rebuild page files (no lookups)
         run: node scripts/build-relations.js --max-lookups 0 --no-itunes

@@ -1,111 +1,185 @@
 #!/usr/bin/env node
 'use strict';
-// Sample links for every song KMHD has played, from MusicBrainz's free JSON
-// data dump (CC0) instead of ~150,000 API calls at 1 per second.
+// Samples, sampled-in and other versions for every song KMHD has played,
+// from MusicBrainz's full PostgreSQL data export (CC0) instead of one API
+// call per song.
 //
-// Streams recording.tar.xz from data.metabrainz.org and keeps only the
-// recordings that have a "samples material" relation (both ends of such a
-// relation carry it, so the sampled songs' own names are in the same pass).
-// Then every daily-playlist / Headnod key that relations.json hasn't
-// resolved yet is matched on exact lowercase "artist|title" against those
-// recordings; a match is written into relations.json with its samples and
-// sampled-in lists (otherVersions stays empty, via: "dump").
+// (The JSON "recording" dump only holds standalone recordings, ~160k of
+// ~35M, so it is not used.)
 //
-// Keys with no match are left alone, so the regular API sweep
-// (build-relations.js) still looks them up later for other versions.
+// The workflow extracts these tables from fullexport/LATEST/mbdump.tar.bz2
+// into one directory (tab-separated, PostgreSQL COPY format):
+//   link_type, link, artist_credit, recording, l_recording_recording,
+//   l_recording_work
+// This script then:
+//   1. finds the recordings whose exact lowercase "artist|title" is a KMHD key,
+//   2. collects their "samples material" links (both directions) and, through
+//      their "performance" works, other recordings of the same work,
+//   3. names those related recordings in a second pass over recording,
+//   4. writes an entry into relations.json for every KMHD key the API sweep
+//      hasn't resolved (via: "dump"). Keys with no exact match get
+//      mbid: null, so build-relations.js no longer looks them up one by one.
 //
-// Usage: node scripts/build-sample-dump.js [--dump-url U | --file recording.jsonl]
-//        [--enrich-dir D] [--out relations.json]
+// Usage: node scripts/build-sample-dump.js --dir mbdump [--enrich-dir D] [--out relations.json]
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
-const { spawn } = require('child_process');
 const R = require('./build-relations.js');
 const PlaylistUtils = require('../playlist-utils.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const DUMPS = 'https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/';
-const UA = 'kmhd-playlist-fetcher-update/1.0 (pge@teedlo.com)';
+const MAX_VERSIONS = 100;
 
 const keyOf = (artist, title) => PlaylistUtils.enrichKey({ artist: String(artist || '').trim(), title: String(title || '').trim() });
 
-// One dump line (a recording) -> {id, title, artist, rels:[{dir, id, title}]}
-// or null when it has no sample relation.
-function parseRecording(line) {
-    if (!line || line.indexOf('"samples material"') < 0) return null;
-    let r;
-    try { r = JSON.parse(line); } catch (e) { return null; }
-    const rels = (r.relations || [])
-        .filter(x => x && x.type === 'samples material' && x['target-type'] === 'recording' && x.recording)
-        .map(x => ({ dir: x.direction === 'backward' ? 'b' : 's', id: x.recording.id, title: x.recording.title }));
-    if (!rels.length) return null;
-    return { id: r.id, title: r.title, artist: R.creditName(r['artist-credit']), rels };
+// PostgreSQL COPY text field -> string (null for \N).
+function unescape(f) {
+    if (f === '\\N') return null;
+    if (f.indexOf('\\') < 0) return f;
+    return f.replace(/\\(.)/g, (_, c) => c === 't' ? '\t' : c === 'n' ? '\n' : c === 'r' ? '\r' : c);
 }
 
-// Recordings (from parseRecording) -> Map key -> relations.json entry.
-// Several recordings of the same artist|title are merged, deduped by name.
-function buildIndex(recordings) {
-    const byId = new Map(recordings.map(r => [r.id, r]));
-    const index = new Map();
-    for (const r of recordings) {
-        const key = keyOf(r.artist, r.title);
-        if (!key || key === '|') continue;
-        const e = index.get(key) || { mbid: r.id, samples: [], sampledBy: [], workId: null, otherVersions: [], via: 'dump' };
-        for (const rel of r.rels) {
-            const t = byId.get(rel.id);
-            const ref = { artist: t ? t.artist : '', title: t ? t.title : rel.title, mbid: rel.id };
-            const list = rel.dir === 's' ? e.samples : e.sampledBy;
-            const k = keyOf(ref.artist, ref.title);
-            if (!list.some(x => keyOf(x.artist, x.title) === k)) list.push(ref);
-        }
-        index.set(key, e);
+async function eachRow(file, fn) {
+    const rl = readline.createInterface({ input: fs.createReadStream(file), crlfDelay: Infinity });
+    let n = 0;
+    for await (const line of rl) {
+        if (!line) continue;
+        n++;
+        fn(line.split('\t'));
     }
-    return index;
+    return n;
 }
 
-function lines(o) {
-    if (o.file) return readline.createInterface({ input: fs.createReadStream(o.file) });
-    const cmd = `curl -fsSL -A '${UA}' '${o.dumpUrl}' | xz -dc | tar -xO mbdump/recording`;
-    const child = spawn('bash', ['-c', `set -o pipefail; ${cmd}`], { stdio: ['ignore', 'pipe', 'inherit'] });
-    const rl = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
-    rl.exitPromise = new Promise((res, rej) => child.on('close', c => c ? rej(new Error(`dump pipeline exited ${c}`)) : res()));
-    return rl;
+// Everything except file reading, so tests can feed rows directly.
+// tables: { link_type, link, artist_credit, recording, l_recording_recording,
+// l_recording_work } each an async (fn) => rowCount iterator.
+async function buildFromTables(tables, wantedKeys) {
+    // link_type: id, parent, child_order, gid, entity_type0, entity_type1, name, ...
+    const typeIds = { samples: new Set(), performance: new Set() };
+    await tables.link_type(c => {
+        if (c[4] === 'recording' && c[5] === 'recording' && c[6] === 'samples material') typeIds.samples.add(c[0]);
+        if (c[4] === 'recording' && c[5] === 'work' && c[6] === 'performance') typeIds.performance.add(c[0]);
+    });
+    // link: id, link_type, ...
+    const linkKind = new Map();
+    await tables.link(c => {
+        if (typeIds.samples.has(c[1])) linkKind.set(c[0], 's');
+        else if (typeIds.performance.has(c[1])) linkKind.set(c[0], 'p');
+    });
+    // artist_credit: id, name, ...
+    const credit = new Map();
+    await tables.artist_credit(c => credit.set(c[0], unescape(c[1])));
+
+    // recording: id, gid, name, artist_credit, ...  (pass 1: KMHD matches)
+    const kmhdRec = new Map(); // rec id -> key
+    const firstGid = new Map(); // key -> gid of its first matching recording
+    const nRec = await tables.recording(c => {
+        const key = keyOf(credit.get(c[3]), unescape(c[2]));
+        if (!wantedKeys.has(key)) return;
+        kmhdRec.set(c[0], key);
+        if (!firstGid.has(key)) firstGid.set(key, c[1]);
+    });
+
+    // l_recording_recording: id, link, entity0, entity1, ... (entity0 samples entity1)
+    const samples = new Map(); // key -> Set(rec id)
+    const sampledBy = new Map();
+    const need = new Set();
+    const add = (m, k, id) => { (m.get(k) || m.set(k, new Set()).get(k)).add(id); need.add(id); };
+    await tables.l_recording_recording(c => {
+        if (linkKind.get(c[1]) !== 's') return;
+        const a = kmhdRec.get(c[2]);
+        const b = kmhdRec.get(c[3]);
+        if (a) add(samples, a, c[3]);
+        if (b) add(sampledBy, b, c[2]);
+    });
+    // l_recording_work: id, link, entity0 (recording), entity1 (work), ...
+    const keyWorks = new Map(); // key -> Set(work)
+    const workKeys = new Set();
+    await tables.l_recording_work(c => {
+        if (linkKind.get(c[1]) !== 'p') return;
+        const k = kmhdRec.get(c[2]);
+        if (!k) return;
+        (keyWorks.get(k) || keyWorks.set(k, new Set()).get(k)).add(c[3]);
+        workKeys.add(c[3]);
+    });
+    const workRecs = new Map(); // work -> [rec ids] (capped)
+    await tables.l_recording_work(c => {
+        if (linkKind.get(c[1]) !== 'p' || !workKeys.has(c[3])) return;
+        const list = workRecs.get(c[3]) || workRecs.set(c[3], []).get(c[3]);
+        if (list.length < MAX_VERSIONS * 2) { list.push(c[2]); need.add(c[2]); }
+    });
+
+    // recording pass 2: names for every related recording.
+    const named = new Map();
+    await tables.recording(c => {
+        if (need.has(c[0])) named.set(c[0], { artist: credit.get(c[3]) || '', title: unescape(c[2]) || '', mbid: c[1] });
+    });
+
+    const refs = (ids, ownKey) => {
+        const out = [];
+        const seen = new Set([ownKey]);
+        for (const id of ids || []) {
+            const r = named.get(id);
+            if (!r) continue;
+            const k = keyOf(r.artist, r.title);
+            if (seen.has(k)) continue;
+            seen.add(k);
+            out.push(r);
+        }
+        return out;
+    };
+    const index = new Map();
+    for (const [key, gid] of firstGid) {
+        const versionIds = [];
+        for (const w of keyWorks.get(key) || []) versionIds.push(...(workRecs.get(w) || []));
+        const works = [...(keyWorks.get(key) || [])];
+        index.set(key, {
+            mbid: gid,
+            samples: refs(samples.get(key), key),
+            sampledBy: refs(sampledBy.get(key), key),
+            workId: works.length ? works[0] : null,
+            otherVersions: refs(versionIds, key).slice(0, MAX_VERSIONS),
+            via: 'dump'
+        });
+    }
+    return { index, recordings: nRec };
 }
 
 async function main(argv) {
     const o = { enrichDir: path.join(ROOT, 'enrich'), out: R.DEFAULT_OUT };
     for (let i = 0; i < argv.length; i += 2) o[argv[i].replace(/^--/, '').replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[i + 1];
-    if (!o.file && !o.dumpUrl) {
-        const res = await fetch(DUMPS + 'LATEST', { headers: { 'User-Agent': UA } });
-        if (!res.ok) throw new Error(`LATEST: ${res.status}`);
-        o.dumpUrl = `${DUMPS}${(await res.text()).trim()}/recording.tar.xz`;
+    if (!o.dir) throw new Error('--dir <extracted mbdump directory> is required');
+    const tables = {};
+    for (const t of ['link_type', 'link', 'artist_credit', 'recording', 'l_recording_recording', 'l_recording_work']) {
+        const f = path.join(o.dir, t);
+        if (!fs.existsSync(f)) throw new Error(`missing table ${f}`);
+        tables[t] = fn => eachRow(f, fn);
     }
-    console.log(o.file ? `reading ${o.file}` : `streaming ${o.dumpUrl}`);
-    const recs = [];
-    let n = 0;
-    const rl = lines(o);
-    for await (const line of rl) {
-        n++;
-        const r = parseRecording(line);
-        if (r) recs.push(r);
-        if (n % 2000000 === 0) console.log(`  ${n} recordings read, ${recs.length} with samples`);
-    }
-    if (rl.exitPromise) await rl.exitPromise;
-    if (!o.file && n < 100000) throw new Error(`only ${n} recordings read; refusing to write`);
-    const index = buildIndex(recs);
-
     const known = R.loadKnown(o.out);
-    const tracks = { ...known };
-    let added = 0;
+    const wanted = new Set();
     for (const key of R.enrichKeys(o.enrichDir).keys()) {
-        if (key in tracks) continue;
+        const k = known[key];
+        if (!k || k.via === 'dump' || k.mbid === null) wanted.add(key);
+    }
+    const { index, recordings } = await buildFromTables(tables, wanted);
+    if (recordings < 10000000) throw new Error(`only ${recordings} recordings read; refusing to write`);
+
+    const tracks = { ...known };
+    let matched = 0, withSamples = 0;
+    for (const key of wanted) {
         const e = index.get(key);
-        if (e) { tracks[key] = e; added++; }
+        if (e) {
+            tracks[key] = e;
+            matched++;
+            if (e.samples.length || e.sampledBy.length) withSamples++;
+        } else if (!tracks[key]) {
+            tracks[key] = { mbid: null, samples: [], sampledBy: [], workId: null, otherVersions: [], via: 'dump' };
+        }
     }
     fs.writeFileSync(o.out, R.serializeRelationsFile(tracks));
-    console.log(`dump recordings ${n}; with sample links ${recs.length}; distinct artist|title ${index.size}; new KMHD songs with samples ${added}`);
+    console.log(`dump recordings ${recordings}; KMHD songs checked ${wanted.size}; matched ${matched}; with samples ${withSamples}`);
     return 0;
 }
 
-module.exports = { parseRecording, buildIndex };
+module.exports = { buildFromTables, unescape };
 if (require.main === module) main(process.argv.slice(2)).then(c => { process.exitCode = c; }, e => { console.error(e); process.exitCode = 1; });
