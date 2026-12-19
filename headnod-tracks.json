@@ -134331,6 +134331,712 @@
       "h": 1,
       "g": "Rock",
       "y": 1973
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Drummer Man",
+      "artist": "Nancy Sinatra",
+      "album": "Keep Walkin': Singles, Demos & Rarities 1965-1978",
+      "start": {
+        "utc": "2026-12-19T02:00:00Z",
+        "local": "2026-12-18T18:00:00-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1996-01-01T12:00:00Z",
+      "t": 147740324,
+      "c": 147739881,
+      "r": 22552160,
+      "a": "Music/76/89/fe/mzi.hnbsmcwy.tif",
+      "h": 1,
+      "g": "Pop",
+      "y": 1968
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Barbary Coast",
+      "artist": "Weather Report",
+      "album": "Black Market",
+      "start": {
+        "utc": "2026-12-19T02:03:06Z",
+        "local": "2026-12-18T18:03:06-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-03-11T12:00:00Z",
+      "t": 516411443,
+      "c": 516411406,
+      "r": 499809,
+      "a": "Music/v4/74/da/60/74da6070-0116-709b-424e-cbadbd2fa674/886443431423.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1976
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Walk On By",
+      "artist": "Cal Tjader",
+      "album": "Sounds Out Burt Bacharach",
+      "start": {
+        "utc": "2026-12-19T02:05:26Z",
+        "local": "2026-12-18T18:05:26-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1968-01-01T12:00:00Z",
+      "t": 258313002,
+      "c": 258312628,
+      "r": 136784,
+      "a": "Music128/v4/b5/05/38/b50538cb-9031-ac22-7425-762a46dfbac2/829410329873.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1968
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Move Me No Mountain",
+      "artist": "Love Unlimited",
+      "album": "In Heat",
+      "start": {
+        "utc": "2026-12-19T02:08:34Z",
+        "local": "2026-12-18T18:08:34-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T12:00:00Z",
+      "t": 1445883443,
+      "c": 1445883155,
+      "r": 382895,
+      "a": "Music124/v4/fe/b6/c9/feb6c980-9062-c877-da64-e48e3cca3a9a/00731453240827.rgb.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1997
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Dyplomowany galernik",
+      "artist": "Piotr Figiel",
+      "album": "Piotr",
+      "start": {
+        "utc": "2026-12-19T02:11:53Z",
+        "local": "2026-12-18T18:11:53-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "title": "uhhhh",
+      "artist": "The Breathing Effect",
+      "album": "Solarpunk Playlist",
+      "start": {
+        "utc": "2026-12-19T02:13:25Z",
+        "local": "2026-12-18T18:13:25-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2021-03-12T12:00:00Z",
+      "t": 1825875197,
+      "c": 1825875183,
+      "r": 789870184,
+      "a": "Music211/v4/c9/20/7e/c9207e15-4037-c263-9452-236a238daa78/805048.jpg",
+      "h": 1,
+      "g": "Electronic",
+      "y": 2021
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Witchspelldidsheuse",
+      "artist": "Knowsum",
+      "album": "Loops Are My Religion",
+      "start": {
+        "utc": "2026-12-19T02:14:44Z",
+        "local": "2026-12-18T18:14:44-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-09-25T12:00:00Z",
+      "t": 6811127931,
+      "c": 6811125616,
+      "r": 575737570,
+      "a": "Music211/v4/da/76/42/da7642d5-6382-f010-3058-15a6e9412c13/4064946808539_3000.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2026
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Pulsazioni",
+      "artist": "Aquarium Sounds",
+      "album": "Aquarium Sounds",
+      "start": {
+        "utc": "2026-12-19T02:16:26Z",
+        "local": "2026-12-18T18:16:26-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1979-01-01T12:00:00Z",
+      "t": 1766690445,
+      "c": 1766690441,
+      "r": 1766690442,
+      "a": "Music211/v4/1c/3b/49/1c3b49c0-5dc7-f405-bea7-77b10f34dcad/Aquarium_Sounds_cover.jpg",
+      "h": 1,
+      "g": "Soundtrack",
+      "y": 1979
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Save Your Love For Me",
+      "artist": "José James",
+      "album": "Blackmagic (10th Anniversary Edition)",
+      "start": {
+        "utc": "2026-12-19T02:18:52Z",
+        "local": "2026-12-18T18:18:52-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2010-02-01T12:00:00Z",
+      "t": 1440368611,
+      "c": 1440368604,
+      "r": 467392350,
+      "a": "Music211/v4/a1/f2/01/a1f20148-c2a9-3001-2169-1a646f083ce5/14509.jpg",
+      "h": 1,
+      "g": "Contemporary Jazz",
+      "y": 2010
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Essa Moca... Ta Direrente",
+      "artist": "Wilson Das Neves",
+      "album": "Samba-Tropi (Até Aí Morreu Neves)",
+      "start": {
+        "utc": "2026-12-19T02:22:19Z",
+        "local": "2026-12-18T18:22:19-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Concrete Boogie",
+      "artist": "David Sanborn",
+      "album": "Sanborn",
+      "start": {
+        "utc": "2026-12-19T02:23:33Z",
+        "local": "2026-12-18T18:23:33-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-02-01T12:00:00Z",
+      "t": 98383703,
+      "c": 98384217,
+      "r": 163043,
+      "a": "Music/2d/67/8b/mzi.nhnleskd.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1976
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Crime Cut (Instrumental)",
+      "artist": "Wild Style",
+      "album": "Wild Style (Original Motion Picture Soundtrack) [25th Anniversary Edition]",
+      "start": {
+        "utc": "2026-12-19T02:29:13Z",
+        "local": "2026-12-18T18:29:13-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2003-09-09T12:00:00Z",
+      "t": 781219147,
+      "c": 781219034,
+      "r": 115153111,
+      "a": "Music6/v4/6b/71/59/6b7159b3-4c0c-da75-f474-b84d091cf5ac/cover.jpg",
+      "h": 1,
+      "g": "Old School Rap",
+      "y": 2003
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Not Bad Meaning Bad...",
+      "artist": "Funky DL",
+      "album": "Keys and Company",
+      "start": {
+        "utc": "2026-12-19T02:30:20Z",
+        "local": "2026-12-18T18:30:20-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2025-09-05T12:00:00Z",
+      "t": 1821180873,
+      "c": 1821180591,
+      "r": 127247244,
+      "a": "Music211/v4/02/84/cc/0284cc1b-40e8-eb9d-75d0-990fed666eb3/199538011890.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2025
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Midnight Sun",
+      "artist": "Julius Rodriguez",
+      "album": "Midnight Sun - Single",
+      "start": {
+        "utc": "2026-12-19T02:32:08Z",
+        "local": "2026-12-18T18:32:08-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2021-06-04T12:00:00Z",
+      "t": 1569255823,
+      "c": 1569255660,
+      "r": 1046617798,
+      "a": "Music125/v4/4e/f3/10/4ef31070-1a86-192f-d83a-780f4b8e36a5/21UMGIM43677.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2021
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Braziliana Nº 1",
+      "artist": "Manfredo Fest",
+      "album": "Brazilian Dorian Dream",
+      "start": {
+        "utc": "2026-12-19T02:38:47Z",
+        "local": "2026-12-18T18:38:47-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-01-01T12:00:00Z",
+      "t": 1517769358,
+      "c": 1517769004,
+      "r": 31185405,
+      "a": "Music123/v4/ce/94/0f/ce940f26-5271-4ff5-671c-9c0132a32c91/cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1976
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Spread This Luv",
+      "artist": "oofoe",
+      "album": "Ladybug",
+      "start": {
+        "utc": "2026-12-19T02:47:46Z",
+        "local": "2026-12-18T18:47:46-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2023-09-13T12:00:00Z",
+      "t": 1703655985,
+      "c": 1703655982,
+      "r": 1242927038,
+      "a": "Music116/v4/bd/35/d3/bd35d3c9-011d-2606-da05-b594ad55fdd0/1963621581817_cover.jpg",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2023
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Futaridake No Umi",
+      "artist": "Katsuhisa Hattori",
+      "album": "The Horizon of Happiness (Original Soundtrack)",
+      "start": {
+        "utc": "2026-12-19T02:49:31Z",
+        "local": "2026-12-18T18:49:31-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1980-09-25T12:00:00Z",
+      "t": 1598536207,
+      "c": 1598536206,
+      "r": 76118655,
+      "a": "Music126/v4/81/6c/61/816c61d5-6d95-54af-f0e9-2184bd75ffb6/COKM-43580.jpg",
+      "h": 1,
+      "g": "Soundtrack",
+      "y": 1980
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Orquíeda",
+      "artist": "Christian McBride & Ursa Major",
+      "album": "Points of Light",
+      "start": {
+        "utc": "2026-12-19T02:51:45Z",
+        "local": "2026-12-18T18:51:45-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-30T12:00:00Z",
+      "t": 6796366868,
+      "c": 6796366850,
+      "r": 46261,
+      "a": "Music211/v4/f9/3b/05/f93b05f0-dfb3-235e-6910-a344c2c0caad/129051.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2026
+    },
+    {
+      "date": "2026-12-18",
+      "title": "People Sure Act Funny",
+      "artist": "Dr. Lonnie Smith",
+      "album": "Turning Point (Rudy Van Gelder Edition Remastered)",
+      "start": {
+        "utc": "2026-12-19T02:55:34Z",
+        "local": "2026-12-18T18:55:34-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1969-01-03T12:00:00Z",
+      "t": 716428448,
+      "c": 716428281,
+      "r": 5413685,
+      "a": "Music114/v4/c7/6a/28/c76a2828-9205-8cc8-ef49-4a7e23bf5870/00094631142352.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1969
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Ghost March",
+      "artist": "José Pharos",
+      "album": "Obsession, Catastrophes",
+      "start": {
+        "utc": "2026-12-19T02:59:04Z",
+        "local": "2026-12-18T18:59:04-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1449610670,
+      "c": 1449610666,
+      "r": 1449610667,
+      "a": "Music124/v4/86/55/e1/8655e15f-9b3c-201e-c287-c6c56f02b192/Cover.jpg",
+      "h": 1,
+      "g": "Soul",
+      "y": 2019
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The Hot Rock Theme (sped up +8)",
+      "artist": "Quincy Jones",
+      "album": "The Hot Rock (Original Motion Picture Soundtrack And More)",
+      "start": {
+        "utc": "2026-12-19T02:59:48Z",
+        "local": "2026-12-18T18:59:48-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Getting It On",
+      "artist": "Dennis Coffey & The Detroit Guitar Band",
+      "album": "Evolution",
+      "start": {
+        "utc": "2026-12-19T03:02:09Z",
+        "local": "2026-12-18T19:02:09-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1971-11-06T12:00:00Z",
+      "t": 1495104228,
+      "c": 1495104227,
+      "r": 20404595,
+      "a": "Music125/v4/a1/6b/6b/a16b6b64-3278-54a5-8015-ad70eb1b57f3/20UMGIM00663.rgb.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 1971
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Love Train II",
+      "artist": "SunPalace",
+      "album": "Raw Movements  Rude Movements",
+      "start": {
+        "utc": "2026-12-19T03:04:12Z",
+        "local": "2026-12-18T19:04:12-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2016-11-18T12:00:00Z",
+      "t": 1451127587,
+      "c": 1451126334,
+      "r": 1175529087,
+      "a": "Music115/v4/7c/9c/c1/7c9cc17e-8a7b-6e05-e362-bf8bfb3ab119/193483440057.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2016
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Oasis",
+      "artist": "Antibalas",
+      "album": "Hourglass",
+      "start": {
+        "utc": "2026-12-19T03:06:15Z",
+        "local": "2026-12-18T19:06:15-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2025-10-24T12:00:00Z",
+      "t": 1837240786,
+      "c": 1837240460,
+      "r": 3633216,
+      "a": "Music221/v4/2f/59/e2/2f59e2d4-5be0-5a04-6128-db94bd62a055/117188.jpg",
+      "h": 1,
+      "g": "Worldwide",
+      "y": 2025
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Devil with the Bust (2026 Remaster)",
+      "artist": "Sound Experience",
+      "album": "Don't Fight the Feeling (Deluxe Edition)",
+      "start": {
+        "utc": "2026-12-19T03:12:12Z",
+        "local": "2026-12-18T19:12:12-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T12:00:00Z",
+      "t": 1852933677,
+      "c": 1852933590,
+      "r": 261449040,
+      "a": "Music211/v4/ca/cb/85/cacb8519-d646-2702-2cd1-38513551ce98/840401721469.png",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1974
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Spindrift",
+      "artist": "Tom Scott",
+      "album": "Tom Scott and the L.A. Express",
+      "start": {
+        "utc": "2026-12-19T03:16:04Z",
+        "local": "2026-12-18T19:16:04-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1974-01-01T12:00:00Z",
+      "t": 169830158,
+      "c": 169829093,
+      "r": 29922,
+      "a": "Music/93/88/9c/mzi.ycsoadet.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1974
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Please Chill",
+      "artist": "Emapea",
+      "album": "Zoning out Vol. 2",
+      "start": {
+        "utc": "2026-12-19T03:20:55Z",
+        "local": "2026-12-18T19:20:55-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2019-03-01T12:00:00Z",
+      "t": 1451285126,
+      "c": 1451284966,
+      "r": 880947085,
+      "a": "Music114/v4/17/59/69/175969bd-5520-9458-e7ad-273a7544cb76/702334208571.png",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 2019
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Groove On",
+      "artist": "Willie \"beaver\" Hale",
+      "album": "Beaver Fever - EP",
+      "start": {
+        "utc": "2026-12-19T03:23:00Z",
+        "local": "2026-12-18T19:23:00-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1980-01-01T12:00:00Z",
+      "t": 1573437243,
+      "c": 1573437238,
+      "r": 251930284,
+      "a": "Music115/v4/86/01/de/8601de92-71e2-a799-a2d3-b9783018567e/809842509425_cover.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1980
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Uma Sómbra Na Estrada",
+      "artist": "Trio Ternura",
+      "album": "Sárie Samba Soul",
+      "start": {
+        "utc": "2026-12-19T03:26:14Z",
+        "local": "2026-12-18T19:26:14-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1971-01-01T12:00:00Z",
+      "t": 401727172,
+      "c": 401727149,
+      "r": 401727160,
+      "a": "Music/49/a2/12/mzi.rmzbzlmf.jpg",
+      "h": 1,
+      "g": "Brazilian",
+      "y": 1971
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Deja Vu",
+      "artist": "San Francisco Ltd.",
+      "album": "Fat & Funky - Boogie Rarities",
+      "start": {
+        "utc": "2026-12-19T03:28:22Z",
+        "local": "2026-12-18T19:28:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-04-06T12:00:00Z",
+      "t": 1503185716,
+      "c": 1503185713,
+      "r": 1049806286,
+      "a": "Music123/v4/5b/ad/ed/5baded8a-aa37-053f-bddb-3aec23a16821/cover.jpg",
+      "h": 1,
+      "g": "Dance",
+      "y": 2020
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Mr. Magic",
+      "artist": "Roberta Flack",
+      "album": "Feel Like Makin' Love",
+      "start": {
+        "utc": "2026-12-19T03:31:37Z",
+        "local": "2026-12-18T19:31:37-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1975-03-01T07:00:00Z",
+      "t": 120157245,
+      "c": 120157309,
+      "r": 17992,
+      "a": "Music115/v4/74/25/9d/74259d45-d40d-fd0a-8007-e647442b45e1/mzi.krrourke.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 1975
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Tema del Tiburón",
+      "artist": "Mario Marzán",
+      "album": "Danza Secreta: Lost And Hidden Grooves from Argentina (1970-1980)",
+      "start": {
+        "utc": "2026-12-19T03:34:58Z",
+        "local": "2026-12-18T19:34:58-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-05-15T12:00:00Z",
+      "t": 6776568387,
+      "c": 6776568291,
+      "r": 829558098,
+      "a": "Music221/v4/83/33/35/833335e3-3d67-835d-3688-f435274c8351/820233635950.jpg",
+      "h": 1,
+      "g": "Funk",
+      "y": 2026
+    },
+    {
+      "date": "2026-12-18",
+      "title": "I’ve been thinking",
+      "artist": "September",
+      "album": "I've Been Thinking",
+      "start": {
+        "utc": "2026-12-19T03:37:04Z",
+        "local": "2026-12-18T19:37:04-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1689921433,
+      "c": 1689921432,
+      "r": 1674680765,
+      "a": "Music126/v4/94/da/59/94da594f-412e-25b6-2272-e9bc23b9bd73/artwork.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2023
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Just for You (Dopebrother Remix)",
+      "artist": "Manzel",
+      "album": "Midnight Theme",
+      "start": {
+        "utc": "2026-12-19T03:39:03Z",
+        "local": "2026-12-18T19:39:03-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2004-01-01T12:00:00Z",
+      "t": 212612275,
+      "c": 212612266,
+      "r": 112364021,
+      "a": "Music/97/3c/ac/mzi.yfowmboy.tif",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2004
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Every Dog Has His Day",
+      "artist": "Esther Williams",
+      "album": "Let Me Show You",
+      "start": {
+        "utc": "2026-12-19T03:43:31Z",
+        "local": "2026-12-18T19:43:31-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1976-05-05T12:00:00Z",
+      "t": 1879526468,
+      "c": 1879526460,
+      "r": 68736253,
+      "a": "Music221/v4/82/f6/c4/82f6c476-9360-c77e-d5cc-5f5b7b2e3505/823375022558_Cover.jpg",
+      "h": 1,
+      "g": "Soul",
+      "y": 1976
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Ooh la La",
+      "artist": "The Wiseguys",
+      "album": "The Antidote",
+      "start": {
+        "utc": "2026-12-19T03:46:28Z",
+        "local": "2026-12-18T19:46:28-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "1998-10-05T07:00:00Z",
+      "t": 260027594,
+      "c": 260027275,
+      "r": 27485953,
+      "a": "Music115/v4/86/26/a6/8626a6da-2442-7734-4c41-6b268363765a/mzi.yslwhqih.tif",
+      "h": 1,
+      "g": "Hip-Hop/Rap",
+      "y": 1998
+    },
+    {
+      "date": "2026-12-18",
+      "title": "777-9311 (8 Bit Version)",
+      "artist": "8 Bit Universe",
+      "album": "Electrophonic Arcade",
+      "start": {
+        "utc": "2026-12-19T03:48:49Z",
+        "local": "2026-12-18T19:48:49-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2020-02-09T12:00:00Z",
+      "t": 1498401127,
+      "c": 1498400960,
+      "r": 852511558,
+      "a": "Music113/v4/6d/a6/7c/6da67c38-2ae5-09be-7248-e524254986fe/638865167066.jpg",
+      "h": 1,
+      "g": "Electronic",
+      "y": 2020
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Spirit",
+      "artist": "Herbana, Nino Rapicavoli",
+      "album": "Week-End",
+      "start": {
+        "utc": "2026-12-19T03:51:22Z",
+        "local": "2026-12-18T19:51:22-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Naima (feat. Brandee Younger & Joel Ross)",
+      "artist": "Miguel Atwood-Ferguson",
+      "album": "Ananta: Spirit Of Coltrane",
+      "start": {
+        "utc": "2026-12-19T03:53:03Z",
+        "local": "2026-12-18T19:53:03-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "releaseDate": "2026-10-30T12:00:00Z",
+      "t": 6808674596,
+      "c": 6808674592,
+      "r": 25507911,
+      "a": "Music221/v4/c9/36/c3/c936c33a-3e0f-c298-366c-a81d711faf83/26UM1IM13097.rgb.jpg",
+      "h": 1,
+      "g": "Jazz"
     }
   ]
 }
