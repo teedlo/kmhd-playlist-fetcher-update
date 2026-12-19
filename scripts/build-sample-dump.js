@@ -23,7 +23,6 @@
 // Usage: node scripts/build-sample-dump.js --dir mbdump [--enrich-dir D] [--out relations.json]
 const fs = require('fs');
 const path = require('path');
-const readline = require('readline');
 const R = require('./build-relations.js');
 const PlaylistUtils = require('../playlist-utils.js');
 
@@ -39,14 +38,17 @@ function unescape(f) {
     return f.replace(/\\(.)/g, (_, c) => c === 't' ? '\t' : c === 'n' ? '\n' : c === 'r' ? '\r' : c);
 }
 
+// Plain chunked reader: readline's async iterator buffers lines without
+// backpressure and ran a 4.7 GB table out of memory.
 async function eachRow(file, fn) {
-    const rl = readline.createInterface({ input: fs.createReadStream(file), crlfDelay: Infinity });
     let n = 0;
-    for await (const line of rl) {
-        if (!line) continue;
-        n++;
-        fn(line.split('\t'));
+    let rest = '';
+    for await (const chunk of fs.createReadStream(file, { encoding: 'utf8', highWaterMark: 1 << 20 })) {
+        const parts = (rest + chunk).split('\n');
+        rest = parts.pop();
+        for (const line of parts) { if (line) { n++; fn(line.split('\t')); } }
     }
+    if (rest) { n++; fn(rest.split('\t')); }
     return n;
 }
 
