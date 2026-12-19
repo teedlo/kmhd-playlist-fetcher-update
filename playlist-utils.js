@@ -452,13 +452,14 @@
     // no account is needed). Chips get their data-chip id when they are
     // made; organizeChips() is run whenever one is added or the prefs change.
     const CHIP_GROUPS = [
+        ['From the artist', ['bandcamp', 'soundcloud']],
         ['Listen', ['apple', 'youtube', 'spotify', 'tidal']],
-        ['Buy', ['bandcamp', 'vinyl', 'cd', 'shop']],
+        ['Buy', ['vinyl', 'cd', 'shop']],
         ['About', ['wiki', 'samples', 'site', 'support', 'more']]
     ];
     const CHIP_NAMES = {
         apple: 'Apple Music', youtube: 'YouTube', spotify: 'Spotify', tidal: 'Tidal',
-        bandcamp: 'Bandcamp', vinyl: 'Vinyl (eBay)', cd: 'CD (eBay)', shop: 'Artist shop',
+        bandcamp: 'Bandcamp', soundcloud: 'SoundCloud', vinyl: 'Vinyl (eBay)', cd: 'CD (eBay)', shop: 'Artist shop',
         wiki: 'Wikipedia', samples: 'Samples and versions', site: 'Artist site', support: 'Support the artist', more: 'More links'
     };
     const PLAYERS = ['apple', 'youtube', 'spotify', 'tidal'];
@@ -662,12 +663,19 @@
         const add = () => {
             const entry = artistState.index && artistState.index[String(artist).toLowerCase().replace(/\s+/g, ' ').trim()];
             const chips = artistLinkChips(entry);
-            const more = artistMoreLinks(entry);
+            let more = artistMoreLinks(entry);
+            // SoundCloud is the artist's own page too, so it gets a chip up
+            // top beside Bandcamp instead of hiding under "More links".
+            const sc = more.find(m => m.label === 'SoundCloud');
+            if (sc) {
+                more = more.filter(m => m !== sc);
+                chips.push({ url: sc.url, label: 'SoundCloud', short: 'SoundCloud', icon: LINK_ICONS.video, title: "The artist on SoundCloud" });
+            }
             if ((!chips.length && !more.length) || linksRow.querySelector('.artist-chip')) return;
             for (const c of chips) {
                 const a = renderChip(doc, c);
                 a.classList.add('artist-chip');
-                a.setAttribute('data-chip', c.label === 'Bandcamp' ? 'bandcamp' : c.label === 'Shop' ? 'shop' : c.label === 'Support' ? 'support' : 'site');
+                a.setAttribute('data-chip', c.label === 'Bandcamp' ? 'bandcamp' : c.label === 'SoundCloud' ? 'soundcloud' : c.label === 'Shop' ? 'shop' : c.label === 'Support' ? 'support' : 'site');
                 linksRow.appendChild(a);
             }
             if (!more.length) { organizeChips(linksRow); return; }
