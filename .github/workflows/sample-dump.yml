@@ -56,7 +56,7 @@ jobs:
       - name: Commit any changes
         id: commit
         run: |
-          git add relations.json relations
+          git add relations.json relations albums.json itunes-refs.json
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -68,7 +68,7 @@ jobs:
           pushed=false
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:main; then pushed=true; break; fi
-            git pull --rebase -X theirs origin main || exit 1
+            git pull --rebase --autostash -X theirs origin main || exit 1
             sleep $((attempt * 7))
           done
           if [ "$pushed" != true ]; then
