@@ -45,7 +45,7 @@ jobs:
           curl -fsSL --retry 5 -A "$UA" "$U/$L/mbdump.tar.bz2" | lbzip2 -dc \
             | tar -x -C "$RUNNER_TEMP/mb" mbdump/link_type mbdump/link mbdump/artist_credit \
                 mbdump/recording mbdump/l_recording_recording mbdump/l_recording_work
-          ls -la "$RUNNER_TEMP/mb/mbdump"
+          ls -la "$RUNNER_TEMP/mb/mbdump"; head -c 600 "$RUNNER_TEMP/mb/mbdump/link_type"; echo; head -3 "$RUNNER_TEMP/mb/mbdump/link"; free -m
 
       - name: Match samples and versions from the tables
         run: node --max-old-space-size=6144 scripts/build-sample-dump.js --dir "$RUNNER_TEMP/mb/mbdump"
