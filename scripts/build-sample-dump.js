@@ -174,7 +174,7 @@ async function main(argv) {
     }
     const known = R.loadKnown(o.out);
     const wanted = new Set();
-    for (const key of R.enrichKeys(o.enrichDir).keys()) {
+    for (const key of R.playsKeys(path.join(ROOT, 'plays'), R.enrichKeys(o.enrichDir)).keys()) {
         const k = known[key];
         if (!k || k.via === 'dump' || k.mbid === null) wanted.add(key);
     }
