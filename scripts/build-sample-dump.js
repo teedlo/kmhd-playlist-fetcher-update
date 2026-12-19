@@ -47,8 +47,10 @@ async function eachRow(file, fn) {
         const parts = (rest + chunk).split('\n');
         rest = parts.pop();
         for (const line of parts) { if (line) { n++; fn(line.split('\t')); } }
+        if (rest.length > 1e7) throw new Error(`${file}: line over 10 MB, not a table?`);
     }
     if (rest) { n++; fn(rest.split('\t')); }
+    console.log(`  ${path.basename(file)}: ${n} rows, heap ${Math.round(process.memoryUsage().heapUsed / 1e6)} MB`);
     return n;
 }
 
