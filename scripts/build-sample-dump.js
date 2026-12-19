@@ -67,8 +67,13 @@ async function buildFromTables(tables, wantedKeys) {
         else if (typeIds.performance.has(c[1])) linkKind.set(c[0], 'p');
     });
     // artist_credit: id, name, ...
+    // Only credits whose name is a KMHD artist (memory: there are millions).
+    const wantedArtists = new Set([...wantedKeys].map(k => k.slice(0, k.lastIndexOf('|'))));
     const credit = new Map();
-    await tables.artist_credit(c => credit.set(c[0], unescape(c[1])));
+    await tables.artist_credit(c => {
+        const name = unescape(c[1]);
+        if (wantedArtists.has(keyOf(name, 'x').slice(0, -2))) credit.set(c[0], name);
+    });
 
     // recording: id, gid, name, artist_credit, ...  (pass 1: KMHD matches)
     const kmhdRec = new Map(); // rec id -> key
@@ -111,9 +116,14 @@ async function buildFromTables(tables, wantedKeys) {
 
     // recording pass 2: names for every related recording.
     const named = new Map();
+    const needCredit = new Set();
     await tables.recording(c => {
-        if (need.has(c[0])) named.set(c[0], { artist: credit.get(c[3]) || '', title: unescape(c[2]) || '', mbid: c[1] });
+        if (!need.has(c[0])) return;
+        named.set(c[0], { ac: c[3], title: unescape(c[2]) || '', mbid: c[1] });
+        if (!credit.has(c[3])) needCredit.add(c[3]);
     });
+    if (needCredit.size) await tables.artist_credit(c => { if (needCredit.has(c[0])) credit.set(c[0], unescape(c[1])); });
+    for (const r of named.values()) { r.artist = credit.get(r.ac) || ''; delete r.ac; }
 
     const refs = (ids, ownKey) => {
         const out = [];
