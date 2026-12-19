@@ -452,10 +452,10 @@
     // no account is needed). Chips get their data-chip id when they are
     // made; organizeChips() is run whenever one is added or the prefs change.
     const CHIP_GROUPS = [
-        ['From the artist', ['bandcamp', 'soundcloud']],
+        ['From the artist', ['bandcamp', 'soundcloud', 'site', 'shop', 'support']],
         ['Listen', ['apple', 'youtube', 'spotify', 'tidal']],
-        ['Buy', ['vinyl', 'cd', 'shop']],
-        ['About', ['wiki', 'samples', 'site', 'support', 'more']]
+        ['Buy', ['vinyl', 'cd']],
+        ['About', ['wiki', 'samples', 'more']]
     ];
     const CHIP_NAMES = {
         apple: 'Apple Music', youtube: 'YouTube', spotify: 'Spotify', tidal: 'Tidal',
