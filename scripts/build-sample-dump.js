@@ -40,13 +40,16 @@ function unescape(f) {
 
 // Plain chunked reader: readline's async iterator buffers lines without
 // backpressure and ran a 4.7 GB table out of memory.
+// Pieces of split() keep their whole 1 MB source chunk alive in V8, so
+// every row is copied into fresh strings before anyone can store it.
+const own = x => Buffer.from(x, 'utf8').toString('utf8');
 async function eachRow(file, fn) {
     let n = 0;
     let rest = '';
     for await (const chunk of fs.createReadStream(file, { encoding: 'utf8', highWaterMark: 1 << 20 })) {
         const parts = (rest + chunk).split('\n');
         rest = parts.pop();
-        for (const line of parts) { if (line) { n++; fn(line.split('\t')); } }
+        for (const line of parts) { if (line) { n++; fn(own(line).split('\t')); } }
         if (rest.length > 1e7) throw new Error(`${file}: line over 10 MB, not a table?`);
     }
     if (rest) { n++; fn(rest.split('\t')); }
