@@ -1067,6 +1067,19 @@
         sel.addEventListener('change', () => { prefs.player = sel.value; save(); });
         lab.appendChild(span); lab.appendChild(sel); sheet.appendChild(lab);
         addSwitch(sheet, 'Names follow my player', prefs.follow, on => { prefs.follow = on; save(); });
+        const lh = doc.createElement('h3'); lh.textContent = 'Look'; sheet.appendChild(lh);
+        const llab = doc.createElement('label'); llab.className = 'opt';
+        const lspan = doc.createElement('span'); lspan.textContent = 'Site design';
+        const lsel = doc.createElement('select');
+        for (const [v, t] of [['aqua', 'Aqua'], ['classic', 'Classic']]) {
+            const o = doc.createElement('option'); o.value = v; o.textContent = t; lsel.appendChild(o);
+        }
+        lsel.value = doc.documentElement.getAttribute('data-look') === 'classic' ? 'classic' : 'aqua';
+        lsel.addEventListener('change', () => {
+            doc.documentElement.setAttribute('data-look', lsel.value);
+            try { localStorage.setItem('look', lsel.value); } catch (e) {}
+        });
+        llab.appendChild(lspan); llab.appendChild(lsel); sheet.appendChild(llab);
         const done = doc.createElement('button'); done.type = 'button'; done.className = 'done'; done.textContent = 'Done';
         const close = () => {
             back.remove();
