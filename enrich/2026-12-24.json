@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-24",
+  "complete": true,
+  "tracks": {
+    "al jarreau|burst in with the dawn": {"t":276974806,"c":276974451,"r":155948,"a":"Music/ae/bd/ac/mzi.zezyyyes.jpg","h":1,"g":"Jazz","y":1977},
+    "angel \"pocho\" gatti|to my love": {"t":1884721477,"c":1884721074,"r":579312867,"a":"Music221/v4/c7/f6/d3/c7f6d3d1-3b38-6ff5-5720-d0ec4480bfee/3610151955806_cover.jpg","h":1,"g":"Jazz","y":1981},
+    "art van damme|here's that rainy day": {"t":811134137,"c":811134084,"r":201269606,"a":"Music122/v4/00/d5/5c/00d55c60-0418-4b3d-ed29-005436d32fb1/cover.jpg","h":1,"g":"Jazz","y":1966},
+    "bennie maupin|you know the deal": {"t":1362910828,"c":1362910441,"r":396158,"a":"Music118/v4/99/cb/e8/99cbe801-b0bc-9ebc-6417-af29e8b069d6/00602567413998.rgb.jpg","h":1,"g":"Jazz","y":1977},
+    "byron morris and unity|panamanian aire": {"t":4472671,"c":4472673,"r":4472653,"a":"Music/y2003/m12/d22/h16/s05.umzpsjmz.tif","h":1,"g":"Jazz","y":1994},
+    "carter jefferson|song for gwen (feat. clint houston, terumasa hino, john hicks, shunzo ohno, victor lewis & harry whitaker)": {"t":1603239905,"c":1603239886,"r":15793551,"a":"Music126/v4/9f/d1/75/9fd175b3-258d-f34f-ce15-7332d5551136/196626192745.jpg","h":1,"g":"Contemporary Jazz","y":1979},
+    "eddie harris|obnoxious": {"t":76068136,"c":76068185,"r":463784,"a":"Music/y2005/m07/d21/h15/mzi.vjqhyxyv.jpg","h":1,"g":"Jazz","y":1975},
+    "gene ammons|long, long time": {"t":1443209786,"c":1443209779,"r":41601,"a":"Music118/v4/e2/30/f2/e230f24b-81c7-f716-e983-3b022de157ce/00025218518826.rgb.jpg","h":1,"g":"Jazz","y":1997},
+    "gerry mulligan|capricious": {"t":162369907,"c":162369905,"r":117287,"a":"Music/ed/30/8c/mzi.mocphgic.jpg","h":1,"g":"Brazilian","y":1962},
+    "hugh masekela|the boy's doin' it": {"t":1442871367,"c":1442871356,"r":48177,"a":"Music128/v4/0f/8d/f4/0f8df408-3142-b2b5-9146-735e2191beb4/00731455740325.rgb.jpg","h":1,"g":"Jazz","y":1975},
+    "joe morello|take five": {"t":643110504,"c":643110333,"r":30475,"a":"Music/v4/03/ad/34/03ad344a-67da-1c92-91fc-ef49ea43aa51/8427328607407.jpg","h":1,"g":"Jazz","y":1960},
+    "larry coryell|the great escape": {"t":1621369896,"c":1621369325,"r":370724,"a":"Music126/v4/c4/b7/d6/c4b7d6b9-f91f-1e2f-07e3-367163647c27/29667526982.jpg","h":1,"g":"Fusion","y":1971},
+    "marian mcpartland|sweet and lovely": {"t":1443395780,"c":1443395166,"r":2598904,"a":"Music118/v4/12/d6/c8/12d6c888-4aad-a703-02b8-16d9e1253bcb/00013431408628.rgb.jpg","h":1,"g":"Jazz","y":1978},
+    "okonski|dahlia": {"t":1781719902,"c":1781719888,"r":1653495191,"a":"Music221/v4/ad/39/d7/ad39d73b-ee10-0f57-6a1e-88dd87015b31/50702.jpg","h":1,"g":"Jazz","y":2025},
+    "rahsaan roland kirk|serenade to a cuckoo": {"t":358086761,"c":358086669,"r":723069,"a":"Music113/v4/5e/a9/f7/5ea9f75f-6fd0-0928-8eb0-7d45e5db49a9/093624581123.jpg","h":1,"g":"Jazz","y":1976},
+    "ramsey lewis trio|cielito lindo": {"t":1443747199,"c":1443747080,"r":340467200,"a":"Music118/v4/64/14/92/641492f0-e636-019b-053b-0fe084835894/00602465455724.rgb.jpg","h":1,"g":"Jazz","y":1961},
+    "reverie|in every way": {"t":1750297454,"c":1750297439,"r":815635315,"a":"Music211/v4/95/30/cd/9530cd97-d001-99d9-ac2e-32c2633f6ec3/196872117424.jpg","h":1,"g":"Country","y":2024},
+    "roy ayers|dragon's nest": {"t":1848244193,"c":1848244185,"r":1373769335,"a":"Music221/v4/6d/27/1d/6d271d40-9c3a-b031-c4c1-7b9fb4f74435/25UM1IM52804.rgb.jpg","h":1,"g":"Jazz","y":2025},
+    "the b.b. and q band|(i could never say) it's over ": {"t":1413490102,"c":1413489850,"r":394544775,"a":"Music118/v4/c9/25/17/c925176e-e9bc-dd97-b105-421500bf4ffc/7630045431380_cover.jpg","h":1,"g":"R&B/Soul","y":1982},
+    "the sweet enoughs|dream puppy": {"t":1672550367,"c":1672550361,"r":1523378216,"a":"Music126/v4/6f/c1/23/6fc12356-a3fd-6799-6620-27487ccc1666/3616405569324_cover.jpg","h":1,"g":"Alternative","y":2020},
+    "the three sounds|that's all": {"t":1379055441,"c":1379055068,"r":16509135,"a":"Music115/v4/81/68/c0/8168c0ca-960b-cd27-9515-a08e8982d655/00602567473435.rgb.jpg","h":1,"g":"Jazz","y":1959},
+    "wilbert longmire|ragtown": null,
+    "willie wright|africa": {"t":724900102,"c":724898948,"r":260644424,"a":"Music124/v4/e7/cb/6b/e7cb6b50-3884-c089-869b-a2272af53ebd/cover.jpg","h":1,"g":"R&B/Soul","y":1977}
+  }
+}
