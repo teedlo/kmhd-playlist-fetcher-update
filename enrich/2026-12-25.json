@@ -4,8 +4,12 @@
   "complete": true,
   "tracks": {
     "ahmad jamal|pavanne": {"t":153450168,"c":153449794,"r":76328,"a":"Features4/v4/88/e4/1a/88e41af1-a0ff-1fd9-8bbb-b73af261b7bd/dj.bptxuxiy.jpg","h":1,"g":"Jazz","y":1951},
+    "bill evans|children's play song": {"t":1498963403,"c":1498963391,"r":117975,"a":"Music124/v4/3a/5b/f0/3a5bf084-75e0-2489-ffa4-ce2d787d3e43/20UMGIM09317.rgb.jpg","h":1,"g":"Jazz","y":1970},
     "chet baker & piero umiliani|twilight in los angeles": {"t":6807155199,"c":6807154808,"r":32486918,"a":"Music221/v4/b3/da/e3/b3dae3a6-5449-8f21-b031-ab47669e944f/8024709328823.png","h":1,"g":"Easy Listening","y":2026},
     "don patterson|o holy night": {"t":1443110644,"c":1443110628,"r":110583382,"a":"Music128/v4/88/2f/d3/882fd3d7-2438-297f-aaca-d55a1b75e1e2/00888072373822.rgb.jpg","h":1,"g":"Holiday","y":1964},
+    "duke ellington|cong-go": {"t":193890896,"c":193890876,"r":39525,"a":"Features125/v4/4f/23/be/4f23be7d-c30e-9612-3e35-4732f02d86f3/dj.hkxntrzi.jpg","h":1,"g":"Jazz","y":1960},
+    "eartha kitt|santa baby": {"t":1742830149,"c":1742830130,"r":2321181,"a":"Music211/v4/a4/4c/02/a44c02d8-1b39-2b9e-525b-b9febd4685dc/196872062465.jpg","h":1,"g":"Christmas: Classic","y":1953},
+    "eddie harris|it was a very good year": {"t":76065340,"c":76066165,"r":463784,"a":"Music/y2005/m07/d21/h15/mzi.gkplnkrp.jpg","h":1,"g":"Jazz","y":1966},
     "elvin jones jazz machine|kalima": {"t":920835378,"c":920835034,"r":82900451,"a":"Music114/v4/7f/43/7b/7f437bf5-9415-3bf9-5037-4001be039d07/cover.jpg","h":1,"g":"Jazz","y":2014},
     "hank mobley|fin de l'affaire": {"t":715755401,"c":715755085,"r":999776,"a":"Music/v4/37/40/66/3740661a-c888-031c-82fd-dd6280f731cb/05099921538858.jpg","h":1,"g":"Jazz","y":1957},
     "houston person|blue christmas": {"t":1440233029,"c":1440232820,"r":15404793,"a":"Music118/v4/c7/13/b1/c713b12e-ebe5-efea-bebc-50c5ce169a54/00888072060715.rgb.jpg","h":1,"g":"Holiday","y":1994},
@@ -13,10 +17,14 @@
     "john coltrane|everytime we say goodbye": {"t":962200086,"c":962199873,"r":120199,"a":"Music3/v4/d1/93/80/d1938039-e9ad-4200-a926-4b0b94e8f01f/603497893751.jpg","h":1,"g":"Jazz","y":1961},
     "keith jarrett|blackberry winter": {"t":1469580821,"c":1469580156,"r":72348,"a":"Music123/v4/8a/cc/f8/8accf83f-759d-3072-c92f-3bb8674377bf/00602547314062.rgb.jpg","h":1,"g":"Jazz","y":1977},
     "kenny burrell|little drummer boy": {"t":1444137510,"c":1444137392,"r":119995,"a":"Music122/v4/e9/0b/f5/e90bf5f2-a921-7b3c-5608-503d42c17f12/06UMGIM16928.rgb.jpg","h":1,"g":"Holiday","y":1966},
+    "mal waldron trio|j.m.'s dream doll": {"t":1748778395,"c":1748778391,"r":206004955,"a":"Music211/v4/67/0b/b5/670bb541-649d-a896-1e90-edf359cbd185/Mal_4-c.jpg","h":1,"g":"Jazz","y":1958},
+    "matt wilson's arts and crafts|cruise blues": {"t":947712801,"c":947712729,"r":1723051051,"a":"Music113/v4/05/7e/38/057e389a-ad0a-a446-a94a-c4f43bbc4c1a/886444983594.jpg","h":1,"g":"Jazz","y":2014},
     "moondog|bird's lament": {"t":1470686508,"c":1470686409,"r":5372966,"a":"Music125/v4/be/7a/d4/be7ad435-c42f-e8de-8caa-d55817a04a1b/881626546369_cover.jpg","h":1,"g":"Classical","y":1994},
+    "oscar peterson|have yourself a merry little christmas": {"t":1660324050,"c":1660323817,"r":31620,"a":"Music112/v4/14/bd/2a/14bd2a14-5fb6-a233-30c9-e1e65b622c57/22CRGIM35105.rgb.jpg","h":1,"g":"Holiday","y":1995},
     "ramsey lewis trio|god rest ye merry gentleman": {"t":1443829193,"c":1443828069,"r":340467200,"a":"Music122/v4/f6/5b/d6/f65bd650-6232-9490-b1fa-494422bde6da/06UMGIM16093.rgb.jpg","h":1,"g":"Holiday","y":1961},
     "ron everett|untitled 1": {"t":1563361692,"c":1563361503,"r":891434875,"a":"Music115/v4/fd/12/f6/fd12f6d7-9f57-5830-6f21-2f6b90df4d9d/5050580762572.png","h":1,"g":"Jazz","y":2021},
     "rudolph johnson|fonda": {"t":1509140035,"c":1509140032,"r":378708581,"a":"Music113/v4/ee/e2/2b/eee22b5e-20e6-b7ce-a413-e39f7a0da36e/195081409337.jpg","h":1,"g":"Jazz","y":1971},
-    "vince guaraldi trio|the christmas song": {"t":1440949327,"c":1440948781,"r":2084011,"a":"Music211/v4/e8/83/ea/e883eade-52e2-fa74-fd1e-a69c114ef9ae/12CMGIM34347.rgb.jpg","h":1,"g":"Holiday","y":1965}
+    "vince guaraldi trio|the christmas song": {"t":1440949327,"c":1440948781,"r":2084011,"a":"Music211/v4/e8/83/ea/e883eade-52e2-fa74-fd1e-a69c114ef9ae/12CMGIM34347.rgb.jpg","h":1,"g":"Holiday","y":1965},
+    "wayne shorter|tom thumb": {"t":1444114341,"c":1444114218,"r":51643,"a":"Music128/v4/1d/9b/20/1d9b2089-ce02-3e8b-ee1d-78725fe7d8c8/00602537484447.rgb.jpg","h":1,"g":"Jazz","y":1967}
   }
 }
