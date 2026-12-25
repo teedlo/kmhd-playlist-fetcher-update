@@ -148,23 +148,27 @@
     flex-wrap: wrap;
     gap: 0 8px;
 }
-/* Smaller chips inside the panel; always one swipeable row. */
+/* Chips inside the panel use the same grouped 4-column grid as the main
+   track card (short names, no "live"/"eBay" sub-labels), so nothing is cut
+   off on the right. */
 .relations-panel .track-links.rel-links {
-    margin-top: 4px;
-    font-size: 0.8em;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-.relations-panel .track-links.rel-links::-webkit-scrollbar {
-    display: none;
+    margin-top: 6px;
+    font-size: 0.78em;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
 }
 .relations-panel .track-links.rel-links a {
-    flex: 0 0 9em;           /* same width for every chip in the strip */
-    min-height: 32px;
-    padding: 0 10px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 4px;
+    gap: 3px;
+    overflow: hidden;
 }
+.relations-panel .track-links.rel-links a .chip-sub { display: none; }
+.relations-panel .track-links.rel-links a:has(.chip-short) .chip-label { display: none; }
+.relations-panel .track-links.rel-links a .chip-short { display: inline; }
+.relations-panel .track-links.rel-links svg { width: 14px; height: 14px; }
 .relations-panel .track-links a:not([href]) {
     cursor: default;
 }
@@ -456,5 +460,3 @@ td.start-time a.row-show:focus-visible { text-decoration: underline; }
 .artist-more[hidden] { display: none; }
 .artist-more a { color: inherit; text-decoration: underline; }
 
-/* Inside a Samples panel the chips stay one plain strip, no group labels. */
-.relations-panel .track-links .chip-group { display: none; }
