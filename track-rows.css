@@ -387,6 +387,13 @@ ol.leaderboard li > .entry-actions {
     margin: 0 0 6px;
 }
 .top-bar .samples-filter-toggle { margin: 0; font-size: 18px; min-height: 44px; }
+/* Phones: smaller pills so "Sampling songs", "KMHD stats", settings and theme fit on one line. */
+@media (max-width: 480px) {
+    .top-bar { gap: 6px; }
+    .top-bar .samples-filter-toggle { font-size: 15px; padding: 0 11px; }
+    .top-bar #themeToggle { width: 46px; }
+    .top-bar #linkSettingsBtn { width: 46px !important; }
+}
 /* One fixed-size theme toggle on every page (pages have different base font
    sizes and button rules, and the moon/sun emoji differ in width), so it
    doesn't shift when clicking between pages or switching themes. */
