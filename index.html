@@ -351,7 +351,7 @@
             .dp-acc .dp-show { padding-left: 22px; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261225b">
+    <link rel="stylesheet" href="track-rows.css?v=20261225d">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
@@ -365,6 +365,7 @@
     <!-- Top-right corner, above the heading. -->
     <div class="top-bar">
         <div id="backToDate"><a id="backToDateLink" class="top-back" role="button" tabindex="0" title="Back to date view">&lt; Back</a></div>
+        <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sampling songs</a>
         <!-- Date view only: each show has its own stats pill. -->
         <a class="samples-filter-toggle" id="stationStatsLink" href="station-stats.html">KMHD stats</a>
         <!-- Shown only while browsing a show (startShowHistory), named for it. -->
@@ -406,7 +407,6 @@
             <option value="time" selected>Sort: Date Played</option>
             <option value="year">Sort: Year Released</option>
         </select>
-        <a class="samples-filter-toggle" id="sampleDiscoveryLink" href="samples.html">Sample discovery</a>
         <!-- The Headnod Show only: its episode page, with the Mixcloud audio. -->
         <a class="samples-filter-toggle" id="kmhdShowLink" href="https://www.kmhd.org/schedule/" target="_blank" rel="noopener" style="display: none">On KMHD &#8599;</a>
         <a class="samples-filter-toggle" id="kmhdHostLink" href="#" target="_blank" rel="noopener" style="display: none">Host page &#8599;</a>
