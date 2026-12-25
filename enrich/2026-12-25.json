@@ -1,0 +1,22 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-25",
+  "complete": true,
+  "tracks": {
+    "ahmad jamal|pavanne": {"t":153450168,"c":153449794,"r":76328,"a":"Features4/v4/88/e4/1a/88e41af1-a0ff-1fd9-8bbb-b73af261b7bd/dj.bptxuxiy.jpg","h":1,"g":"Jazz","y":1951},
+    "chet baker & piero umiliani|twilight in los angeles": {"t":6807155199,"c":6807154808,"r":32486918,"a":"Music221/v4/b3/da/e3/b3dae3a6-5449-8f21-b031-ab47669e944f/8024709328823.png","h":1,"g":"Easy Listening","y":2026},
+    "don patterson|o holy night": {"t":1443110644,"c":1443110628,"r":110583382,"a":"Music128/v4/88/2f/d3/882fd3d7-2438-297f-aaca-d55a1b75e1e2/00888072373822.rgb.jpg","h":1,"g":"Holiday","y":1964},
+    "elvin jones jazz machine|kalima": {"t":920835378,"c":920835034,"r":82900451,"a":"Music114/v4/7f/43/7b/7f437bf5-9415-3bf9-5037-4001be039d07/cover.jpg","h":1,"g":"Jazz","y":2014},
+    "hank mobley|fin de l'affaire": {"t":715755401,"c":715755085,"r":999776,"a":"Music/v4/37/40/66/3740661a-c888-031c-82fd-dd6280f731cb/05099921538858.jpg","h":1,"g":"Jazz","y":1957},
+    "houston person|blue christmas": {"t":1440233029,"c":1440232820,"r":15404793,"a":"Music118/v4/c7/13/b1/c713b12e-ebe5-efea-bebc-50c5ce169a54/00888072060715.rgb.jpg","h":1,"g":"Holiday","y":1994},
+    "joe pass|o christmas tree": {"t":483780604,"c":483780597,"r":1134996,"a":"Music60/v4/06/1d/07/061d0750-4991-ad29-dd7a-eeccb9df20a1/886788286436.jpg","h":1,"g":"Christmas: Jazz","y":1992},
+    "john coltrane|everytime we say goodbye": {"t":962200086,"c":962199873,"r":120199,"a":"Music3/v4/d1/93/80/d1938039-e9ad-4200-a926-4b0b94e8f01f/603497893751.jpg","h":1,"g":"Jazz","y":1961},
+    "keith jarrett|blackberry winter": {"t":1469580821,"c":1469580156,"r":72348,"a":"Music123/v4/8a/cc/f8/8accf83f-759d-3072-c92f-3bb8674377bf/00602547314062.rgb.jpg","h":1,"g":"Jazz","y":1977},
+    "kenny burrell|little drummer boy": {"t":1444137510,"c":1444137392,"r":119995,"a":"Music122/v4/e9/0b/f5/e90bf5f2-a921-7b3c-5608-503d42c17f12/06UMGIM16928.rgb.jpg","h":1,"g":"Holiday","y":1966},
+    "moondog|bird's lament": {"t":1470686508,"c":1470686409,"r":5372966,"a":"Music125/v4/be/7a/d4/be7ad435-c42f-e8de-8caa-d55817a04a1b/881626546369_cover.jpg","h":1,"g":"Classical","y":1994},
+    "ramsey lewis trio|god rest ye merry gentleman": {"t":1443829193,"c":1443828069,"r":340467200,"a":"Music122/v4/f6/5b/d6/f65bd650-6232-9490-b1fa-494422bde6da/06UMGIM16093.rgb.jpg","h":1,"g":"Holiday","y":1961},
+    "ron everett|untitled 1": {"t":1563361692,"c":1563361503,"r":891434875,"a":"Music115/v4/fd/12/f6/fd12f6d7-9f57-5830-6f21-2f6b90df4d9d/5050580762572.png","h":1,"g":"Jazz","y":2021},
+    "rudolph johnson|fonda": {"t":1509140035,"c":1509140032,"r":378708581,"a":"Music113/v4/ee/e2/2b/eee22b5e-20e6-b7ce-a413-e39f7a0da36e/195081409337.jpg","h":1,"g":"Jazz","y":1971},
+    "vince guaraldi trio|the christmas song": {"t":1440949327,"c":1440948781,"r":2084011,"a":"Music211/v4/e8/83/ea/e883eade-52e2-fa74-fd1e-a69c114ef9ae/12CMGIM34347.rgb.jpg","h":1,"g":"Holiday","y":1965}
+  }
+}
