@@ -1270,7 +1270,9 @@
             return request
                 .then(data => {
                     const arr = Array.isArray(data) ? data : [];
-                    dayCacheSet(date, arr);
+                    // Never cache an empty result: it may be a failed or rate-limited
+                    // fetch, and caching it would show the error until the TTL expires.
+                    if (arr.length) dayCacheSet(date, arr);
                     return arr;
                 })
                 .catch(() => []);
