@@ -583,9 +583,9 @@
     function renderTiles(raw) {
         const tiles = [
             [raw.total, 'plays'],
-            [raw.uniqueArtists, 'different artists'],
-            [raw.uniqueTracks, 'different tracks'],
-            [raw.uniqueAlbums, 'different albums'],
+            [raw.uniqueArtists, 'artists'],
+            [raw.uniqueTracks, 'tracks'],
+            [raw.uniqueAlbums, 'albums'],
             [Math.round(raw.total / Math.max(1, raw.days)), 'plays a day'],
             [raw.uniqueArtists ? Math.round((raw.oneOffArtists / raw.uniqueArtists) * 100) + '%' : '0%', 'of artists played just once']
         ];

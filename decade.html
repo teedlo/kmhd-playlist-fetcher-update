@@ -466,8 +466,8 @@
             document.getElementById('tagline').textContent = `Songs released in the ${decade}s that ${label === 'The Headnod Show' || showName ? label : 'KMHD'} played${period ? ` in ${periodName(period)}` : ''}.`;
             document.getElementById('rangeLine').textContent = '';
             document.getElementById('listNote').textContent = distinct > list.length
-                ? `${distinct.toLocaleString()} different tracks. Here are the ${list.length} played most. Tap one for links.`
-                : `${distinct.toLocaleString()} different track${distinct === 1 ? '' : 's'}, most played first. Tap one for links.`;
+                ? `${distinct.toLocaleString()} tracks. Here are the ${list.length} played most. Tap one for links.`
+                : `${distinct.toLocaleString()} track${distinct === 1 ? '' : 's'}, most played first. Tap one for links.`;
             document.getElementById('statsWrap').hidden = false;
             renderLeaderboard(
                 document.getElementById('decadeTracks'),
