@@ -20,6 +20,7 @@
 //   node scripts/build-show-stats.js                # last 730 days
 //   node scripts/build-show-stats.js --days 60      # shorter window
 //   node scripts/build-show-stats.js --from 2015-01-01 --to 2015-12-31   # also fetch any missing days in that range
+//   node scripts/build-show-stats.js --concurrency 2 --delay-ms 1000   # gentler on KMHD for big backfills
 //   node scripts/build-show-stats.js --dry-run      # fetch + report, write nothing
 //   node scripts/build-show-stats.js --max-fetches 200   # cap KMHD requests this run
 //
@@ -43,7 +44,7 @@ const ENRICH_DIR = buildEnrich.ENRICH_DIR;
 // stats can reach back further.)
 const STATS_START = '2025-01-01';
 
-const DEFAULTS = { from: null, to: null, days: 730, concurrency: 4, maxFetches: 1000, dryRun: false };
+const DEFAULTS = { from: null, to: null, days: 730, concurrency: 4, delayMs: 0, maxFetches: 1000, dryRun: false };
 const TOP_ARTISTS = 100, TOP_TRACKS = 200, TOP_ALBUMS = 100;
 
 const PLAYS_NOTE = 'Built by scripts/build-show-stats.js: one day of KMHD\'s playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.';
@@ -246,6 +247,7 @@ function parseArgs(argv) {
             case '--to': opts.to = args.shift(); break;
             case '--days': opts.days = num(a, args.shift()); break;
             case '--concurrency': opts.concurrency = num(a, args.shift()); break;
+            case '--delay-ms': opts.delayMs = Math.max(0, Number(args.shift()) || 0); break;
             case '--max-fetches': opts.maxFetches = num(a, args.shift()); break;
             case '--dry-run': opts.dryRun = true; break;
             case '--help': case '-h': opts.help = true; break;
@@ -293,6 +295,7 @@ async function main(argv) {
     let failed = 0;
     await mapWithConcurrency(fetchList, opts.concurrency, async date => {
         const items = await buildEnrich.fetchPlaylist(date, { log: m => console.log(m) });
+        if (opts.delayMs) await new Promise(r => setTimeout(r, opts.delayMs));   // pause after each request to go easy on KMHD
         if (!items) { failed++; return; }
         const day = compactDay(date, items);
         if (day.plays.length === 0 && readDay(PLAYS_DIR, date)) return;   // keep what we had
