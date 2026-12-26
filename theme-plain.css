@@ -1,0 +1,127 @@
+/* theme-plain.css: the "Plain" look (early-web simple): text links for things
+   that go somewhere, plain outlined boxes for things that change the page,
+   flat rows with dividers, no gradients or shadows. Switched on by
+   <html data-look="plain"> (look.js; default). Works in light and dark. */
+
+html[data-look="plain"] {
+    --bg: #fff; --fg: #111; --header-bg: #eee; --border: #d5d5d5;
+    --link: #0645ad; --muted: #5c5c5c; --highlight-bg: #fff6c2;
+    --badge-bg: #e4ecf7; --badge-fg: #0a2f66; --error: #a40000;
+}
+@media (prefers-color-scheme: dark) {
+    html[data-look="plain"]:not([data-theme="light"]) {
+        --bg: #16181c; --fg: #e8e8e8; --header-bg: #23262b; --border: #33363c;
+        --link: #8cc2ff; --muted: #a0a0a0; --highlight-bg: #3a3820;
+        --badge-bg: #1f2a38; --badge-fg: #9cc0e8; --error: #ff9a9a;
+    }
+}
+html[data-look="plain"][data-theme="dark"] {
+    --bg: #16181c; --fg: #e8e8e8; --header-bg: #23262b; --border: #33363c;
+    --link: #8cc2ff; --muted: #a0a0a0; --highlight-bg: #3a3820;
+    --badge-bg: #1f2a38; --badge-fg: #9cc0e8; --error: #ff9a9a;
+}
+
+html[data-look="plain"] body { font-family: Arial, Helvetica, sans-serif; text-align: left; margin: 0; padding: 0 0 24px; }
+html[data-look="plain"] .wrap { padding-left: 14px; padding-right: 14px; }
+html[data-look="plain"] h1 { text-align: left; font-size: 22px; margin: 10px 14px 6px; letter-spacing: 0; }
+html[data-look="plain"] .wrap h1 { margin-left: 0; margin-right: 0; }
+html[data-look="plain"] #pageHeader .ph-for,
+html[data-look="plain"] #pageHeader a { display: none; }
+html[data-look="plain"] .tagline, html[data-look="plain"] .subline { text-align: left; }
+html[data-look="plain"] header.page { text-align: left; }
+
+/* ---------- top bar: links, Back at left, Settings at right ---------- */
+html[data-look="plain"] .top-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px;
+    margin: 0; padding: 4px 14px; border-bottom: 1px solid var(--border);
+}
+html[data-look="plain"] .top-bar > a.top-back, html[data-look="plain"] .top-bar > #backToDate { margin-right: 0; }
+html[data-look="plain"] .top-bar #themeToggle { display: none; }
+html[data-look="plain"] .top-bar #linkSettingsBtn { margin-left: auto !important; }
+
+/* ---------- links (things that go somewhere) ---------- */
+html[data-look="plain"] :is(.samples-filter-toggle, a.top-back, .back-link, #linkSettingsBtn, .period-picker a, .bucket-nav a, nav.page a) {
+    background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    color: var(--link) !important; text-decoration: underline; font: inherit !important; font-size: 16px !important;
+    padding: 0 !important; margin: 0 !important; width: auto !important; height: auto !important;
+    min-height: 44px; display: inline-flex; align-items: center; cursor: pointer;
+}
+html[data-look="plain"] #linkSettingsBtn svg { display: none; }
+html[data-look="plain"] #linkSettingsBtn::after { content: "Settings"; }
+html[data-look="plain"] :is(.period-picker a, .bucket-nav a)[aria-current="page"],
+html[data-look="plain"] :is(.period-picker a, .bucket-nav a)[aria-current="true"] {
+    color: var(--fg) !important; text-decoration: none; font-weight: 700 !important;
+}
+html[data-look="plain"] .period-picker, html[data-look="plain"] .bucket-nav, html[data-look="plain"] nav.page { gap: 0 16px; }
+
+/* ---------- controls (things that change the page) ----------
+   Selects and the date picker look like underlined links with a caret, so the
+   whole header reads as plain text; tap targets stay 44px tall. */
+html[data-look="plain"] form { justify-content: flex-start; padding: 0 14px; margin: 0; gap: 0 18px; }
+html[data-look="plain"] :is(select, #dateButton) {
+    -webkit-appearance: none; appearance: none; font-family: inherit; font-size: 17px;
+    background: none; color: var(--link); border: 0; border-radius: 0; box-shadow: none;
+    text-decoration: underline; padding: 0; margin: 0; min-height: 44px; width: auto; flex: none; cursor: pointer;
+}
+html[data-look="plain"] .date-picker { margin: 0; display: inline-block; }
+html[data-look="plain"] #dateButton { width: auto; }
+html[data-look="plain"] #sortWrap { text-align: left; padding: 0 14px 6px; border-bottom: 1px solid var(--border); margin: 0; }
+html[data-look="plain"] input[type="date"], html[data-look="plain"] button:not(.entry-toggle, .artist-more-btn, .relations-chip, .ep-play, #dateButton, #linkSettingsBtn, #themeToggle) {
+    font-family: inherit; font-size: 16px; padding: 9px 12px; margin: 0; min-height: 44px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--muted); border-radius: 4px; box-shadow: none;
+}
+html[data-look="plain"] #datePanel { border-radius: 4px; box-shadow: none; border: 1px solid var(--muted); background: var(--bg); }
+
+/* ---------- show / date bars ---------- */
+html[data-look="plain"] :is(.hour-header, .date-header, table.tracks tr.group-header td) {
+    background: var(--header-bg); color: var(--fg); border: 0; border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border); text-align: left; font-size: 16px; font-weight: 700; padding: 9px 14px;
+}
+html[data-look="plain"] .date-header { background: var(--badge-bg); color: var(--badge-fg); }
+
+/* ---------- track rows: flat, divider lines ---------- */
+html[data-look="plain"] :is(#playlistTable, table.tracks) { max-width: 60em; margin-top: 0; }
+@media (min-width: 601px) {
+    html[data-look="plain"] tr.track-row > td { border-top: 0; border-bottom: 1px solid var(--border); }
+}
+html[data-look="plain"] .track-title { font-weight: 700; }
+html[data-look="plain"] .column-details a { color: var(--link); }
+html[data-look="plain"] .album-cover, html[data-look="plain"] .album-placeholder { border-radius: 2px; }
+
+/* ---------- chips become text links: Apple · YouTube · Spotify ---------- */
+html[data-look="plain"] .track-links, html[data-look="plain"] .track-links:is(tr.track-row .column-details > *, .entry-actions),
+html[data-look="plain"] .relations-panel .track-links.rel-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0; font-size: 16px; margin-top: 6px; margin-right: 12px;
+}
+html[data-look="plain"] .track-links .chip-group {
+    flex: 0 0 100%; margin: 4px 0 0; font-size: 12px; font-weight: 400; letter-spacing: .06em; color: var(--muted);
+}
+html[data-look="plain"] .track-links :is(a, button):not(.artist-more-btn.x) {
+    background: none; border: 0; border-radius: 0; box-shadow: none; text-shadow: none;
+    color: var(--link); text-decoration: underline; min-height: 40px; margin: 0; padding: 0 6px 0 0;
+    font: inherit; width: auto; justify-content: flex-start; flex: none; overflow: visible; cursor: pointer;
+}
+html[data-look="plain"] .track-links :is(a, button) + :is(a, button)::before { content: "\00b7"; margin-right: 6px; color: var(--fg); text-decoration: none; display: inline-block; font-weight: 700; }
+html[data-look="plain"] .track-links :is(a, button) svg, html[data-look="plain"] .track-links .chip-sub { display: none !important; }
+html[data-look="plain"] .track-links :is(a, button):has(.chip-short) .chip-label { display: none; }
+html[data-look="plain"] .track-links .chip-short { display: inline !important; }
+html[data-look="plain"] .track-links :is(a, button)[aria-expanded="true"] { background: var(--badge-bg); color: var(--badge-fg); }
+html[data-look="plain"] .track-links a.chip-unavailable { opacity: .55; text-decoration: none; }
+html[data-look="plain"] .relations-panel { border: 0; border-left: 3px solid var(--border); border-radius: 0; background: none; margin-right: 12px; }
+
+/* ---------- stats cards: flat ---------- */
+html[data-look="plain"] :is(section.stat-section, .tile, .board, .episode, .decade-panel, #summary) {
+    background: none; border: 1px solid var(--border); border-radius: 4px; box-shadow: none;
+}
+html[data-look="plain"] .bar-fill, html[data-look="plain"] .col-fill, html[data-look="plain"] .bars .bar i { background: var(--link); border-radius: 2px; box-shadow: none; }
+
+/* stats pages: left-aligned, flat sections divided by rules */
+html[data-look="plain"] :is(section.stat-section, .board) { border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 12px 0; }
+html[data-look="plain"] :is(.period-picker, .bucket-nav, nav.page, #summary, .track-controls) { justify-content: flex-start; text-align: left; }
+html[data-look="plain"] .wrap > :is(a.samples-filter-toggle, p, div) { text-align: left; }
+html[data-look="plain"] .wrap .samples-filter-toggle { display: inline-flex; }
+html[data-look="plain"] :is(#showSelect, #sortSelect, #dateButton) { width: auto !important; max-width: none !important; margin: 0 !important; }
+html[data-look="plain"] :is(#playlistTable, table.tracks) { margin-left: 0; margin-right: auto; }
+html[data-look="plain"] .track-links .chip-group { margin: 2px 0 0; line-height: 1.2; }
+html[data-look="plain"] .track-links :is(a, button) { min-height: 36px; }
+@media (min-width: 601px) { html[data-look="plain"] tr.track-row > td { padding-top: 8px; padding-bottom: 8px; } }
