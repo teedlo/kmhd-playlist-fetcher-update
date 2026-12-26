@@ -609,6 +609,7 @@
         }
         return `${raw.days.toLocaleString()} days of playlists: ${parts.join(', ')}.`
             + (missing.length ? ` Not included yet: ${missing.join(', ')}.` : '')
+            + (have.has(2020) || have.has(2021) ? ' KMHD logged far fewer plays a day from March 2020 to about early 2022, so those years look low.' : '')
             + ' Artists, tracks and albums are counted once across all years. Updated daily.';
     }
 
