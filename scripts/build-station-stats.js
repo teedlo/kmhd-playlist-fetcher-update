@@ -132,17 +132,31 @@ function computePeriodStats(period, days, known, seriesKey, extras) {
 function groupPeriods(days) {
     const groups = new Map();
     const add = (key, day) => { if (!groups.has(key)) groups.set(key, []); groups.get(key).push(day); };
-    days.forEach(day => { add(day.date.slice(0, 4), day); add(day.date.slice(0, 7), day); });
+    days.forEach(day => { add('all', day); add(day.date.slice(0, 4), day); add(day.date.slice(0, 7), day); });
     return groups;
 }
 
 function buildAll(days, known) {
     const out = [];
     groupPeriods(days).forEach((periodDays, period) => {
+        // 'all' = every day in plays/ (artists/tracks/albums counted once
+        // across all years), charted by year; a year by month; a month by day.
+        const isAll = period === 'all';
         const isYear = period.length === 4;
         const extras = {};
         const stats = computePeriodStats(period, periodDays, known,
-            isYear ? d => d.slice(0, 7) : d => d, extras);
+            isAll ? d => d.slice(0, 4) : isYear ? d => d.slice(0, 7) : d => d, extras);
+        if (isAll) {
+            // Which years are in, and how complete: [year, days, first, last].
+            const years = new Map();
+            periodDays.forEach(d => {
+                if (!d.plays.length) return;
+                const y = d.date.slice(0, 4);
+                const r = years.get(y) || [y, 0, d.date, d.date];
+                r[1]++; r[3] = d.date; years.set(y, r);
+            });
+            stats.years = Array.from(years.values());
+        }
         if (stats.total) out.push(Object.defineProperty(stats, 'decadeTracks', { value: extras.decadeTracks, enumerable: false }));
     });
     out.sort((x, y) => (x.period.length - y.period.length) || (x.period < y.period ? 1 : -1));

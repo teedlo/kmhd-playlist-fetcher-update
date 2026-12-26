@@ -293,6 +293,7 @@
         'August', 'September', 'October', 'November', 'December'];
 
     function periodName(period) {
+        if (period === 'all') return 'all time';
         return period.length === 4 ? period : `${MONTHS_LONG[Number(period.slice(5, 7)) - 1]} ${period.slice(0, 4)}`;
     }
 
@@ -434,8 +435,8 @@
             const yr = /^\d{4}$/.test(params.get('year') || '') ? params.get('year') : '';
             if (yr) { back.href += `&year=${yr}`; keep += `&year=${yr}`; }
             source = fetchJson(`show-stats/${yr ? `years/${yr}/` : ''}decades/${KmhdShows.showSlug(show.name)}.json`);
-        } else if (period && /^\d{4}(-\d{2})?$/.test(period)) {
-            label = `KMHD in ${periodName(period)}`;
+        } else if (period && /^(all|\d{4}(-\d{2})?)$/.test(period)) {
+            label = period === 'all' ? 'KMHD, all time' : `KMHD in ${periodName(period)}`;
             back.href = `station-stats.html?period=${period}`;
             keep = `period=${period}`;
             source = fetchJson(`station-stats/decades/${period}.json`);
@@ -463,7 +464,7 @@
             const [, distinct, list] = entry;
             document.getElementById('pageTitle').textContent = `${decade}s tracks`;
             document.title = `${decade}s tracks, ${label} \u2014 KMHD Playlist`;
-            document.getElementById('tagline').textContent = `Songs released in the ${decade}s that ${label === 'The Headnod Show' || showName ? label : 'KMHD'} played${period ? ` in ${periodName(period)}` : ''}.`;
+            document.getElementById('tagline').textContent = `Songs released in the ${decade}s that ${label === 'The Headnod Show' || showName ? label : 'KMHD'} played${period === 'all' ? ' across every year we have' : period ? ` in ${periodName(period)}` : ''}.`;
             document.getElementById('rangeLine').textContent = '';
             document.getElementById('listNote').textContent = distinct > list.length
                 ? `${distinct.toLocaleString()} tracks. Here are the ${list.length} played most. Tap one for links.`
