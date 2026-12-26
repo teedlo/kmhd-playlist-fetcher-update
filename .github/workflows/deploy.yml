@@ -72,6 +72,14 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.sha }}
 
+      # Content-hash the ?v= stamps on scripts/styles so a returning browser can
+      # never mix an old cached script with a new page (see the script's header).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stamp asset versions
+        run: node scripts/stamp-assets.js .
+
       - name: Install deploy key
         run: |
           install -m 700 -d ~/.ssh
