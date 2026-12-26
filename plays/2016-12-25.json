@@ -1,0 +1,31 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2016-12-25",
+  "plays": [
+    ["00:00","Leon Haywood","I Want'a Do Something Freaky to You","The Best of Leon Haywood",1996],
+    ["00:03","The Blackbyrds","Love Is Love","The Blackbyrds",1996],
+    ["00:08","The Isley Brothers","Listen to the Music","3+3",1973],
+    ["00:12","Lalo Schifrin","Main Title","Magnum Force (The Original Score)",2005],
+    ["00:14","Willie Hutch","Get Ready For the Get Down","The Very Best of Willie Hutch",2013],
+    ["00:18","Cal Tjader","Amazonas","Amazonas",1994],
+    ["00:22","Ramp","Daylight","Come Into Knowledge",2007],
+    ["00:26","Woody Herman","Freedom Jazz Dance","Giant Steps",1973],
+    ["00:30","Mandré","Solar Flight (Opus I)","Mandré",2014],
+    ["00:38","Demon Fuzz","Disillusioned","Afreaka!",null],
+    ["00:43","Phil Upchurch","As You Said","Upchurch",null],
+    ["00:45","Gary Bartz","Make Me Feel Better","The Shadow Do!",2016],
+    ["00:50","Blue Mitchell","Yeah Ya Right","Graffiti Blues",1991],
+    ["00:55","Bootsy Collins","I'd Rather Be With You","Stretchin' Out In Bootsy's Rubber Band",2007],
+    ["01:00","The Emotions","Blind Alley","So I Can Love You / Untouched (Remastered)",2006],
+    ["01:03","Joe Henderson","Soulution","Black Miracle",null],
+    ["01:10","The Politicians","Psycha-Soula-Funkadelic","Featuring McKinley Jackson",null],
+    ["01:14","Both Worlds","Don'tcha Hide It","Don'tcha Hide It",null],
+    ["01:17","William S. Fischer","Gurea Da","Akelarre",null],
+    ["01:20","The Pointer Sisters","How Long (Betcha' Got a Chick on the Side)","The Pointer Sisters: Yes We Can Can - The Best of the Blue Thumb Recordings",1997],
+    ["01:27","Hugh Masekela","Ashiko","The Boy's Doin' It",1998],
+    ["01:36","J.J. Johnson","Willie Chase","Willie Dynamite (Music From the Original Motion Picture Soundtrack)",2015],
+    ["01:40","Curtis Mayfield","Mother's Son","Got to Find a Way",2005],
+    ["01:46","Bill Summers & Summers Heat","Come Into My Life","Feel The Heat",null],
+    ["01:50","Idris Muhammad","Loran's Dance","Power of Soul",2002]
+  ]
+}
