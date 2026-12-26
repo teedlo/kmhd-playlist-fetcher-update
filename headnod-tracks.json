@@ -135037,6 +135037,424 @@
       "a": "Music221/v4/c9/36/c3/c936c33a-3e0f-c298-366c-a81d711faf83/26UM1IM13097.rgb.jpg",
       "h": 1,
       "g": "Jazz"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Merry Christmas Baby",
+      "artist": "Houston Person",
+      "album": "Christmas with Houston Person",
+      "start": {
+        "utc": "2026-12-26T02:00:23Z",
+        "local": "2026-12-25T18:00:23-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1487550045,
+      "c": 1487549700,
+      "r": 178834,
+      "a": "Music124/v4/69/c2/5f/69c25f60-b3ea-e75a-7e37-04a7a34772ed/06UMGIM58619.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1987
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Blue Vibes",
+      "artist": "Johnny Lytle",
+      "album": "Blue Vibes",
+      "start": {
+        "utc": "2026-12-26T02:09:36Z",
+        "local": "2026-12-25T18:09:36-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Walkin' By the River",
+      "artist": "Lou Donaldson",
+      "album": "Light-Foot",
+      "start": {
+        "utc": "2026-12-26T02:15:11Z",
+        "local": "2026-12-25T18:15:11-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1442912764,
+      "c": 1442912741,
+      "r": 394680,
+      "a": "Music118/v4/4c/3c/2e/4c3c2e19-774f-cf60-5b65-8e5b952bdae3/00602537957828.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1959
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Little Drummer Boy",
+      "artist": "Duke Pearson",
+      "album": "Merry Old Soul",
+      "start": {
+        "utc": "2026-12-26T02:20:47Z",
+        "local": "2026-12-25T18:20:47-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1443873028,
+      "c": 1443872276,
+      "r": 5652847,
+      "a": "Music128/v4/c8/dd/bf/c8ddbf20-0f95-c6e8-5750-56033befa5d5/00602547864772.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1969
+    },
+    {
+      "date": "2026-12-25",
+      "title": "\"Baby, It's Cold Outside\"",
+      "artist": "Jimmy Smith & Wes Montgomery",
+      "album": "The Dynamic Duo",
+      "start": {
+        "utc": "2026-12-26T02:26:22Z",
+        "local": "2026-12-25T18:26:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1443160707,
+      "c": 1443159755,
+      "r": 119650,
+      "a": "Music112/v4/f3/69/e2/f369e21f-a74a-1ec4-0534-3f6db2f1446d/06UMGIM10751.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1964
+    },
+    {
+      "date": "2026-12-25",
+      "title": "We Kiss In A Shadow",
+      "artist": "Sonny Rollins",
+      "album": "East Broadway Run Down",
+      "start": {
+        "utc": "2026-12-26T02:32:17Z",
+        "local": "2026-12-25T18:32:17-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1458070196,
+      "c": 1458070067,
+      "r": 37020,
+      "a": "Music113/v4/50/26/d8/5026d800-d959-e3ac-1164-db3eeeccb251/00602577650116.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1966
+    },
+    {
+      "date": "2026-12-25",
+      "title": "We Three Kings",
+      "artist": "Jimmy Ponder",
+      "album": "Guitar Christmas",
+      "start": {
+        "utc": "2026-12-26T02:37:54Z",
+        "local": "2026-12-25T18:37:54-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1438365950,
+      "c": 1438365519,
+      "r": 3075659,
+      "a": "Music128/v4/de/91/51/de915108-a005-074e-4812-c93a7b0d4bf4/632375703424_cover.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1998
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Old Folks",
+      "artist": "Grant Green",
+      "album": "Grantstand",
+      "start": {
+        "utc": "2026-12-26T02:44:15Z",
+        "local": "2026-12-25T18:44:15-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 715589039,
+      "c": 715588981,
+      "r": 44688,
+      "a": "Music/v4/89/d5/95/89d595fa-3d5f-7166-a017-f22724c928bf/00724358091359.jpg",
+      "h": 1,
+      "g": "Hard Bop",
+      "y": 1961
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Maimoun",
+      "artist": "Clifford Jordan",
+      "album": "Glass Bead Games",
+      "start": {
+        "utc": "2026-12-26T02:48:22Z",
+        "local": "2026-12-25T18:48:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1850071173,
+      "c": 1850070885,
+      "r": 2740524,
+      "a": "Music221/v4/19/b3/86/19b386e1-550c-0ec4-868b-542cd02bc382/118212.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2006
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Christmas Time is Here",
+      "artist": "Vince Guaraldi Trio",
+      "album": "Charlie Brown's Holiday Hits",
+      "start": {
+        "utc": "2026-12-26T02:53:54Z",
+        "local": "2026-12-25T18:53:54-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1440949308,
+      "c": 1440948781,
+      "r": 2084011,
+      "a": "Music211/v4/e8/83/ea/e883eade-52e2-fa74-fd1e-a69c114ef9ae/12CMGIM34347.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1965
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Santa Clause Is Coming To Town",
+      "artist": "Bobby Timmons",
+      "album": "Holiday Soul",
+      "start": {
+        "utc": "2026-12-26T03:00:00Z",
+        "local": "2026-12-25T19:00:00-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1443227082,
+      "c": 1443227005,
+      "r": 223546,
+      "a": "Music124/v4/36/df/77/36df7783-5a6d-e73e-57fb-287c7c0ebe84/00888072373853.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1964
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Soul Christmas (instrumental)",
+      "artist": "Count Sidney & his Dukes",
+      "album": "Santa's Funk & Soul Christmas Party 1",
+      "start": {
+        "utc": "2026-12-26T03:06:22Z",
+        "local": "2026-12-25T19:06:22-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 472967766,
+      "c": 472967621,
+      "r": 472967763,
+      "a": "Music123/v4/ed/80/3d/ed803dfa-4d10-7c80-8fe9-72165d4891c8/5050580561731.png",
+      "h": 1,
+      "g": "Jazz",
+      "y": 2011
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Diner au Motel",
+      "artist": "Miles Davis",
+      "album": "Ascenseur Pour L'Ehafaud",
+      "start": {
+        "utc": "2026-12-26T03:08:36Z",
+        "local": "2026-12-25T19:08:36-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1389717280,
+      "c": 1389716930,
+      "r": 44984,
+      "a": "Music124/v4/ba/73/b6/ba73b6d3-4c91-f42a-3c1d-b5f80dc0b1d1/00600753836583.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1958
+    },
+    {
+      "date": "2026-12-25",
+      "title": "God Rest Ye Jazzy Gents",
+      "artist": "Amerigo Gazaway",
+      "album": "A Christmas Album",
+      "start": {
+        "utc": "2026-12-26T03:12:29Z",
+        "local": "2026-12-25T19:12:29-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1447169371,
+      "c": 1447169366,
+      "r": 453248319,
+      "a": "Music124/v4/0c/72/f2/0c72f2da-e810-03af-9c9c-e8783f38282a/artwork.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 2018
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Have Yourself A Merry Little Christmas",
+      "artist": "Kenny Burrell",
+      "album": "Have Yourself a Soulful Little Christmas",
+      "start": {
+        "utc": "2026-12-26T03:14:49Z",
+        "local": "2026-12-25T19:14:49-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1444137769,
+      "c": 1444137392,
+      "r": 119995,
+      "a": "Music122/v4/e9/0b/f5/e90bf5f2-a921-7b3c-5608-503d42c17f12/06UMGIM16928.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1966
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Nabu Corfa",
+      "artist": "Dorothy Ashby",
+      "album": "The Fantastic Jazz Harp of Dorothy Ashby",
+      "start": {
+        "utc": "2026-12-26T03:18:08Z",
+        "local": "2026-12-25T19:18:08-08:00",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Sweet Little Baby Boy",
+      "artist": "James Brown",
+      "album": "James Brown Sings Christmas Songs",
+      "start": {
+        "utc": "2026-12-26T03:22:04Z",
+        "local": "2026-12-25T19:22:04-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1442942988,
+      "c": 1442942755,
+      "r": 117118,
+      "a": "Music126/v4/02/e1/63/02e1635c-77c7-ec46-03cc-2d2f54e04fad/06UMGIM03514.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1966
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Song For My Father",
+      "artist": "Horace Silver",
+      "album": "Song For My Father",
+      "start": {
+        "utc": "2026-12-26T03:27:13Z",
+        "local": "2026-12-25T19:27:13-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 724730735,
+      "c": 724730628,
+      "r": 27820,
+      "a": "Music211/v4/da/02/ef/da02efc8-3c88-d885-c360-81e0ea0bb6bc/13ULAIM49175.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1964
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Bells of Christmas (Greensleeves)",
+      "artist": "Frank Sinatra",
+      "album": "The Sinatra Christmas Album",
+      "start": {
+        "utc": "2026-12-26T03:34:27Z",
+        "local": "2026-12-25T19:34:27-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1440880633,
+      "c": 1440880106,
+      "r": 171366,
+      "a": "Music122/v4/b4/0f/e0/b40fe0d6-c3c1-682e-e86a-ad65f6d9f071/17UM1IM07246.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 2004
+    },
+    {
+      "date": "2026-12-25",
+      "title": "More Than You Know",
+      "artist": "Coleman Hawkins",
+      "album": "The Hawk Relaxes",
+      "start": {
+        "utc": "2026-12-26T03:38:04Z",
+        "local": "2026-12-25T19:38:04-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1443002059,
+      "c": 1443001557,
+      "r": 52475,
+      "a": "Music128/v4/ae/52/22/ae5222f1-d89c-9137-1bce-aa06c336b79d/00888072349247.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1961
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Tonight",
+      "artist": "Oscar Peterson Trio",
+      "album": "West Side Story",
+      "start": {
+        "utc": "2026-12-26T03:42:11Z",
+        "local": "2026-12-25T19:42:11-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1442942001,
+      "c": 1442941608,
+      "r": 117272,
+      "a": "Music128/v4/0d/4e/b8/0d4eb8a0-7e28-65a5-7949-ae15fac179a4/00602547473578.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1962
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Late Date",
+      "artist": "Ben Webster",
+      "album": "Soulville",
+      "start": {
+        "utc": "2026-12-26T03:46:42Z",
+        "local": "2026-12-25T19:46:42-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1448387618,
+      "c": 1448387601,
+      "r": 162237593,
+      "a": "Music125/v4/dc/6e/b8/dc6eb830-4a12-0d21-1f83-93055b95b995/00602577174865.rgb.jpg",
+      "h": 1,
+      "g": "Jazz",
+      "y": 1957
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Everyday Will Be Like A Holiday",
+      "artist": "Parlor Greens",
+      "album": "single",
+      "start": {
+        "utc": "2026-12-26T03:54:09Z",
+        "local": "2026-12-25T19:54:09-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1837202565,
+      "c": 1837202559,
+      "r": 1732334721,
+      "a": "Music211/v4/4f/75/b8/4f75b876-90ac-79d0-2b9c-172df2f954c3/58269.jpg",
+      "h": 1,
+      "g": "R&B/Soul",
+      "y": 2025
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Ring Those Christmas Bells",
+      "artist": "Peggy Lee",
+      "album": "Yule B' Swingin'",
+      "start": {
+        "utc": "2026-12-26T03:57:40Z",
+        "local": "2026-12-25T19:57:40-08:00",
+        "timezone": "America/Los_Angeles"
+      },
+      "t": 1444096585,
+      "c": 1444095654,
+      "r": 68857,
+      "a": "Music122/v4/e5/0f/71/e50f718b-51bd-932b-1de5-9d9e75490906/16UMGIM72756.rgb.jpg",
+      "h": 1,
+      "g": "Holiday",
+      "y": 1956
     }
   ]
 }
