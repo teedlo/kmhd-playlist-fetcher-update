@@ -248,7 +248,7 @@
         <p class="tagline" id="tagline">What KMHD played, station-wide, by year and by month.</p>
         <p class="subline" id="rangeLine">Loading&hellip;</p>
         <nav class="page">
-            <a class="back-link" href="samples.html">Sample discovery</a>
+            <a class="back-link" href="samples.html">Samples</a>
         </nav>
     </header>
 
@@ -325,6 +325,7 @@
         'August', 'September', 'October', 'November', 'December'];
 
     function periodName(period) {
+        if (period === 'all') return 'All time';
         return period.length === 4 ? period : `${MONTHS_LONG[Number(period.slice(5, 7)) - 1]} ${period.slice(0, 4)}`;
     }
 
@@ -332,7 +333,7 @@
     const SHOW_MORE_STEP = 20;
     // Busts browser copies cached under the host's old 2-day JSON default
     // (before .htaccess gave JSON an hour). Bump if the stats format changes.
-    const STATS_V = '20261214h';
+    const STATS_V = '20261226a';
 
     function friendlyDate(isoDate) {
         const d = new Date(isoDate + 'T00:00:00');
@@ -554,6 +555,13 @@
         nav.innerHTML = '';
         const years = periods.filter(p => p[0].length === 4);
         const year = current.slice(0, 4);
+        if (periods.some(p => p[0] === 'all')) {
+            const a = document.createElement('a');
+            a.href = '?period=all';
+            a.textContent = 'All time';
+            if (current === 'all') a.setAttribute('aria-current', 'page');
+            nav.appendChild(a);
+        }
         years.forEach(([p]) => {
             const a = document.createElement('a');
             a.href = `?period=${p}`;
@@ -561,6 +569,7 @@
             if (p === year) a.setAttribute('aria-current', current === p ? 'page' : 'true');
             nav.appendChild(a);
         });
+        if (current === 'all') return;
         const months = periods.filter(p => p[0].length === 7 && p[0].startsWith(year)).sort((a, b) => (a[0] < b[0] ? -1 : 1));
         if (!months.length) return;
         const sel = document.createElement('select');
@@ -578,6 +587,29 @@
         sel.value = current;
         sel.addEventListener('change', () => { location.search = `?period=${sel.value}`; });
         nav.appendChild(sel);
+    }
+
+    // "1,104 days of playlists: 2015 (365 days), 2024 (from December 14), ...
+    // Missing: 2016 to 2023." Artists, tracks and albums count once overall.
+    function allTimeLine(raw) {
+        const parts = raw.years.map(([y, days, first, last]) => {
+            const fullYear = first.endsWith('-01-01') && (last.endsWith('-12-31') || y === raw.lastDate.slice(0, 4));
+            if (fullYear) return `${y} (${days} days)`;
+            const from = first.endsWith('-01-01') ? '' : `from ${friendlyDate(first).replace(/, \d{4}$/, '')}`;
+            return `${y} (${days} days${from ? ', ' + from : ''})`;
+        });
+        const have = new Set(raw.years.map(r => Number(r[0])));
+        const missing = [];
+        const ys = Array.from(have).sort();
+        for (let y = ys[0]; y <= ys[ys.length - 1]; y++) {
+            if (have.has(y)) continue;
+            const start = y;
+            while (y + 1 <= ys[ys.length - 1] && !have.has(y + 1)) y++;
+            missing.push(start === y ? String(start) : `${start} to ${y}`);
+        }
+        return `${raw.days.toLocaleString()} days of playlists: ${parts.join(', ')}.`
+            + (missing.length ? ` Not included yet: ${missing.join(', ')}.` : '')
+            + ' Artists, tracks and albums are counted once across all years. Updated daily.';
     }
 
     function renderTiles(raw) {
@@ -609,10 +641,13 @@
     // month (each links to that day's playlist). Every bucket of the
     // period gets a column, so a missing day shows as a gap.
     function renderSeries(raw) {
+        const isAll = raw.period === 'all';
         const isYear = raw.period.length === 4;
         const counts = new Map(raw.series || []);
         let keys;
-        if (isYear) {
+        if (isAll) {
+            keys = (raw.series || []).map(e => e[0]);   // only years we have
+        } else if (isYear) {
             keys = MONTHS.map((_, i) => `${raw.period}-${String(i + 1).padStart(2, '0')}`);
         } else {
             const [y, m] = raw.period.split('-').map(Number);
@@ -624,13 +659,13 @@
         const labels = document.getElementById('seriesLabels');
         cols.innerHTML = '';
         labels.innerHTML = '';
-        cols.classList.toggle('dense', !isYear);
+        cols.classList.toggle('dense', !isYear && !isAll);
         keys.forEach(k => {
             const n = counts.get(k) || 0;
-            const name = isYear ? MONTHS_LONG[Number(k.slice(5, 7)) - 1] : friendlyDate(k);
+            const name = isAll ? k : isYear ? MONTHS_LONG[Number(k.slice(5, 7)) - 1] : friendlyDate(k);
             const col = document.createElement(n ? 'a' : 'div');
             col.className = 'col';
-            if (n) col.href = isYear ? `?period=${k}` : `./?date=${k}`;
+            if (n) col.href = (isAll || isYear) ? `?period=${k}` : `./?date=${k}`;
             col.title = n ? `${name}: ${n.toLocaleString()} plays` : `${name}: no data`;
             col.setAttribute('aria-label', col.title);
             if (n) {
@@ -646,12 +681,14 @@
             cols.appendChild(col);
             const lab = document.createElement('span');
             const day = Number(k.slice(8, 10));
-            lab.textContent = isYear ? MONTHS[Number(k.slice(5, 7)) - 1]
+            lab.textContent = isAll ? k : isYear ? MONTHS[Number(k.slice(5, 7)) - 1]
                 : (day === 1 || day % 5 === 0 ? String(day) : '');
             labels.appendChild(lab);
         });
-        document.getElementById('seriesTitle').textContent = isYear ? 'Plays by month' : 'Plays by day';
-        document.getElementById('seriesNote').textContent = isYear
+        document.getElementById('seriesTitle').textContent = isAll ? 'Plays by year' : isYear ? 'Plays by month' : 'Plays by day';
+        document.getElementById('seriesNote').textContent = isAll
+            ? 'Tap a year for its own stats. Only years we have playlists for are shown; a partial year runs shorter.'
+            : isYear
             ? 'Tap a month for its own stats. Months with fewer days, or missing playlist data, run shorter.'
             : 'Tap a day to open that day\u2019s playlist. A gap means KMHD\u2019s playlist for that day is missing.';
     }
@@ -674,8 +711,9 @@
                 const current = periods.some(p => p[0] === asked) ? asked : periods.find(p => p[0].length === 4)[0];
                 renderPicker(periods, current);
                 const name = periodName(current);
-                document.getElementById('pageTitle').textContent = `KMHD in ${name}`;
-                document.title = `KMHD in ${name} — KMHD Playlist`;
+                const heading = current === 'all' ? 'KMHD, all time' : `KMHD in ${name}`;
+                document.getElementById('pageTitle').textContent = heading;
+                document.title = `${heading} — KMHD Playlist`;
                 return Promise.all([
                     fetch(`station-stats/${current}.json?v=${STATS_V}`).then(r => {
                         if (!r.ok) throw new Error(`stats responded ${r.status}`);
@@ -690,8 +728,9 @@
                     showError('No plays logged for this period yet.');
                     return;
                 }
-                document.getElementById('rangeLine').textContent =
-                    `${raw.days.toLocaleString()} days of playlists, ${friendlyDate(raw.firstDate)} through ${friendlyDate(raw.lastDate)}. Updated daily.`;
+                document.getElementById('rangeLine').textContent = raw.period === 'all' && raw.years
+                    ? allTimeLine(raw)
+                    : `${raw.days.toLocaleString()} days of playlists, ${friendlyDate(raw.firstDate)} through ${friendlyDate(raw.lastDate)}. Updated daily.`;
                 document.getElementById('statsWrap').hidden = false;
                 renderTiles(raw);
                 renderSeries(raw);
