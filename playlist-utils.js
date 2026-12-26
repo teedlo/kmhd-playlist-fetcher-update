@@ -1067,19 +1067,29 @@
         sel.addEventListener('change', () => { prefs.player = sel.value; save(); });
         lab.appendChild(span); lab.appendChild(sel); sheet.appendChild(lab);
         addSwitch(sheet, 'Names follow my player', prefs.follow, on => { prefs.follow = on; save(); });
-        const lh = doc.createElement('h3'); lh.textContent = 'Look'; sheet.appendChild(lh);
-        const llab = doc.createElement('label'); llab.className = 'opt';
-        const lspan = doc.createElement('span'); lspan.textContent = 'Site design';
-        const lsel = doc.createElement('select');
-        for (const [v, t] of [['aqua', 'Aqua'], ['classic', 'Classic']]) {
-            const o = doc.createElement('option'); o.value = v; o.textContent = t; lsel.appendChild(o);
-        }
-        lsel.value = doc.documentElement.getAttribute('data-look') === 'classic' ? 'classic' : 'aqua';
-        lsel.addEventListener('change', () => {
-            doc.documentElement.setAttribute('data-look', lsel.value);
-            try { localStorage.setItem('look', lsel.value); } catch (e) {}
+        const addPicker = (heading, label, options, current, onPick) => {
+            const h3 = doc.createElement('h3'); h3.textContent = heading; sheet.appendChild(h3);
+            const lb = doc.createElement('label'); lb.className = 'opt';
+            const sp = doc.createElement('span'); sp.textContent = label;
+            const sl = doc.createElement('select');
+            for (const [v, t] of options) {
+                const o = doc.createElement('option'); o.value = v; o.textContent = t; sl.appendChild(o);
+            }
+            sl.value = current;
+            sl.addEventListener('change', () => onPick(sl.value));
+            lb.appendChild(sp); lb.appendChild(sl); sheet.appendChild(lb);
+        };
+        const root = doc.documentElement;
+        const savedTheme = (() => { try { const t = localStorage.getItem('theme'); return t === 'dark' || t === 'light' ? t : 'auto'; } catch (e) { return 'auto'; } })();
+        addPicker('Colors', 'Light or dark', [['auto', 'Auto (follow my phone)'], ['light', 'Light'], ['dark', 'Dark']], savedTheme, v => {
+            try { if (v === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', v); } catch (e) {}
+            if (v === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v);
         });
-        llab.appendChild(lspan); llab.appendChild(lsel); sheet.appendChild(llab);
+        const curLook = root.getAttribute('data-look');
+        addPicker('Look', 'Site design', [['plain', 'Plain'], ['aqua', 'Aqua'], ['classic', 'Classic']], curLook === 'aqua' || curLook === 'classic' ? curLook : 'plain', v => {
+            root.setAttribute('data-look', v);
+            try { localStorage.setItem('look', v); } catch (e) {}
+        });
         const done = doc.createElement('button'); done.type = 'button'; done.className = 'done'; done.textContent = 'Done';
         const close = () => {
             back.remove();
