@@ -298,15 +298,15 @@
             table.tracks td { padding: 10px 4px; }
         }
     </style>
-    <link rel="stylesheet" href="track-rows.css?v=20261226a">
+    <link rel="stylesheet" href="track-rows.css?v=20261226b">
     <!-- Umami Cloud analytics. The free plan allows one website, so this
          reuses the teedlo.com website's id; filter by hostname
          playlist.teedlo.com in Umami to see just this site. data-domains
          keeps local copies and the old /kmhd/ path out of the stats. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="400bbf90-f5a1-455c-bb64-2a2d92e345de" data-domains="playlist.teedlo.com"></script>
-    <script src="look.js?v=20261226a"></script>
+    <script src="look.js?v=20261226b"></script>
     <link rel="stylesheet" href="theme-plain.css?v=20261226">
-    <link rel="stylesheet" href="theme-aqua.css?v=20261226a">
+    <link rel="stylesheet" href="theme-aqua.css?v=20261226b">
 </head>
 <body>
     <!-- Top-right corner, above the heading. -->
@@ -856,7 +856,7 @@
         albumCoverContainer.className = 'album-cover-container';
         if (PlaylistUtils.safeImageUrl(item.artworkUrl)) {
             const img = document.createElement('img');
-            img.src = PlaylistUtils.safeImageUrl(item.artworkUrl);
+            img.src = PlaylistUtils.artSrc(PlaylistUtils.safeImageUrl(item.artworkUrl));
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             albumCoverContainer.appendChild(img);
@@ -1159,7 +1159,7 @@
         if (PlaylistUtils.safeImageUrl(info.artworkUrl100)) {
             coverContainer.innerHTML = '';
             const img = document.createElement('img');
-            img.src = PlaylistUtils.safeImageUrl(info.artworkUrl100);
+            img.src = PlaylistUtils.artSrc(PlaylistUtils.safeImageUrl(info.artworkUrl100));
             img.alt = 'Album Cover';
             img.className = 'album-cover';
             coverContainer.appendChild(img);

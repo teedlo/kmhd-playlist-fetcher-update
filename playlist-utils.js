@@ -332,6 +332,15 @@
     // enforced by the browser via the Content-Security-Policy img-src in
     // .htaccess; keep the two in sync.
     const IMAGE_HOSTS = ['mzstatic.com', 'mixcloud.com', 'kmhd.org', 'opb.org'];
+    // Plain look shows covers at 120px, so ask Apple's image CDN for a sharper
+    // size (same path, 300x300 instead of 100x100). Other looks keep 100.
+    function artSrc(url, doc) {
+        const d = doc || (typeof document !== 'undefined' ? document : null);
+        const look = d && d.documentElement && d.documentElement.getAttribute('data-look');
+        if (look === 'plain' && typeof url === 'string') return url.replace(/\/100x100bb\.jpg$/, '/300x300bb.jpg');
+        return url;
+    }
+
     function safeImageUrl(url) {
         if (typeof url !== 'string' || url.length > 2048) return null;
         let u;
@@ -1146,7 +1155,7 @@
         cameFromThisSite,
         trackStartDate, trackDate, mapItemFields, enrichKey, cacheKey, normalizeArtistKey, trackYear, searchLinks,
         isStationLegalId, compactEntry, expandEntry, minutesOfDay, trackInSlot, pastWeekdayDates, toIsoDate,
-        HEADNOD_KNOWN_START, safeImageUrl, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks, organizeChips, getLinkPrefs, setLinkPrefs, normalizePrefs, playerUrl, expandXlinks, applyExactLinks, openLinkSettings, addLinkSettingsButton, CHIP_GROUPS, CHIP_NAMES, PLAYERS,
+        HEADNOD_KNOWN_START, safeImageUrl, artSrc, IMAGE_HOSTS, safeAppleLink, safeEnrichEntry, trackLinkChips, renderTrackLinks, organizeChips, getLinkPrefs, setLinkPrefs, normalizePrefs, playerUrl, expandXlinks, applyExactLinks, openLinkSettings, addLinkSettingsButton, CHIP_GROUPS, CHIP_NAMES, PLAYERS,
         relationsShard, relationsChip, attachRelations, loadRelationsIndex,
         statsEntryLinks, renderStatsActions, makeStatsEntryToggle, appleSlug, trackUrlFor
     };
