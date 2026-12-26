@@ -1,0 +1,27 @@
+name: Check raw KMHD days
+
+# Compares KMHD's raw playlist response with the saved plays/ file for the
+# given dates (space separated), to tell thin source data from a script bug.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: 'Dates, e.g. "2020-06-10 2021-11-10"'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          DATES: ${{ inputs.dates }}
+        run: node scripts/check-raw-day.js $DATES
