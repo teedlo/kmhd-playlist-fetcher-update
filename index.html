@@ -146,8 +146,15 @@
             text-align: center;
             font-size: 1.1em;
             padding: 10px 8px;
+            /* Pinned to the top while its day scrolls; the next day's bar
+               slides up over it (later bars paint on top). */
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            box-shadow: 0 1px 0 var(--border);
         }
-        #showSelect, #sortSelect {
+        #showSelect, #sortSelect, #showDateSelect {
             font-size: 1.1em;
             padding: 10px;
             margin: 5px;
@@ -409,6 +416,8 @@
             <option value="year">Sort: Year Released</option>
         </select>
         <!-- The Headnod Show only: its episode page, with the Mixcloud audio. -->
+        <!-- Show view only: every date this show has aired. -->
+        <select id="showDateSelect" aria-label="Jump to a date" style="display: none"></select>
         <a class="samples-filter-toggle" id="kmhdShowLink" href="https://www.kmhd.org/schedule/" target="_blank" rel="noopener" style="display: none">On KMHD &#8599;</a>
         <a class="samples-filter-toggle" id="kmhdHostLink" href="#" target="_blank" rel="noopener" style="display: none">Host page &#8599;</a>
         <a class="samples-filter-toggle" id="headnodAudioLink" href="headnod.html" style="display: none" title="The Headnod Show: every episode with audio">★ Headnod audio</a>
@@ -1549,10 +1558,52 @@
             statsLink.textContent = `${show.name.replace(/^The\s+/i, '')} Stats`;
             statsLink.style.display = '';
             setKmhdShowLink(show.name);
+            buildShowDateSelect(show);
             document.getElementById('headnodAudioLink').style.display = show.name === 'The Headnod Show' ? '' : 'none';
             document.getElementById('stationStatsLink').style.display = 'none';
 
             loadMoreShowHistory();
+        }
+
+        // "Jump to date": every date the show has aired (slots, back to the
+        // archive's start or the slot's `since`), newest first, by year.
+        // A date already on the page scrolls into view; an older one opens
+        // that single episode (?date=&ep=).
+        function buildShowDateSelect(show) {
+            const sel = document.getElementById('showDateSelect');
+            const ARCHIVE_START = '2013-12-09';
+            const todayIso = PlaylistUtils.toIsoDate(new Date());
+            const dates = new Set();
+            show.slots.forEach(slot => {
+                const from = slot.since && slot.since > ARCHIVE_START ? slot.since : ARCHIVE_START;
+                const d = new Date(todayIso + 'T12:00:00Z');
+                while (d.getUTCDay() !== slot.weekday) d.setUTCDate(d.getUTCDate() - 1);
+                for (; ; d.setUTCDate(d.getUTCDate() - 7)) {
+                    const iso = d.toISOString().slice(0, 10);
+                    if (iso < from) break;
+                    dates.add(iso);
+                }
+            });
+            const sorted = Array.from(dates).sort().reverse();
+            let html = '<option value="">Jump to date ▾</option>', year = '';
+            sorted.forEach(iso => {
+                if (iso.slice(0, 4) !== year) {
+                    if (year) html += '</optgroup>';
+                    year = iso.slice(0, 4);
+                    html += `<optgroup label="${year}">`;
+                }
+                html += `<option value="${iso}">${shortDate(iso)}</option>`;
+            });
+            if (year) html += '</optgroup>';
+            sel.innerHTML = html;
+            sel.style.display = sorted.length ? '' : 'none';
+        }
+
+        function jumpToShowDate(iso) {
+            if (!iso || !currentShow) return;
+            const h = document.querySelector(`.date-header[data-date="${iso}"]`);
+            if (h) h.scrollIntoView({ block: 'start' });
+            else location.href = episodeHref(iso, currentShow.name);
         }
 
         function backToDateView() {
@@ -1565,6 +1616,7 @@
             document.getElementById('showSelect').value = '';
             document.getElementById('sampleDiscoveryLink').href = 'samples.html';
             document.getElementById('showStatsLink').style.display = 'none';
+            document.getElementById('showDateSelect').style.display = 'none';
             document.getElementById('headnodAudioLink').style.display = 'none';
             document.getElementById('kmhdShowLink').style.display = 'none';
             document.getElementById('kmhdHostLink').style.display = 'none';
@@ -1754,6 +1806,10 @@
 
         function setupShowBrowsing() {
             populateShowSelect();
+            document.getElementById('showDateSelect').addEventListener('change', e => {
+                jumpToShowDate(e.target.value);
+                e.target.value = '';
+            });
             document.getElementById('showSelect').addEventListener('change', e => {
                 if (e.target.value && !showFetchInFlight) startShowHistory(e.target.value);
             });
