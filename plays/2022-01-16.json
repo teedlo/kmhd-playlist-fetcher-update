@@ -1,0 +1,31 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2022-01-16",
+  "plays": [
+    ["07:00","Johnny Hodges and His Orchestra","Gone With The Wind","Blues-a-Plenty",1954],
+    ["07:03","Thelonious Monk","Ruby, My Dear (feat. Coleman Hawkins)","The Complete 1957 Riverside Recordings",null],
+    ["07:09","Brother Jack McDuff","Misty","Organ-ized • An All-Star Tribute To The Hammond B3 Organ",null],
+    ["07:13","Billie Holiday","I'm a Fool to Want You","Lady In Satin",1958],
+    ["07:17","Gil Evans & Steve Lacy","Paris Blues","Paris Blues",1987],
+    ["07:23","Paul Bley","Angelica","Bob Mover Trio: The Night Bathers (feat. Paul Bley & John Abercrombie)",1986],
+    ["07:26","Paul Desmond","It Could Happen To You","Burke/Van Heusen",null],
+    ["07:34","Lee Morgan","Whisper Not","Volume 2: Sextet",2007],
+    ["07:42","Illinois Jacquet","Robbins' Nest","Jumpin' at Apollo",null],
+    ["07:45","Sarah Vaughan","East of the Sun (And West of the Moon)","The Divine Sarah Vaughan: The Columbia Years 1949-1953",1988],
+    ["07:48","Vi Redd, Marian McPartland, Mary Osborne, Dottie Dodgion, Lynn Milano","But Beautiful","Now's The Time!",null],
+    ["07:53","George Shearing","Love For Sale","The Complete Capitol Live Recordings of George Shearing",null],
+    ["08:00","Dexter Gordon","Body and Soul (feat. Teddy Wilson)","Happy Birthday",null],
+    ["08:05","Nat \"King\" Cole & George Shearing","I Got It Bad (And That Ain't Good)","Nat King Cole Sings/George Shearing Plays",1962],
+    ["08:09","Freddie Hubbard","Naturally","Sky Dive",1972],
+    ["08:15","Ezra Weiss Sextet","Before You Know It (Live)","Before You Know It (Live in Portland)",2014],
+    ["08:25","Les McCann","Send It On Down To Me","The Gospel Truth",1963],
+    ["08:29","King Curtis","Willow Weep For Me","The New Scene of King Curtis",null],
+    ["08:34","Zoot Sims","That Ole Devil Called Love (feat. Jimmy Rowles, George Mraz, Mousey Alexander)","Warm Tenor",null],
+    ["08:41","Ben Webster","Days of Wine and Roses","The Jeep Is Jumping",1965],
+    ["08:46","Don Byron","Charley's Prelude","Bug Music",1996],
+    ["08:49","Dave Frishberg","Time On My Hands","Solo and Trio",null],
+    ["08:53","Teddy Wilson","Ain't Misbehavin'","Isn't It Romantic",null],
+    ["08:56","Will Bradley","Basin Street Boogie","Mosaic Select 30: Boogie Woogie and Blues Piano",null],
+    ["09:00","Massive Attack","Be Thankful for What You've Got","Blue Lines (2012 Mix / Master)",1991]
+  ]
+}

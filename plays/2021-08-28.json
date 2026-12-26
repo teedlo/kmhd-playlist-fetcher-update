@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-08-28",
+  "plays": [
+    ["07:00","Houston Person & Bill Charlap","If I Ruled the World","You Taught My Heart to Sing",2006],
+    ["07:06","Chet Baker & Enrico Pieranunzi","Here's That Rainy Day","The Heart of the Ballad",2014],
+    ["07:12","The Modern Jazz Quartet","It Don't Mean a Thing (If It Ain't Got That Swing)","Dedicated To Connie (Live, 1960)",null],
+    ["07:17","Lester Young","Polka Dots And Moonbeams","Pres",1956],
+    ["07:21","Earl Coleman","A Song For You","A Song For You",null],
+    ["07:27","Paul Desmond Quartet","Nuages","Like Someone In Love",1975],
+    ["07:39","Urbie Green","I've Got It Bad (and That Ain't Good)","Vic Dickenson/Urbie Green: Slidin' Swing",null],
+    ["07:45","Lee Wiley","A Ghost of a Chance","The Total, Vol. 1",1950],
+    ["07:48","Ike Quebec","Willow Weep for Me","It Might As Well Be Spring",1961],
+    ["07:53","Thelonious Monk","'Round Midnight","The Complete Blue Note Recordings",1951],
+    ["07:57","The Nat \"King\" Cole Trio","Blues In My Shower","The Complete Capitol Recordings of the Nat King Cole Trio",1954],
+    ["08:00","Vi Redd","Summertime","Bird Call",1962],
+    ["08:05","Bill Evans & Jim Hall","My Funny Valentine","Undercurrent",1962],
+    ["08:10","The George Shearing Trio","In Your Own Sweet Way","The MPS Trio Sessions",null],
+    ["08:17","Ella Fitzgerald","I Concentrate on You","Ella Fitzgerald Sings the Cole Porter Songbook (Expanded Edition)",1956],
+    ["08:21","Barry Harris","My Ideal","The Bird of Red and Gold",null],
+    ["08:25","John Coltrane","Stairway to the Stars","The Coltrane Legacy",1987],
+    ["08:29","Thad Jones & Mel Lewis","The Summary","Suite For Pops",null],
+    ["08:34","Miles Davis","Au bar du Petit Bac","Ascenseur pour l'échafaud",1958],
+    ["08:36","Tommy Flanagan","I Fall in Love Too Easily","The Magnificent Tommy Flanagan",1981],
+    ["08:42","Zoot Sims","You Go To My Head","Warm Tenor",null],
+    ["08:48","Patricia Barber","The Beat Goes On","Companion",1999],
+    ["08:53","Hank Jones","It Ain't Necessarily So","Porgy and Bess",1959],
+    ["08:57","Walter Wanderley Trio","Agua De Beber","Cheganca",1967]
+  ]
+}

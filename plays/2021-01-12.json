@@ -1,0 +1,33 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-01-12",
+  "plays": [
+    ["06:00","Charles Mingus","Celia","Mingus Mingus Mingus Mingus Mingus",null],
+    ["06:00","JAS_int","JAS_intro","Mingus Mingus Mingus Mingus Mingus",null],
+    ["06:06","Larry Coryell","Naima","Monk, Trane, Miles and Me",null],
+    ["06:12","Jimmy Giuffre 3","Temporarily","Thesis",null],
+    ["06:18","Sam Rivers","Beatrice","Fuchsia Swing Song",null],
+    ["06:25","Ozma","Rain Cadenza","Jazz Explosif",null],
+    ["06:29","Chet Baker & Piero Umiliani","Twilight in Los Angeles","Italian Movies",null],
+    ["06:35","McCoy Tyner","Contemplation","The Real McCoy",null],
+    ["06:44","Bill Evans Trio","Gloria's Step","Sunday at The Village Vanguard",null],
+    ["06:50","Blue Cranes","Coming Up Roses","Lift Music! Flown Music!",null],
+    ["06:54","Steve Gadd Band","Scatterbrain","Gadditude",null],
+    ["06:59","Natureboy Flako","Towards the Sun","Ambitus of Beauty",null],
+    ["11:59","Trio Subtonic","NJFL into_sunny","single",null],
+    ["12:00","Trio Subtonic","Coda","single",null],
+    ["12:05","Benjamin Jephta Quartet","Evolution, Pt. 2","New Horizons: Young Stars of SOuth African Jazz",null],
+    ["12:08","Apifera","Lake VU","Single",null],
+    ["12:12","Uniting of Opposites","Corridor Moves","Ancient Lights",null],
+    ["12:17","Flying Lotus","Remind U","Flamagra",null],
+    ["12:19","Simon Jefferis","Vibrations (feat. Ife Ogunjobi)","Vibrations",null],
+    ["12:26","Natureboy Flako","Towards the Sun","Ambitus of Beauty",null],
+    ["12:28","Laraaji","This Much More","Arrive Without Leaving",null],
+    ["12:34","Baer Garten","Cherry Tree","Cherry Tree",null],
+    ["12:37","Joy Guerilla","Million Dollar Neighborhood","single",null],
+    ["12:42","Kazam","Miles Away","Single",null],
+    ["12:46","Nubya Garcia","The Message Continues","Source",null],
+    ["12:52","Typical Sisters","To the Landing","Typical Sisters",null],
+    ["23:56","Ebi Soda","Flo Schneider","Ebi Soda",null]
+  ]
+}

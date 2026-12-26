@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-01",
+  "plays": [
+    ["23:00","C y g n","Equinox","Goodbye Planet",2021],
+    ["23:02","C y g n","Arkadia","Goodbye Planet",2021],
+    ["23:05","C y g n","Neptune 89","Goodbye Planet",2021],
+    ["23:07","Falcxne","Prayer (feat. Loupo)","Chillhop Essentials Summer 2018",2018],
+    ["23:11","Ian Ewing","Smart Gurl in a Skort (feat. Philanthrope)","Chillhop Essentials Summer 2018",2018],
+    ["23:14","Misha","Bae","Chillhop Essentials Summer 2018",2018],
+    ["23:16","CORC","the outer limits","the outer limits",null],
+    ["23:19","CORC","journey","the outer limits",null],
+    ["23:22","Gadget","Heart & Soul (For Brubeck) [Instrumental]","The Jazz Jousters Sessions, Season Two",2016],
+    ["23:24","Gadget","Ill Equipped","The Jazz Jousters Sessions, Season Two",2016],
+    ["23:28","Esbe","Journey Back to Okinawa","Late Night Headphones, Vol. 2",2019],
+    ["23:31","john morrison","god is great","memorabillia",null],
+    ["23:35","DJ Vitamin D","Way Down Low","Hard Times",2010],
+    ["23:40","Pig Pen","Go2sleep","Vino",2020],
+    ["23:43","2 Mello","Diamond Whispers","Mindstreaming, Vol. 1",2018],
+    ["23:46","2 Mello","Kaiju Things","Mindstreaming, Vol. 1",2018],
+    ["23:49","2 Mello","Autumn in the Park","Mindstreaming, Vol. 1",2018],
+    ["23:51","Zak Damundo","Drift","3Am",2017],
+    ["23:54","Zak Damundo","Inside","3Am",2017],
+    ["23:56","Zak Damundo","Street Light","3Am",2017],
+    ["23:58","Vienna","Spinning","Shared Space",2021]
+  ]
+}

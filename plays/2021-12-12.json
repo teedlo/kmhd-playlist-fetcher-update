@@ -1,0 +1,31 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-12",
+  "plays": [
+    ["07:00","Sarah Vaughan","If You Could See Me Now","Complete Musicraft Master Takes",null],
+    ["07:03","Lester Young","I Can't Get Started (feat. Nat King Cole)","The Complete Aladdin Recordings of Lester Young",null],
+    ["07:08","Miles Davis","Venus de Milo","Birth of the Cool",1957],
+    ["07:11","Erroll Garner","(I Don't Stand) A Ghost of a Chance (With You)","The Complete Savoy Master Takes",1998],
+    ["07:14","Red Holloway","Indian Summer","Coast to Coast",2003],
+    ["07:19","Barry Harris","The Bird of Red and Gold","The Bird of Red and Gold",null],
+    ["07:21","Randy Porter","Every Time We Say Goodbye (feat. Nancy King)","Porter Plays Porter",2017],
+    ["07:27","John Coltrane","Naima","Giant Steps",1960],
+    ["07:31","Frank Morgan","The Nearness of You","Frank Morgan",1955],
+    ["07:36","Paul Desmond","I've Got You Under My Skin","Desmond Blue",1962],
+    ["07:42","Duke Ellington and His Famous Orchestra","Isfahan","Far East Suite",1967],
+    ["07:46","Peggy Lee","The Glory of Love","The Capitol Transcriptions 1946-1949",2020],
+    ["07:48","One More","Kids Are Pretty People (feat. Benny Golson, Bob Brookmeyer, Frank Wess, James Moody, Jimmy Owens & Richard Davis)","One More: The Music of Thad JonesRichard Davis)",2004],
+    ["07:55","Kenny Clarke","Blue's Mood","Telefunken Blues",null],
+    ["08:00","Doris Day & André Previn","Close Your Eyes","Duet",1962],
+    ["08:04","King Curtis","Have You Heard (feat. Nat Adderley, Wynton Kelly, Paul Chambers & Oliver Jackson)","The New Scene of King Curtis",null],
+    ["08:14","Jimmy Rowles","Shake It, But Don't Break It (feat. George Mraz & Leroy Williams)","We Could Make Such Beautiful Music Together",null],
+    ["08:20","Vi Redd","If I Should Lose You","Bird Call",1962],
+    ["08:25","Gerry Mulligan","Chelsea Bridge","Gerry Mulligan Meets Ben Webster",1959],
+    ["08:32","Warne Marsh","Imagination","Chet Baker Quintet: Blues For a Reason",1984],
+    ["08:41","Wardell Gray","Dell's Bells","Citizens Bop",1990],
+    ["08:44","Chet Baker","Just Friends","The Best of Chet Baker Sings",1989],
+    ["08:46","Peter Appleyard and The Jazz Giants","Tangerine","The Lost 1974 Sessions",2012],
+    ["08:51","Mary Lou Williams","It's The Talk of The Town","A Keyboard History",1955],
+    ["08:57","Teddy Wilson","After You've Gone","Isn't It Romantic",null]
+  ]
+}

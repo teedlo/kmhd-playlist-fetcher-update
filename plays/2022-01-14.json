@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2022-01-14",
+  "plays": [
+    ["07:49","Harold Land","Ode To Angela","A New Shade of Blue",1971],
+    ["07:55","Lonnie Liston Smith & The Cosmic Echoes","Astral Traveling","Astral Traveling",1973],
+    ["08:03","McNeal & Niles","Quiet Isle","Thrust",null],
+    ["08:09","The Sure Fire Soul Ensemble","Step Down","Step Down - Single",2021],
+    ["08:13","The Nite-Liters","Valdez in the Country","A-nal-y-sis",1972],
+    ["08:16","Oddisee","Skipping Rocks","Rock Creek Park",2011],
+    ["08:21","Emanative","Turn Your Lights On (feat. Ahu)","Time",2008],
+    ["08:26","John Coltrane Quartet","Crescent","Crescent",1964],
+    ["08:35","Mary Wells","What Love Has Joined Together","The Definitive Collection: Mary Wells",1964],
+    ["08:39","Harold Land","Mtume","A New Shade of Blue",1971],
+    ["08:50","Fingathing","You Fly Me","The Main Event",2000],
+    ["08:53","GoGo Penguin","Window","A Humdrum Star",2018],
+    ["08:58","Rainer Brüninghaus, Kenny Wheeler, Jon Christensen & Brynjar Hoff","Freigeweht","Freigeweht",1981],
+    ["09:10","Jaimeo Brown Transcendence","Be so Glad","Work Songs",2016],
+    ["09:16","The Lloyd McNeill Quartet","Fountain in the Circle, Pt. 2","Washington Suite",1970],
+    ["09:18","Miles Davis","Peace","The Complete On The Corner Sessions",1972],
+    ["09:25","Shirley Scott","Corcovado","On a Clear Day",1966],
+    ["09:30","Som Imaginario","A-3","Bossa Jazz",null],
+    ["09:34","Elis Regina","Tereza Sabe Sambar","Bossa Nova & The Rise of Brazilian Music in the 1960s",null],
+    ["09:37","Art Blakey & The Jazz Messengers","Close Your Eyes","Just Coolin'",2020],
+    ["09:43","Johnny Griffin","You've Changed","Studio Jazz Party",null],
+    ["09:51","Admas","Tez Alegn Yetintu","Sons of Ethiopia",2020]
+  ]
+}

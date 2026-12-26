@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-01-19",
+  "plays": [
+    ["06:00","John Coltrane","I Wish I Knew","Ballads",null],
+    ["06:05","Gabor Szabo","Macho","Macho",null],
+    ["06:14","Herbie Mann","Spirit In the Dark","Push Push",null],
+    ["06:22","Lucky Thompson Quartet","Mumba Neua","Lucky Strikes",null],
+    ["06:27","Johnny Lytle","Little Sunflower","Happy Ground",null],
+    ["06:36","Bill Evans Trio","I Should Care","How My Heart Sings",null],
+    ["06:41","Idris Muhammad","Piece of Mind","Power of Soul",null],
+    ["06:50","Wayne Shorter","Water Babies","Super Nova",null],
+    ["06:55","The Bad Plus","Flim","These Are The Vistas",null],
+    ["10:00","Tori Handsley","NJFL into_sunny","As we stand",null],
+    ["10:01","Tori Handsley","Rivers of Mind (feat. Ruth Goller and Moses Boyd)","As we stand",null],
+    ["12:04","Jerk","Some Cosmic Shift","Some Cosmic Shift",null],
+    ["12:09","Mansur Brown","It's My Time","Puzzles vol 3",null],
+    ["12:16","Sefi Zisling","Daytime Near Calm Waters","Puzzles vol 3",null],
+    ["12:20","Madlib","Road of the Lonely Ones","Single",null],
+    ["12:23","Brandee Younger and Dezron Douglas","You Make Me Feel Brand New","Force Maejure",null],
+    ["12:30","Lemon Quartet","Dry Pot Dream","Crestless",null],
+    ["12:35","Matthew Halsall","The Energy of Life","Salute to the Sun",null],
+    ["12:42","A.NAYA","Forest Park","LofiJazzSoul Summer Solstice",null],
+    ["12:45","The Breathing Effect","Photosynthesis","Photosynthesis",null],
+    ["12:48","Zeitgiest Freedom Energy Exchange","Mas O Menos","ZFEX vol II",null],
+    ["12:52","Antonio Sanchez","Doors and Distance","Birdman: Soundtrack",null],
+    ["12:54","Uyama Hiroto","81summer","A Son of the Sun",null],
+    ["23:57","Nina Simone","New World Coming","New World Coming",null]
+  ]
+}

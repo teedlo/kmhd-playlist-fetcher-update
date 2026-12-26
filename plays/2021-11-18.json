@@ -1,0 +1,19 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-18",
+  "plays": [
+    ["12:00","The Golden Eternity","Horizon","Horizon - Single",2021],
+    ["12:03","Okvsho","Orange Wine","Orange Wine",2021],
+    ["12:08","Lost Horizons","In Quiet Moments (feat. Ural Thomas)","In Quiet Moments",2021],
+    ["12:13","Green-House","Peace Piece","Peace Piece - Single",2021],
+    ["12:18","Los Days","Floating Against the Night Sky (feat. Tommy Guerrero & Josh Lippi)","Floating Against the Night Sky (feat. Tommy Guerrero & Josh Lippi) - Single",2021],
+    ["12:21","Modha","Harzer Straße","Getting By",2019],
+    ["12:24","Chip Wickham","Sais (Egypt)","Sais (Egypt) - Single",2021],
+    ["12:32","Rejoicer","Bonus Life Part 2","Voodoo at Home",2021],
+    ["12:35","Venna","Avenue B","VENOLOGY - EP",2021],
+    ["12:39","Theo Croker","Imperishable Star","BLK2LIFE // A FUTURE PAST",2021],
+    ["12:43","SPARKLE DIVISION","You Ain't Takin' My Man","To Feel Embraced",2020],
+    ["12:47","SGJAZZ & Dr. Dundiff","Fork in the Rhodes (Single Version)","Fork in the Rhodes (Single Version) - Single",2021],
+    ["12:51","Kit Sebastian","Elegy for Love","Melodi",2021]
+  ]
+}

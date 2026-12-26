@@ -1,0 +1,31 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-22",
+  "plays": [
+    ["07:00","Charles Mingus","Love Chant","Pithecanthropus Erectus",1956],
+    ["07:15","Vince Guaraldi Trio","Greensleeves","A Charlie Brown Christmas (Original 1965 TV Soundtrack) [Expanded Edition]",1965],
+    ["07:20","The Staple Singers","Sweet Little Jesus Boy","The 25th Day of December",1962],
+    ["07:24","Ramsey Lewis Trio","White Christmas","More Sounds Of Christmas",1964],
+    ["07:28","EyeLoveBrandon, BrandonLee Cierley & Jonny Tobin","Snowfall","Winter Soulstice 2020",2021],
+    ["07:31","Sven Wunder","Panorama","Natura Morta",2021],
+    ["07:35","Lady Blackbird","Ruler of my Heart","Black Acid Soul",2021],
+    ["07:39","Gianni Brezzo","In My Arms","The Awakening",2021],
+    ["07:42","Nate Smith","Altitude (feat. Joel Ross & Michael Mayo)","Kinfolk 2: See the Birds",2021],
+    ["07:48","Tadao Hayashi Harp Trio","My Favorite Things","The Impossible Dream",2018],
+    ["07:54","Ella Fitzgerald","Winter Wonderland","Ella Wishes You A Swinging Christmas (Expanded Edition)",1960],
+    ["07:56","Booker T. & The M.G.'s","Santa Claus Is Coming to Town","In the Christmas Spirit",1966],
+    ["08:00","Art Blakey & The Jazz Messengers","Blues March","First Flight To Tokyo: The Lost 1961 Recordings",2021],
+    ["08:12","Paul Horn","We Three Kings of Orient Are","Jingle Bell Jazz",1962],
+    ["08:16","Charles Bradley","Mary's Baby","Daptone Records Singles Collection: Vol. 4",2010],
+    ["08:22","Brian Jackson, Ali Shaheed Muhammad & Adrian Younge","Mars Walk","Brian Jackson JID008",2021],
+    ["08:26","Fiendsh","Winter in America","To the End",2016],
+    ["08:30","Shawn Lee's Ping Pong Orchestra","Away in a Manger","A Very Ping Pong Christmas: Funky Treats from Santa's Bag",2007],
+    ["08:33","Duke Pearson","Cristo Redentor","How Insensitive",1969],
+    ["08:37","Lou Rawls","The Christmas Song (Merry Christmas to You)","Christmas Will Be Christmas",1993],
+    ["08:41","Kenny Burrell","Merry Christmas Baby","Have Yourself a Soulful Little Christmas",1966],
+    ["08:44","Greg Foat & Aleksi Heinola","Three Mjau Waltz","Gone to the Cats",2021],
+    ["08:47","Madlib","Road of the Lonely Ones","Sound Ancestors",2020],
+    ["08:51","Green-House","Peace Piece","Peace Piece - Single",2021],
+    ["08:55","Khruangbin","Christmas Time Is Here","Christmas Time Is Here - Single",2018]
+  ]
+}

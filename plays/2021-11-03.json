@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-03",
+  "plays": [
+    ["23:00","Sixfingerz","Oceanbound","Silent Storm",2020],
+    ["23:04","Sixfingerz","Nimbus","Silent Storm",2020],
+    ["23:08","Vienna","Bounce","Some Alternate Timelines",2020],
+    ["23:09","Vienna","Bathe","Some Alternate Timelines",2020],
+    ["23:12","Vienna","Isles","Some Alternate Timelines",2020],
+    ["23:14","november3leven","reflection","raw medicine",null],
+    ["23:15","Blackone Beats","Musgo","Leaves Pt. 2 - Single",2020],
+    ["23:16","Blackone Beats","Moonflower","Leaves Pt. 2 - Single",2020],
+    ["23:19","Blackone Beats","Perenne","Leaves Pt. 2 - Single",2020],
+    ["23:20","Mo Fingaz","Groove Definition (Intro)","Gusto",2020],
+    ["23:21","Mo Fingaz","Trippin' Outro","Gusto",2020],
+    ["23:22","Mo Fingaz","Thirty Eight","Gusto",2020],
+    ["23:25","Soundspretty","Beeper","90S Vibes - Single",2020],
+    ["23:26","BluntOne & Baen Mow","Babylon Rots","Fade and Bloom (Instrumentals) [Instrumental] - Single",2020],
+    ["23:29","Vanilla","Rainy Day","Origin",2015],
+    ["23:33","Vanilla","Past, Present & Future (Intro)","Origin",2015],
+    ["23:34","Vanilla","All in My Mind","Origin",2015],
+    ["23:38","DJ Vitamin D","Time Out","Hard Times",2010],
+    ["23:39","DJ Vitamin D","Theme From 1971","Hard Times",2010],
+    ["23:50","Pig Pen","Masson","Vino",2020],
+    ["23:51","Pig Pen","Cru Classe III","Vino",2020],
+    ["23:53","j'san","First Wonder (feat. Cloudchord)","Chillhop Essentials Summer 2018",2018],
+    ["23:56","Stan Forebee","Possums & Popcorn","Chillhop Essentials Summer 2018",2018],
+    ["23:59","C y g n","Love Is Weakness","Body N Soul",2018]
+  ]
+}

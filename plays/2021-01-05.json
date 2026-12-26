@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-01-05",
+  "plays": [
+    ["06:00","Chick Corea","Now He Sings, Now He Sobs","Now He Sings, Now He Sobs",null],
+    ["06:00","Chick Corea","Now He Sings, Now He Sobs","Now He Sings, Now He Sobs",null],
+    ["06:00","JAS_int","JAS_intro","Now He Sings, Now He Sobs",null],
+    ["06:07","Etta James","A Sunday Kind Of Love","At Last!",null],
+    ["06:10","Rene Costy","A Sad Summer Day","New Times",null],
+    ["06:14","Grant Green","We've Only Just Begun","Visions",null],
+    ["06:20","Grant Green","Lullaby of the Leaves","Grant's First Stand",null],
+    ["06:27","Dorothy Ashby","Pawky","The Best of Dorothy Ashby",null],
+    ["06:34","Jim James","I Just Wasn't Made For These Times","Tribute to 2",null],
+    ["06:39","BADBADNOTGOOD","Confessions","III",null],
+    ["06:44","Yosi Horikawa","Stars","Vapor",null],
+    ["06:50","Lemon Quartet","Dry Pot Dream","Crestless",null],
+    ["06:54","The Putbacks","No Man No","The Putbacks",null],
+    ["12:07","JazzBois","Phatt Fruity","single",null],
+    ["12:10","Joy Guerilla","Million Dollar Neighborhood","single",null],
+    ["12:16","Bohren and Der Club of Gore","Deine Kusine","Patchouli Blue",null],
+    ["12:19","Blundetto","Paseo","Good Good Things",null],
+    ["12:23","Brandee Younger and Dezron Douglas","You Make Me Feel Brand New","Force Maejure",null],
+    ["12:31","Tori Handsley","Rivers of Mind (feat. Ruth Goller and Moses Boyd)","As we stand",null],
+    ["12:35","Aquiles Navarro and Tcheser Holmes","M.O.N.K (Most Only Never Knew)","Heritage of the Invisible II",null],
+    ["12:39","Kassa Overall","UNCONDITIONAL LOVE (GERI ALLEN)","Shades of Flu",null],
+    ["12:43","Blue Lab Beats","Memories","Voyage",null],
+    ["12:49","Kansas Smitty's","Dreamlane","Things Happened Here",null],
+    ["12:54","Hampshire & Foat","Galaxies Like Grains Of Sand","Galaxies Like Grains of Sand",null]
+  ]
+}

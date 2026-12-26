@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2022-01-07",
+  "plays": [
+    ["07:04","Arp","Reading a Wave","ZEBRA",2018],
+    ["07:12","Dylan Howe","Subterraneans","Subterranean - New Designs on Bowie's Berlin (feat. Ross Stanley)",2014],
+    ["07:21","Yusef Lateef","Like It Is","The Blue Yusef Lateef (Remastered)",1968],
+    ["07:28","Karin Krog","The Meaning of Love","We Could Be Flying",1974],
+    ["07:34","Young-Holt Unlimited","Could It Be I'm Falling in Love","Plays Super Fly",1973],
+    ["07:39","Toots Thielemans","Bluesette","Toots Thielemans",1962],
+    ["07:41","Bethlehem Progressive Ensemble","Call To Worship (Make Way)","Giles Peterson Digs America 2",null],
+    ["07:45","Miles Davis","Milestones","Milestones",2001],
+    ["07:52","Azymuth","Zé e Paraná","Zé e Paraná - Single",2020],
+    ["07:57","The J.B.'s","Theme from King Heroin","Food for Thought",1972],
+    ["08:02","Rae & Christian","Wake up Everybody (feat. Bobby Womack)","Sleepwalking",2000],
+    ["08:06","Ramsey Lewis","(Song Of) Delilah","Ramsey Lewis' Golden Hits",1973],
+    ["08:11","The Sweet Enoughs","In Mind","Marshmallow",2020],
+    ["08:14","Sessa","Panic in Detroit","Modern Love",2021],
+    ["08:19","Lee Morgan","A Pilgrim's Funny Farm","The Rajah",1966],
+    ["08:32","Donald Byrd","Chant","A New Perspective",1963],
+    ["08:40","Toots Thielemans","Pentecostal Feeling","Toots Thielemans",1962],
+    ["08:45","Robert Vanderbilt & The Fountain of Souls","A Message Especially From God","Good God! Apocryphal Hymns",2013],
+    ["08:48","Janko Nilovic & The Soul Surfers","Sweet Path","Maze of Sounds",2020],
+    ["08:53","Dylan Howe","Neuköln (Day) [feat. Ross Stanley & Nick Pini]","Subterranean - New Designs on Bowie's Berlin (feat. Ross Stanley)",2014],
+    ["08:55","Khruangbin","Right","Modern Love",2021]
+  ]
+}

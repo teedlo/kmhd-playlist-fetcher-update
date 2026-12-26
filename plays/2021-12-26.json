@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-26",
+  "plays": [
+    ["07:00","Billie Holiday","I've Got My Love To Keep Me Warm","The Complete Billie Holiday On Verve 1945 - 1959",1955],
+    ["07:04","Bill Evans","When I Fall In Love","The Secret Sessions: Recorded At the Village Vanguard (1966-1975) [Live]",1996],
+    ["07:09","Tommy Flanagan 3","Some Other Spring / Easy Living","Montreux '77",null],
+    ["07:17","Claude Sifferlen","All The Things You Are","Frank Glover & Claude Sifferlen: Siamese Twins",null],
+    ["07:23","Anita O'Day & Cal Tjader","Peel Me A Grape","Time For 2",1958],
+    ["07:26","Sam Rivers","Beatrice","Fuchsia Swing Song",1965],
+    ["07:32","The Thad Jones/Mel Lewis Orchestra","Willow Tree","The Complete Solid State Recordings of The Thad Jones/Mel Lewis Orchestra",null],
+    ["07:36","Eliane Elias","That's All It Was","Calle 54",null],
+    ["07:42","Vi Redd","Summertime","Bird Call",1962],
+    ["07:46","Coleman Hawkins","Just One More Chance","The Essential Keynote Collection 6: The Complete Coleman Hawkins",null],
+    ["07:51","Charles Mingus","Baby, Take a Chance With Me","West Coast 1945-49",2001],
+    ["07:55","Clark Terry","Impulsive","The Happy Horns of Clark Terry",1964],
+    ["08:00","Hank Jones","Close Your Eyes","Abbey Lincoln & Hank Jones: When There Is Love",1992],
+    ["08:03","Erroll Garner","Exactly Like You","Contrasts",1950],
+    ["08:06","Bill Evans & Tony Bennett","Some Other Time","The Tony Bennett / Bill Evans Album",1975],
+    ["08:11","Clifford Brown","Easy Living","Memorial Album",1953],
+    ["08:15","John Coltrane Quartet","Dear Lord (feat. Roy Haynes)","The Classic Quartet: Complete Impulse! Studio Recordings (Box Set)",1992],
+    ["08:22","Grant Green","I Remember You","Standards",1998],
+    ["08:27","Tommy Flanagan","I Fall in Love Too Easily","The Magnificent Tommy Flanagan",1981],
+    ["08:32","Sarah Vaughan","You're Blasé","Complete Musicraft Master Takes",null],
+    ["08:35","Bobby Hutcherson, George Cables, Herbie Lewis & Philly Joe Jones","All of You","Four Seasons",1983],
+    ["08:42","Charles Lloyd Quartet","Come Sunday","Jumping the Creek",2005],
+    ["08:48","Brian Ward","Blue Spring","Palouse Skies",2015],
+    ["08:56","Joe Williams","What Are You Doing New Year's Eve? (with Ellis Larkins)","That Holiday Feelin'",1990]
+  ]
+}

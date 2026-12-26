@@ -1,0 +1,12 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-04-29",
+  "plays": [
+    ["06:00","Dexter Gordon","Tanya","One Flight Up",null],
+    ["06:00","JAS_int","JAS_intro","",null],
+    ["06:18","Jeff Parker","Cliche (feat. Ruby Parker)","The New Breed",null],
+    ["06:22","The Heath Brothers","Smilin' Billy Suite","Marchin' On",null],
+    ["06:41","Grant Green","Idle Moments","Idle Moments",null],
+    ["06:55","Blue Cranes","Coming Up Roses","Lift Music! Flown Music!",null]
+  ]
+}

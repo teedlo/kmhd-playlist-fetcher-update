@@ -1,0 +1,20 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-04-30",
+  "plays": [
+    ["06:00","Bill Frisell","In My Life","All We Are Saying...",null],
+    ["06:00","JAS_int","JAS_intro","",null],
+    ["06:04","Brad Mehldau","Dear Prudence","Largo",null],
+    ["06:09","Harold Danko","Eleanor Rigby","The First Love Song",null],
+    ["06:14","Joe Henderson","Jinrikisha","Page One",null],
+    ["06:22","Duke Pearson","I Don't Care Who Knows It (ft. Andy Bey)","I Don't Care Who Knows It",null],
+    ["06:25","Quincy Jones","Summer In The City","You've Got It Bad Girl",null],
+    ["06:29","Miles Davis","Blue In Green","Kind Of Blue",null],
+    ["06:35","Erroll Garner","Exactly Like You","Contrasts",null],
+    ["06:38","Modern Jazz Quartet","It Don't Mean A Thing","Dedicated To Connie (Disk #1)",null],
+    ["06:43","Joey Baron","Junior","We'll Soon Find Out",null],
+    ["06:48","Steve Gadd Band","Scatterbrain","Gadditude",null],
+    ["06:53","Pat Metheny","Omaha Celebration","Bright Size Life",null],
+    ["06:57","Adrian Younge & Ali Shaheed Muhammad","Nao Saia Da Praca feat Marcos Val 1","Jazz Is Dead",null]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-08-08",
+  "plays": [
+    ["07:00","Thad Jones","A Child Is Born","Consummation",1970],
+    ["07:05","Bill Charlap, Sean Smith & Bill Stewart","'39 Worlds Fair","Distant Star",1997],
+    ["07:11","Larry Goldings","Willow Weep for Me","Whatever It Takes",1995],
+    ["07:17","Harold Danko","The First Love Song","The First Love Song",2002],
+    ["07:22","Ralph Towner","Icarus","Diary",1973],
+    ["07:28","Gil Evans & Steve Lacy","Paris Blues","Paris Blues",1987],
+    ["07:33","Ralph Burns","Lillith (ft. Lee Konitz)","Free Forms",null],
+    ["07:36","The Gary McFarland Orchestra","Tree Patterns (feat. Bill Evans)","The Gary Mcfarland Orchestra (feat. Bill Evans)",1963],
+    ["07:42","Barry Harris","'Round Midnight","Live In Concert (Live In Tokyo)",null],
+    ["07:48","Charlie Haden & Hampton Hawes","Rain Forest","As Long As There's Music",null],
+    ["07:54","Coleman Hawkins","Then I'll Be Tired of You","At Ease With Coleman Hawkins",1960],
+    ["08:00","Teddy Wilson","How High The Moon","Central Avenue Blues: The Complete All-Star Sextette & V-Disc Sessions",null],
+    ["08:04","Gerry Mulligan","Capricious","Jeru",1959],
+    ["08:10","Thelonious Monk & John Coltrane","Ruby, My Dear","Thelonious Monk With John Coltrane",1956],
+    ["08:16","Ben Webster","Days of Wine and Roses","The Jeep Is Jumping",1965],
+    ["08:21","Billie Holiday","Do Nothin' 'Till You Hear from Me","Rare Live Recordings 1934-1959",2007],
+    ["08:25","The George Shearing Trio","Old Folks","500 Miles High",null],
+    ["08:29","King Curtis Quintet","Have You Heard?","The New Scene of King Curtis",1960],
+    ["08:41","Stevie Wonder","Love's In Need of Love Today","Songs in the Key of Life",1976],
+    ["08:48","The Crusaders","Mystique Blues","Crusaders 1",1972],
+    ["08:52","George Benson","Just Another Sunday","The New Boss Guitar of George Benson",1977],
+    ["08:56","Chet Baker & Wolfgang Lackerschmid","Blue Bossa","Ballads for Two",1979]
+  ]
+}

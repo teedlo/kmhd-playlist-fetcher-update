@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-06-13",
+  "plays": [
+    ["07:00","Dizzy Gillespie","Medley: I Can't Get Started / Round Midnight","Something Old, Something New",1963],
+    ["07:07","Sonny Clark Trio","I'll Remember April","Sonny Clark Trio",1957],
+    ["07:12","Thelonious Monk & John Coltrane","Monk's Mood","Thelonious Himself",1956],
+    ["07:20","Cannonball Adderley & Nancy Wilson","The Masquerade Is Over","Nancy Wilson & Cannonball Adderley",1962],
+    ["07:24","Tommy Flanagan","Something Borrowed, Something Blue","Something Borrowed, Something Blue",1978],
+    ["07:31","Jimmy Rowles","We Could Make Such Beautiful Music Together","We Could Make Such Beautiful Music Together",null],
+    ["07:37","Joe Pass","Chlo-e","Intercontinental",1970],
+    ["07:43","Charlie Parker Quartet","Confirmation","Bird's Best Bop on Verve",1952],
+    ["07:46","Thad Jones","Let's Play One","Motor City Scene",1957],
+    ["07:55","Randy Porter","I Concentrate on You","Porter Plays Porter (feat. Nancy King)",2017],
+    ["08:00","Coleman Hawkins","Under a Blanket of Blue","The Hawk Relaxes",1961],
+    ["08:06","Miles Davis","Stella By Starlight","1958 Miles",1958],
+    ["08:11","Duke Ellington & John Coltrane","In a Sentimental Mood","Duke Ellington & John Coltrane",1963],
+    ["08:15","George Shearing","I Didn't Know What Time It Was","Verve Jazz Masters 57: George Shearing",1963],
+    ["08:19","Donald Byrd","6 M's","Royal Flush",1961],
+    ["08:25","Ahmad Jamal Trio","Moonlight In Vermont","Ahmad Jamal At The Pershing: But Not for Me",1958],
+    ["08:28","Claude Thornhill Orchestra","Polka Dots and Moonbeams","The Real Birth of The Cool",null],
+    ["08:32","Bob Brookmeyer","Skylark","Bob Brookmeyer & Friends",1965],
+    ["08:38","Ella Fitzgerald","I Get a Kick Out of You","Ella Fitzgerald Sings the Cole Porter Songbook (Expanded Edition)",1956],
+    ["08:42","Stan Getz","You're Blasé","The Steamer",1956],
+    ["08:46","Tadd Dameron","Soultrane (feat. John Coltrane)","Mating Call",1957],
+    ["08:52","Chet Baker","On a Misty Night","On a Misty Night",1996]
+  ]
+}

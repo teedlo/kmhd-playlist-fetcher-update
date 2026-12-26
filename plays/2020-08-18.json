@@ -1,0 +1,24 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-08-18",
+  "plays": [
+    ["23:00","Oxcyde","Days Gone","FUTURES Vol. 4",2017],
+    ["23:02","Furozh","Different Times","FUTURES Vol. 4",2017],
+    ["23:03","Elginnnn","Nouvelle Aquitaine","FUTURES Vol. 4",2017],
+    ["23:06","your good friend norman","the bad moods","lets be friends",null],
+    ["23:08","your good friend norman","where is everybody","lets be friends",null],
+    ["23:09","your good friend norman","personality problems","lets be friends",null],
+    ["23:12","SubjectJazz","Kick Them Back","The Spacebreaks",2017],
+    ["23:16","Msnthrp","Calm Down","Dark Digit",2017],
+    ["23:17","Msnthrp","Blur","Dark Digit",2017],
+    ["23:18","Meyso","Costa","M.A.J",2017],
+    ["23:21","Motorized","Let's Glyde (Aaro DiCosta Quattro Formaggio Rework)","Test Drive",2017],
+    ["23:25","Motorized","Test Drive","Test Drive",2017],
+    ["23:33","Motorized","Nitro","Test Drive",2017],
+    ["23:40","The Apx","Lose Yourself to the Groove","Electrik Funk (Deluxe Edition)",2017],
+    ["23:44","The Apx","I'm in Love","Electrik Funk (Deluxe Edition)",2017],
+    ["23:51","The Apx","Good Life","Electrik Funk (Deluxe Edition)",2017],
+    ["23:54","B. Bravo","I'm for Real","I'm for Real / Stay the Night (Mr. Carmack Remix) - Single",2016],
+    ["23:58","Bougito Fonkmaker","Funkistaff","10th Anniversary",2016]
+  ]
+}

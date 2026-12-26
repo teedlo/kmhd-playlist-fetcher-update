@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-04",
+  "plays": [
+    ["07:00","Stan Getz & Bob Brookmeyer","Who Could Care","Recorded Fall 1961",1961],
+    ["07:05","Eddie Harris","Photographs of You","Sounds Incredible",null],
+    ["07:10","Abdullah Ibrahim","Thaba Bosigo (Mountain of the Night) [Live]","The Enja Heritage Collection: South Africa (Live)",1986],
+    ["07:15","Dave Pell","Sandy Shoes","A Pell of a Time",1957],
+    ["07:21","George Shearing","Fourth Deuce","Volume II: The Early Years",1965],
+    ["07:23","Wild Bill Davis","Invitation","Wild Bill Davis On Broadway",null],
+    ["07:27","Benny Goodman, Teddy Wilson, Gene Krupa & Lionel Hampton","Whispering","The Complete RCA Victor Small Group Recordings",1997],
+    ["07:30","The Five","Lullaby of the Leaves","The Five: Arrangements By Shorty Rogers",1955],
+    ["07:33","Jim Pepper & Claudine François","I Couldn't Believe It","Camargue",null],
+    ["07:40","Joe Farrell","When You're Awake","Sonic Text",1979],
+    ["07:47","Blossom Dearie","Some Other Time","Blossom Dearie Sings Comden and Green",1959],
+    ["07:52","Wes Montgomery & Wynton Kelly Trio","Misty","Smokin' At The Half Note",1965],
+    ["07:59","Shelly Manne","Slowly","2-3-4",1954],
+    ["08:05","Bobby Hutcherson, George Cables, Herbie Lewis & Philly Joe Jones","If I Were a Bell","Four Seasons",1983],
+    ["08:11","Thelonious Monk","It Don't Mean a Thing (If It Ain't Got That Swing)","Plays Duke Ellington",1955],
+    ["08:15","Toshiko Akiyoshi","Israel","Dedications",null],
+    ["08:21","Ella Fitzgerald & Louis Armstrong","The Nearness of You","Ella and Louis",1956],
+    ["08:27","Vi Redd","I Remember Bird","Bird Call",1962],
+    ["08:32","Lucky Thompson & Gerard Pochonet et son Quartette","You Go to My Head","Lucky Thompson & Gerard Pochonet et son Quartette",1956],
+    ["08:36","Elmo Hope","I Remember You","Trio and Quintet",1957],
+    ["08:40","Wardell Gray","Easy Living","Wardell Gray Memorial, Vol. 1",1953],
+    ["08:44","Shirley Horn","You're Nearer","Here's To Life",1992],
+    ["08:48","Thad Jones","Tiptoe","Consummation",1970],
+    ["08:55","Clare Fischer","Pensativa","So Danco Samba",1964]
+  ]
+}

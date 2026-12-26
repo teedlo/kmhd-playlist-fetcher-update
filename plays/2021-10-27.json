@@ -1,0 +1,31 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-10-27",
+  "plays": [
+    ["23:00","Gadget","A.M Regions","The Jazz Jousters Sessions, Season Two",2016],
+    ["23:02","Gadget","Heading Wes'","The Jazz Jousters Sessions, Season Two",2016],
+    ["23:05","Gadget","Don Shady","The Jazz Jousters Sessions, Season Two",2016],
+    ["23:09","Marcus D & Cise Star","Greater Purpose","Greater Purpose - Single",2011],
+    ["23:13","Shiy","The Pressure To Be","No Bake Beats - EP",2018],
+    ["23:15","Shiy","I Wish I Was a Fish","No Bake Beats - EP",2018],
+    ["23:16","Shiy","Go Like This","No Bake Beats - EP",2018],
+    ["23:17","Entro","Windbreaker","After Hours",2018],
+    ["23:19","Entro","Nokia 3310","After Hours",2018],
+    ["23:21","Entro","Gentle","After Hours",2018],
+    ["23:24","Digmanybeats","Anjo Amarelo da Montanha Azul","Anjo Amarelo da Montanha Azul",2021],
+    ["23:28","Digmanybeats","Um bom Lugar","Anjo Amarelo da Montanha Azul",2021],
+    ["23:30","Digmanybeats","Meia Noite","Anjo Amarelo da Montanha Azul",2021],
+    ["23:32","Mndsgn","Rare Pleasure II","Rare Pleasure",2021],
+    ["23:34","Mndsgn","Abundance","Rare Pleasure",2021],
+    ["23:35","Mndsgn","3Hands / Divine Hand I","Rare Pleasure",2021],
+    ["23:39","Aphrow","Luvbird (feat. WYS)","Grooves & Pepper - EP",2021],
+    ["23:42","Aphrow","Yang (feat. Stuffed Tomato)","Grooves & Pepper - EP",2021],
+    ["23:44","Aphrow","Magic (feat. Stuffed Tomato)","Grooves & Pepper - EP",2021],
+    ["23:47","Brainorchestra.","Living","Message To You",2021],
+    ["23:49","Brainorchestra.","The Source","Message To You",2021],
+    ["23:50","Brainorchestra.","When Love Is","Message To You",2021],
+    ["23:52","Ben Bada Boom","Caipi","Chillhop Essentials Summer 2021",2021],
+    ["23:54","Psalm Trees","Antes (feat. Chico Balbin)","Chillhop Essentials Summer 2021",2021],
+    ["23:57","blnkspc_","Haze Talk","Queens",2020]
+  ]
+}

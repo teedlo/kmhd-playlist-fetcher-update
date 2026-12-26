@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-07",
+  "plays": [
+    ["07:00","Charlie Parker","Dark Shadows (feat. Earl Coleman)","The Complete Savoy & Dial Master Takes",1947],
+    ["07:03","The Nat \"King\" Cole Trio","Moonlight In Vermont","The Complete Capitol Recordings of the Nat King Cole Trio",1992],
+    ["07:07","Claude Thornhill","Dream a Little Dream of Me (feat. Patty Ryan)","One Night Stand With Claude Thornhill Volume Two",null],
+    ["07:09","Lionel Hampton","Trick or Treat","You Better Know It!!!",1964],
+    ["07:15","Earl \"Fatha\" Hines","Black Coffee","Spontaneous Explorations",2016],
+    ["07:21","George Shearing and The Montgomery Brothers","No Hard Feelings","George Shearing and The Montgomery Brothers",null],
+    ["07:25","Bill Evans","California Here I Come","California, Here I Come",1967],
+    ["07:31","Gerry Mulligan","Summer's Over","Jazz Masters 36: Gerry Mulligan",1994],
+    ["07:35","Toshiko Akiyoshi","Swinging Till The Girls Come Home","Dedications",null],
+    ["07:43","Ralph Burns","Spring Sequence","Bijou",1955],
+    ["07:49","Charles Mingus","Baby, Take a Chance With Me","West Coast 1945-49",2001],
+    ["07:52","Jackie McLean","Yams","Vertigo",1963],
+    ["08:00","Joe Lovano & Hank Jones","Soultrane (Live)","Kids: Live at Dizzy's Club",2007],
+    ["08:09","Monty Alexander","The River","The River",null],
+    ["08:15","Stan Getz","Yours and Mine","Yours and Mine (Live in Glasgow 1989)",null],
+    ["08:23","Warne Marsh, Hank Jones, George Mraz & Mel Lewis","Star Highs","Star Highs",1982],
+    ["08:31","Red Garland","I Can't Give You Anything But Love (feat. Paul Chambers & Art Taylor)","Red Garland's Piano",1957],
+    ["08:36","Ahmad Jamal","Ahmad's Blues","The Legendary Okeh & Epic Recordings",1959],
+    ["08:39","Sarah Vaughan","East of The Sun (and West of The Moon)","The Divine Sarah Vaughan: The Columbia Years 1949-1953",1988],
+    ["08:43","Thelonious Monk","Black and Tan Fantasy","Plays Duke Ellington",1955],
+    ["08:46","Duke Ellington","Mood Indigo","The Duke at Fargo 1940",2006],
+    ["08:50","Chalrie Ventura","Deep Purple","The Complete Verve/Clef Charlie Ventura & Flip Phillips Studio Sessions",null],
+    ["08:53","Erroll Garner","Penthouse Serenade (When We're Alone)","The Complete Savoy Master Takes",1998],
+    ["08:57","Pinetop Smith","Nobody Knows You When You're Down and Out","Boogie and Barrelhouse Piano, Vol 1 (1928 - 1930)",2013]
+  ]
+}

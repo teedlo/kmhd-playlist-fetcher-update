@@ -1,0 +1,24 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-05-02",
+  "plays": [
+    ["11:00","Lee Morgan","Most Like Lee","Cornbread",1965],
+    ["11:06","Cannonball Adderley Quintet","Limehouse Blues (feat. John Coltrane)","Cannonball Adderley Quintet In Chicago (feat. John Coltrane)",1959],
+    ["11:11","Horace Silver","Opus de Funk","Horace Silver Trio (The Rudy Van Gelder Edition) [Remastered]",1957],
+    ["11:14","George Benson","Rock-A-Bye","The New Boss Guitar of George Benson",1981],
+    ["11:18","Cannonball Adderley & Nancy Wilson","Save Your Love for Me","Nancy Wilson & Cannonball Adderley",1962],
+    ["11:21","Art Blakey","Backstage Sally (Take 15)","Buhaina's Delight (Rudy Van Gelder Edition)",1962],
+    ["11:27","Gene Ammons","Tangerine","Jug",1957],
+    ["11:31","Eric Dolphy","You don't know what love is","Last Date",null],
+    ["11:36","Sonny Stitt","Look for the silver lining","burnin'",null],
+    ["11:41","Johnny Coles","Heavy Legs","Little Johnny C (The Rudy Van Gelder Edition Remastered)",1964],
+    ["11:47","Earl \"Fatha\" Hines","I've Found A New Baby","On His Own: Solo Jazz Piano (Digitally Remastered)",1964],
+    ["11:50","Billie Holiday","You Turned the Tables on Me","The Complete Billie Holiday On Verve 1945 - 1959",1950],
+    ["11:53","Wayne Shorter","Ana Maria","Native Dancer",1974],
+    ["11:59","Miles Davis Quintet","I Could Write a Book","Relaxin' With the Miles Davis Quintet (Remastered)",1958],
+    ["12:04","Wes Montgomery","S.O.S","Full House (Live / Keepnews Collection)",1962],
+    ["12:09","Joe Henderson","Night and Day","Inner Urge (The Rudy Van Gelder Edition) [Remastered]",1964],
+    ["12:44","Gerry Mulligan","The Cat Walk","Gerry Mulligan Meets Ben Webster",1959],
+    ["12:50","Tony Bennett & Bill Evans","You Must Believe In Spring","Together Again (Remastered)",2009]
+  ]
+}

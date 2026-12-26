@@ -1,0 +1,32 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-04-23",
+  "plays": [
+    ["06:00","Oscar Pettiford","Another One","Another One",null],
+    ["06:00","JAS_int","JAS_intro","",null],
+    ["06:05","Barry Harris","These Foolish Things (Remind Me of You)","Magnificent!",null],
+    ["06:10","Herbie Hancock","Dolphin Dance","Maiden Voyage",null],
+    ["06:20","Tony Pacini Trio","Freddie Freeloader","Live at Jimmy Mak's",null],
+    ["06:29","Sarah Vaughan","The Very Thought Of You","Sarah plus 2",null],
+    ["06:33","Joe Lovano","Chelsea Bridge","Billy Strayhorn: Lush Life",null],
+    ["06:40","Barney Wilen","B.B.B. \"Bag's Barney Blues\"","Jazz in Paris, Vol. 26: Jazz sur Seine",null],
+    ["06:46","Coleman Hawkins","Just a Gigolo","The Hawk Relaxes",null],
+    ["06:51","Eddie Harris","Exodus","Exodus To Jazz",null],
+    ["06:58","Astrud Gilberto","Crickets sing for Anamaria","Finest Hour",null],
+    ["23:00","Khruangbin","Cómo Te Quiero","Con Todo El Mundo",2018],
+    ["23:04","Charles Bradley","I Feel a Change (feat. Menahan Street Band)","Black Velvet (feat. Menahan Street Band)",2018],
+    ["23:08","Charles Bradley","Luv Jones (feat. Menahan Street Band)","Black Velvet (feat. Menahan Street Band)",2018],
+    ["23:12","Charles Bradley","Stay Away (feat. Menahan Street Band)","Black Velvet (feat. Menahan Street Band)",2018],
+    ["23:15","Jason Collier Music Project","Buy Your Own Destiny","Buy Your Own Destiny - Single",2017],
+    ["23:23","Zara McFarlane","All Africa","All Africa - Single",2017],
+    ["23:27","the monophonics","goliath","into the infrasound",null],
+    ["23:32","the monophonics","simon's song","into the infrasound",null],
+    ["23:37","the monophonics","grappa","into the infrasounds",null],
+    ["23:42","The Sure Fire Soul Ensemble","Layin' Low","The Sure Fire Soul Ensemble",2015],
+    ["23:45","The Sure Fire Soul Ensemble","City Heights","The Sure Fire Soul Ensemble",2015],
+    ["23:48","The Sure Fire Soul Ensemble","Passing Clouds","The Sure Fire Soul Ensemble",2015],
+    ["23:52","flamingosis","flight fantastic","flight fantastic",null],
+    ["23:55","flamingosis","a mile high","flight fantastic",null],
+    ["23:57","flamingosis","another time","flight fantastic",null]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-10-24",
+  "plays": [
+    ["07:00","Flip Phillips","A Melody From The Sky","A Melody From The Sky",null],
+    ["07:03","Charlie Ventura","Ain't Misbehavin'","The Complete Verve/Clef Charlie Ventura & Flip Phillips Studio Sessions",null],
+    ["07:07","Chet Baker & Enrico Pieranunzi","Here's That Rainy Day","The Heart of the Ballad",2014],
+    ["07:13","Bill Evans Trio","Alice In Wonderland (Take 2) [Live]","Sunday At the Village Vanguard",1961],
+    ["07:22","Wes Montgomery","Nica's Dream","Echoes of Indiana Avenue",2012],
+    ["07:27","Lee Konitz","I Remember You","Tenorlee",1978],
+    ["07:33","Al Cohn","Georgia On My Mind (feat. Barry Harris)","Play It Now",null],
+    ["07:40","Lester Young","I Can't Get Started","The Complete Aladdin Recordings of Lester Young",null],
+    ["07:45","Oscar Peterson Trio","Time and Again","We Get Requests",1964],
+    ["07:50","Sir Roland Hanna","In a Sentimental Mood","Duke Ellington Piano Solos",1991],
+    ["07:54","Charles Lloyd Quartet","Come Sunday","Jumping the Creek",2005],
+    ["08:00","Miles Davis","Au bar du Petit Bac","Ascenseur pour l'échafaud",1958],
+    ["08:04","Cannonball Adderley","The Girl Next Door","Swingin' in Seattle Live at the Penthouse 1966-1967",2020],
+    ["08:09","Nina Simone","My Baby Just Cares for Me","Little Girl Blue",1958],
+    ["08:13","Hank Jones","It Ain't Necessarily So","Porgy and Bess",1959],
+    ["08:16","Lee Wiley","I've Got a Crush On You","The Total, Vol. 1",1950],
+    ["08:21","Hampton Hawes Trio","Blues The Most","Hampton Hawes Trio, Vol. 1",1955],
+    ["08:27","Jessica Williams","If I Were a Bell","Jessica Williams Encounters Leroy Vinnegar with Mel Brown",null],
+    ["08:32","Larry Goldings","Big Stuff","Big Stuff",1996],
+    ["08:41","Thad Jones/Mel Lewis Jazz Orchestra","Willow Weep for Me","Presenting Thad Jones-Mel Lewis & the Jazz Orchestra",1966],
+    ["08:46","Billy Strayhorn","Lush Life","The Peaceful Side of Billy Strayhorn",1951],
+    ["08:50","Duke Ellington and His Famous Orchestra","All Too Soon","Never No Lament: The Blanton-Webster Band",1999],
+    ["08:54","Janice Scroggins","The Easy Winners -- A Ragtime Two Step","Janice Scroggins Plays Scott Joplin",1987]
+  ]
+}

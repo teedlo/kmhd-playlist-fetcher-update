@@ -1,0 +1,26 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-04-25",
+  "plays": [
+    ["11:00","Dizzy Gillespie, Sonny Stitt & Sonny Rollins","On the Sunny Side of the Street","Sonny Side Up",1957],
+    ["11:05","Fats Navarro","Nostalgia","Nostalgia",1958],
+    ["11:08","Clifford Brown","Brownie Speaks","Memorial Album (The Rudy Van Gelder Edition) [Remastered]",1956],
+    ["11:12","Bud Powell","Parisian Thoroughfare","The Best of Bud Powell On Verve",1961],
+    ["11:14","Stanley Turrentine","Something Happens to Me","Hustlin' (The Rudy Van Gelder Edition) [feat. Bob Cranshaw, Kenny Burrell, Otis Finch & Shirley Scott] [Remastered]",1964],
+    ["11:20","Nancy Wilson","I've Got Your Number","From Broadway With Love",1966],
+    ["11:23","Charlie Parker","My Old Flame","The Complete Savoy & Dial Master Takes",2001],
+    ["11:26","Art Blakey & The Jazz Messengers","Along Came Betty","Moanin' (Remastered)",1958],
+    ["11:32","Art Blakey & The Jazz Messengers","One By One","Ugetsu",1963],
+    ["11:38","Bill Evans","Waltz for Debbie","Live at the Village Vanguard",null],
+    ["11:43","Charlie Parker, Dizzy Gillespie, Bud Powell, Max Roach & Charles Mingus","A Night In Tunisia","The Quintet: Jazz At Massey Hall (Live)",1953],
+    ["11:51","Fats Navarro","Barry's Bop","Nostalgia",1958],
+    ["11:53","Clifford Brown & Max Roach Quintet","Daahoud","Clifford Brown And Max Roach",1954],
+    ["11:58","Art Tatum","Lullaby In Rhythm","The Art Tatum Solo Masterpieces, Vol. 5",1953],
+    ["12:01","Cannonball Adderley & Milt Jackson","Blues Oriental","Things Are Getting Better (Remastered)",1958],
+    ["12:06","Bob Dorough","I Don't Mind","Devil May Care",1956],
+    ["12:09","Miles Davis Quintet","Airegin","Cookin' With the Miles Davis Quintet (Remastered)",1957],
+    ["12:13","Lee Morgan","Morgan the Pirate","Search For the New Land",1964],
+    ["12:20","Freddie Hubbard","D Minor Mint","Breaking Point",1964],
+    ["12:26","Lou Rawls","(They Call It) Stormy Monday","Live (Remastered)",1966]
+  ]
+}

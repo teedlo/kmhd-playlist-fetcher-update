@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-28",
+  "plays": [
+    ["07:00","Chet Baker & Enrico Pieranunzi","Here's That Rainy Day","The Heart of the Ballad",2014],
+    ["07:06","Bill Evans Trio","Polka Dots And Moonbeams","The Last Waltz - The Final Recordings At Keystone Korner September 1980",2000],
+    ["07:13","Ahmad Jamal","The Girl Next Door","Heat Wave",null],
+    ["07:21","Randy Porter","Forest 4 The Trees","Forest 4 The Trees",null],
+    ["07:27","The Modern Jazz Quartet & Paul Desmond","You Go to My Head","Paul Desmond & the Modern Jazz Quartet (Live)",1971],
+    ["07:35","Sarah Vaughan","Nature Boy","Complete Musicraft Master Takes",null],
+    ["07:38","Lee Konitz","Stardust","Yes, Yes Nonet",1979],
+    ["07:44","Oscar Peterson","Sweet Lorraine","Pastel Moods",1954],
+    ["07:47","Frank Morgan","Neil's Blues","Frank Morgan",1955],
+    ["07:52","Billy Taylor Trio","On The Street Where You Live","My Fair Lady Loves Jazz",1957],
+    ["07:57","Johnny Hodges & Billy Strayhorn","I've Got It Bad (And That Ain't Good)","Johnny Hodges with Billy Strayhorn and the Orchestra",1961],
+    ["08:00","Lucky Thompson","Tricotism","Tricotism",null],
+    ["08:06","George Mitchell","Dedicated to You","Dream Garden",2012],
+    ["08:12","Chico Hamilton Trio","Blues On The Rocks","Chico Hamilton Trio",null],
+    ["08:15","Sonny Red","The Lope","Out of the Blue",1960],
+    ["08:21","Donald Byrd","Chant","A New Perspective",1963],
+    ["08:29","John Coltrane","Central Park West","Coltrane's Sound",1964],
+    ["08:33","Wynton Kelly","Never","Undiluted",1963],
+    ["08:37","Earl Coleman","A Song For You (feat. Al Cohn, Hank Jones)","A Song For You",null],
+    ["08:44","Hank Jones","Monk's Mood","Bop Redux / Groovin' High",2009],
+    ["08:46","Thelonious Monk","I Don't Stand a Ghost of a Chance With You (Take 7)","Thelonious Himself",1957],
+    ["08:50","Mary Lou Williams","Little Joe From Chicago","Mosaic Select 30: Boogie Woogie and Blues Piano",null],
+    ["08:53","Charles Mingus","I Can't Get Started","Mingus Plays Piano",1963],
+    ["08:57","Django Reinhardt","Swing Dynamique","Django Reinhardt On Vogue: Complete Edition",null]
+  ]
+}

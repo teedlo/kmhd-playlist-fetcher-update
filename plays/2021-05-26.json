@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-05-26",
+  "plays": [
+    ["06:00","Miles Davis","Someday My Prince Will Come","Someday My Prince Will Come",null],
+    ["06:00","JAS_int","JAS_intro","Someday My Prince Will Come",null],
+    ["06:09","Matthew Halsall","Mary Emma Louise","Fletcher Moss Park",null],
+    ["06:16","Brandee Younger and Dezron Douglas","You Make Me Feel Brand New","Force Maejure",null],
+    ["06:22","Cinematic Orchestra","Evolution","Evolution",null],
+    ["06:29","Yusef Lateef","Taboo","Yusef at Cranbrook",null],
+    ["06:38","Brad Mehldau","When It Rains","Largo",null],
+    ["06:44","McCoy Tyner","Contemplation","The Real McCoy",null],
+    ["06:54","Nujabes","Spiritual State (feat. Uyama Hiroto)","Spiritual State",null],
+    ["12:05","The Breathing Effect","Moki Dreams of Brazil","single",null],
+    ["12:11","Kutiman","Zeelim","6AM",null],
+    ["12:14","Madlib","Road of the Lonely Ones","Single",null],
+    ["12:18","Jahari Massamba Unit","Riesling Pour Robert (feat. Madlib and Karriem Riggins)","Pardon My French",null],
+    ["12:23","Joe Armon Jones","Pray (Edit)","Pray EP",null],
+    ["12:28","Teebs","Shells","Anicca",null],
+    ["12:31","Ash Walker","3ft Above (feat. Yazz Ahmed)","Ash Walker meets Sweatshop Sound System",null],
+    ["12:34","Bohren and Der Club of Gore","Deine Kusine","Patchouli Blue",null],
+    ["12:37","Sam Gendel and Sam Wilkes","GREETINGS TO IDRIS","Music for Saxophone and Bass Guitar",null],
+    ["12:43","John Carroll Kirby","Rainmaker","Septet",null],
+    ["12:51","Nicholas Payton","Junie's Boogie","Afro-Caribbean Mixtape",null],
+    ["12:57","Limousine","Colombus","single",null]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-08-15",
+  "plays": [
+    ["07:00","Art Blakey & The Jazz Messengers","Gee Baby Ain't I Good to You","Jazz Messengers",1960],
+    ["07:05","Miles Davis","Stella By Starlight","1958 Miles",1958],
+    ["07:10","Bill Evans Trio","All of You (Take 2)","Sunday At the Village Vanguard",1961],
+    ["07:19","The Vanguard Jazz Orchestra","Body and Soul","Monday Night Live At the Village Vanguard",2008],
+    ["07:26","Anita O'Day","A Song For You","I Get A Kick Out Of You",null],
+    ["07:30","Duke Pearson","Scrap Iron","The Right Touch",1967],
+    ["07:35","Brian Blade & The Fellowship Band","Stoner Hill","Season of Changes",null],
+    ["07:39","Ari Hoenig, Danton Boller, Jonathan Kreisberg, Tigran Hamasyan & Will Vinson","Remembering","Ari Hoenig Punkbop - Live At Smalls",2010],
+    ["07:49","Cedar Walton","Smoke Gets in Your Eyes","The Promise Land",2001],
+    ["07:56","Barry Harris","My Ideal","The Bird of Red and Gold",null],
+    ["08:00","Cécile McLorin Salvant","I Didn't Know What Time It Was","WomanChild",2013],
+    ["08:07","Chet Baker","My Funny Valentine","Chet Baker in Tokyo (The Complete Concert)",1987],
+    ["08:21","Dave Braham","Blue Gardenia","Blue Gardenia Featuring Eric Johnson",2007],
+    ["08:26","Gerry Mulligan Sextet","Night Lights","Night Lights",1963],
+    ["08:31","Ben Webster & Joe Zawinul","Come Sunday","Soulmates",1963],
+    ["08:36","Lee Morgan","Ceora","Cornbread",1963],
+    ["08:44","Larry Goldings","Moodbird [Moonbird]","Organ-ized • An All-Star Tribute To The Hammond B3 Organ",null],
+    ["08:51","George Shearing","I Didn't Know What Time It Was","Verve Jazz Masters 57: George Shearing",1963],
+    ["08:55","Paul Desmond","O Gato","Bossa Antigua",1964]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-10-30",
+  "plays": [
+    ["07:00","Claude Thornhill Orchestra","Polka Dots and Moonbeams","The Real Birth of The Cool",null],
+    ["07:04","Miles Davis","Israel","Birth of the Cool",1957],
+    ["07:06","Zoot Sims","Ill Wind","Zoot Sims Goes To Jazzville",null],
+    ["07:11","Wardell Gray","April Skies","Wardell Gray Memorial, Volume 2",null],
+    ["07:14","Lester Young","I Can't Get Started (Birdland 1953)","The President: Volume Six of Six",null],
+    ["07:22","Herb Ellis","Detour Ahead (feat. Johnny Frigo, Mel Rhyne)","Roll Call",null],
+    ["07:31","Kenny Burrell","Chitlins Con Carne","Midnight Blue",1963],
+    ["07:36","Gerry Mulligan","The Cat Walk","Gerry Mulligan Meets Ben Webster",1959],
+    ["07:43","Oscar Peterson","Sweet Lorraine","Pastel Moods",1954],
+    ["07:46","Flip Phillips","Nancy (With The Laughing Face)","Spanish Eyes",1997],
+    ["07:51","Stan Getz","Falling In Love","Voyage",null],
+    ["08:00","Chet Baker","Deep In a Dream","Deep In a Dream of You",null],
+    ["08:07","Charlie Haden","Echi","Silence",1987],
+    ["08:13","Tadd Dameron","Soultrane","Mating Call",1957],
+    ["08:19","Erroll Garner","Laura","The Complete Savoy Master Takes",1998],
+    ["08:23","Teddy Wilson","You Took Advantage of Me","For Quiet Lovers",1955],
+    ["08:27","Coleman Hawkins","Just One More Chance (feat. Earl Hines)","The Essential Keynote Collection 6: The Complete Coleman Hawkins",null],
+    ["08:32","Ahmad Jamal Trio","I Just Can't See For Lookin","Count 'Em 88",1956],
+    ["08:34","George Shearing Trio","In Your Own Sweet Way","The MPS Trio Sessions",null],
+    ["08:41","Charlie Haden & Hampton Hawes","Rain Forest","As Long As There's Music",null],
+    ["08:47","Stan Getz & Albert Dailey","Spring Can Really Hang You Up The Most","Poetry",null],
+    ["08:54","Keith Jarrett","Köln, January 24, 1975, Pt. IIc","The Köln Concert (Live)",1975]
+  ]
+}

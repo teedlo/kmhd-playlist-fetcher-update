@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-06-27",
+  "plays": [
+    ["07:00","Duke Pearson","I Don't Care Who Knows It (feat. Andy Bey)","I Don't Care Who Knows It",1970],
+    ["07:03","Grant Green","Freedom March","Sunday Mornin'",1961],
+    ["07:12","Freddie Hubbard","Mirrors","Breaking Point",1964],
+    ["07:19","Thad Jones & Mel Lewis","Ambiance","Potpourri",null],
+    ["07:26","Wayne Shorter","502 Blues","Adam's Apple",1966],
+    ["07:33","Thelonious Monk","I Let a Song Go Out of My Heart","Plays Duke Ellington",1955],
+    ["07:40","John McLaughlin","Goodbye Pork Pie Hat","My Goal's Beyond",1971],
+    ["07:43","Don Braden","Moonglow","Organic",1995],
+    ["07:48","Coleman Hawkins","More Than You Know","The Hawk Relaxes",1961],
+    ["07:53","Mal Waldron & Jim Pepper","Ruby, My Dear","Art of The Duo",null],
+    ["08:00","Lee Konitz","Stardust","Yes, Yes Nonet",1979],
+    ["08:06","Bill Evans Trio","Detour Ahead (Take 2)","Waltz for Debby",1961],
+    ["08:14","Kenny Drew Trio","Blues For Nica","Kenny Drew Trio (ft. Paul Chambers & Philly Joe Jones)",1956],
+    ["08:20","Richard \"Groove\" Holmes","Black Groove (feat. Les McCann)","Somethin' Special (feat. Les McCann)",1962],
+    ["08:26","Roy Hargrove","Strasbourg / St. Denis","Earfood",2008],
+    ["08:31","Anita O'Day","You Took Advantage of Me","Complete Signature & London Recordings",null],
+    ["08:33","Teddy Wilson","Ain't Misbehavin'","1946",1998],
+    ["08:36","Django Reinhardt & The Quintet of the Hot Club of France","(It's Only a) Paper Moon","Djangology",1993],
+    ["08:38","Dizzy Gillespie & Sarah Vaughan","Lover Man","Rebop: The Savoy Originals",1945],
+    ["08:43","Lionel Hampton & His Just Jazz All Stars","Trick or Treat","You Better Know It!!!",1964],
+    ["08:49","Erroll Garner","Exactly Like You","Contrasts",1950],
+    ["08:52","Coleman Hawkins","Thanks For The Misery","Coleman Hawkins Meets The Big Sax Section",null],
+    ["08:57","Artie Shaw & His Gramercy Five","Special Delivery Stomp","Complete Gramercy 5 Sessions",1972]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-11",
+  "plays": [
+    ["07:00","Lester Young","These Foolish Things","The Complete Aladdin Recordings of Lester Young",null],
+    ["07:03","June Christy & The Kentones","Wrap Your Troubles In Dreams","The Capitol Transcriptions 1945-1946",2020],
+    ["07:06","Quincy Jones","Sermonette","This Is How I Feel About Jazz",1957],
+    ["07:12","Wynton Kelly Sextet","Kelly Blue","Kelly Blue",1959],
+    ["07:23","McCoy Tyner","Days of Wine and Roses","Night of Ballads and Blues",1963],
+    ["07:27","Cannonball Adderley & Milt Jackson","The Sidewalks of New York","Things Are Getting Better",1958],
+    ["07:33","Dexter Gordon","Body and Soul (feat. Teddy Wilson, NHOP, Bjarne Rostvold)","Happy Birthday",null],
+    ["07:38","Jimmy Raney & Bob Brookmeyer","Isn't It Romantic","Jimmy Raney Featuring Bob Brookmeyer",1955],
+    ["07:43","Charlie Haden","Echi","Silence",1987],
+    ["07:49","Larry Goldings, Peter Bernstein & Bill Stewart","Peace","Ramshackle Serenade",2014],
+    ["07:56","Claude Thornhill Orchestra","Polka Dots and Moonbeams","The Real Birth of The Cool",null],
+    ["08:00","Cliff Smalls","Blues In The Afternoon","The Complete Master Jazz Piano Series",null],
+    ["08:07","Buck Clayton","On The Sunny Side of The Street","The Complete H.R.S. Sessions",null],
+    ["08:10","Milt Jackson, Oscar Peterson & Ray Brown","The More I See You","What's Up? - The Very Tall Band (Live)",2007],
+    ["08:20","Lee Konitz & Bill Evans","How Deep Is The Ocean","Lee Konitz Meets Keith Jarrett, Chet Baker & Bill Evans - Live In Europe",null],
+    ["08:26","Cécile McLorin Salvant","I Didn't Know What Time It Was","WomanChild",2013],
+    ["08:32","Miles Davis Sextet","Someday My Prince Will Come (feat. John Coltrane, Hank Mobley, Wynton Kelly, Paul Chambers & Jimmy Cobb)","Someday My Prince Will Come",1961],
+    ["08:42","Johnny Costa","Then Your Heart Is Full of Love","Johnny Costa Plays Mister Rogers' Neighborhood Jazz",1982],
+    ["08:45","Joey DeFrancesco","I Don't Wanna Be Kissed","One for Rudy",2013],
+    ["08:49","Coleman Hawkins","Poor Butterfly","At Ease With Coleman Hawkins",1960],
+    ["08:55","Tigran Hamasyan","Aragatz","For Gyumri - EP",2018]
+  ]
+}

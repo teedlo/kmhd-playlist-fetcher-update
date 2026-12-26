@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-08-01",
+  "plays": [
+    ["07:00","Joe Farrell","When You're Awake","Sonic Text",1979],
+    ["07:07","Wynton Marsalis","I Can't Get Started","Tune In Tomorrow... The Original Soundtrack",1990],
+    ["07:13","Coleman Hawkins","Moonglow","The Hawk Relaxes",1961],
+    ["07:19","J.J. Johnson","Co-Op","Origins: The Savoy Sessions",1955],
+    ["07:22","Bud Powell","Celia","Jazz Giant",1961],
+    ["07:26","John Coltrane","Naima","Giant Steps",1960],
+    ["07:31","Kenny Burrell & Jimmy Smith","Fever","Blue Bash",1956],
+    ["07:36","Bob James","James","Straight Up",1996],
+    ["07:42","Blossom Dearie","Some Other Time","Blossom Dearie Sings Comden and Green",1959],
+    ["07:46","John Lewis & Sacha Distel","Dear Old Stockholm","Afternoon In Paris",1958],
+    ["07:53","Tony Fruscella, Brew Moore & Stan Getz","Round-Up Time","The 1954 Unissued Atlantic Session",2013],
+    ["08:00","Mel Brown, Jof Lee, Tim Gilson","Leroy's Lullaby","Live at Classic Pianos",null],
+    ["08:06","Ike Quebec","Blues for Charlie","Blue & Sentimental",1962],
+    ["08:13","Billy Preston","The Masquerade Is Over","The Complete Vee-Jay Recordings",2002],
+    ["08:17","Jack Sheldon","It's Only a Paper Moon","The Quartet & The Quintet",null],
+    ["08:25","Michel Graillier","Dream Drops (ft. Chet Baker)","Dream Drops",null],
+    ["08:30","Larry Goldings, Peter Bernstein & Bill Stewart","Simple as That","Ramshackle Serenade",2014],
+    ["08:37","Oscar Peterson Trio","Tin Tin Deo (Live)","Exclusively for My Friends: Action, Vol. I (Live)",1968],
+    ["08:43","Mel Lewis","A Child Is Born","Mel Lewis and Friends",null],
+    ["08:50","Ray Bryant","Con Alma","Con Alma",null],
+    ["08:57","Stan Getz & João Gilberto","Corcovado (Quiet Nights of Quiet Stars) (Single)","Getz/Gilberto (Expanded Edition)",1964]
+  ]
+}

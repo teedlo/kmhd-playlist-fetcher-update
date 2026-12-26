@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-10-23",
+  "plays": [
+    ["07:00","Gerry Mulligan","Night Lights","Night Lights",1963],
+    ["07:03","Ahmad Jamal","Night Mist Blues","At the Blackhawk (Live)",1961],
+    ["07:10","Chet Baker","If You Could See Me Now","Deep In a Dream of You",null],
+    ["07:18","The Nat \"King\" Cole Trio","Prelude In C Sharp Minor","The Complete Capitol Recordings of the Nat King Cole Trio",1992],
+    ["07:21","Barry Harris","My Ideal","The Bird of Red and Gold",null],
+    ["07:25","Chris Anderson","A Fellow Needs A Girl","My Romance",null],
+    ["07:29","Bobby Hutcherson, George Cables, Herbie Lewis & Philly Joe Jones","Spring Is Here","Four Seasons",1983],
+    ["07:36","Hank Jones","A Woman Is a Sometime Thing","Porgy and Bess",1959],
+    ["07:39","Art Farmer","I Love You","Modern Art",1958],
+    ["07:46","Hazel Scott","Peace Of Mind","The Complete Debut Recordings",1952],
+    ["07:50","Ellis Larkins","Ill Wind","McPartland/Hines/Wilson/Larkins: Concert In Argentina",null],
+    ["07:55","Nina Simone","My Man's Gone Now","Sings the Blues",1967],
+    ["08:00","The Three Sounds","Cry Me a River","Standards",null],
+    ["08:06","Zoot Sims","That Ole Devil Called Love (feat. Jimmy Rowles, Mousey Alexander, George Mraz)","Warm Tenor",null],
+    ["08:12","Bill Evans Trio","Polka Dots And Moonbeams","The Last Waltz - The Final Recordings At Keystone Korner September 1980",2000],
+    ["08:20","James Moody and His Band","Moody's Mood For Blues","Moody",null],
+    ["08:25","Billy Taylor Trio","Give Me The Simple Life","Billy Taylor Trio",null],
+    ["08:28","The Modern Jazz Quartet","Yesterdays","The Modern Jazz Quartet",2009],
+    ["08:33","Jimmy Rowles","We Could Make Such Beautiful Music Together (feat. George Mraz and Leroy Williams)","We Could Make Such Beautiful Music Together",null],
+    ["08:40","Gerald Wilson","Black Rose","Big Band Modern",null],
+    ["08:43","Ben Webster Quintet","Makin' Whoopee","Soulville",1957],
+    ["08:47","Jof Lee, Mel Brown, Tim Gilson","Mambo Jambo","Live at: Salty's",null],
+    ["08:53","Brother Jack McDuff","More (feat. Joe Dukes, Harold Ousley, Pat Martino)","Soul Circle",null]
+  ]
+}

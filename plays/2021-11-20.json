@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-20",
+  "plays": [
+    ["07:00","Gil Evans & Steve Lacy","Paris Blues","Paris Blues",1987],
+    ["07:05","Dave Braham","Blue Gardenia","Blue Gardenia Featuring Eric Johnson",2007],
+    ["07:10","Thad Jones & Mel Lewis Orchestra","Polka Dots & Moonbeams","All My Yesterdays: The Debut 1966 Recordings at the Village Vanguard (Live)",2016],
+    ["07:14","Ted Dunbar","Hang In There","Opening Remarks",null],
+    ["07:23","Bobby Shew Quartet","Breakfast Wine","Breakfast Wine",null],
+    ["07:32","Nat \"King\" Cole & George Shearing","I Got It Bad (And That Ain't Good)","Nat King Cole Sings/George Shearing Plays",1962],
+    ["07:35","Tommy Flanagan","Smooth As The Wind","Positive Intensity",null],
+    ["07:42","Red Norvo","Can't We Be Friends","The Red Norvo Trios",null],
+    ["07:46","Urbie Green","How About You?","East Coast Jazz/6",1955],
+    ["07:49","Ahmad Jamal Trio","Beat Out One","Count 'Em 88",1956],
+    ["07:55","Paul Desmond","Bossa Antigua","Bossa Antigua",1964],
+    ["08:00","Mel Lewis","A Child Is Born","Mel Lewis and Friends",null],
+    ["08:07","Sonny Criss","When Sunny Gets Blue","The Sonny Criss Memorial Album",null],
+    ["08:10","Sarah Vaughan","Penthouse Serenade","Every Thing I Have Is Yours",1994],
+    ["08:13","Ralph Burns","Lillith (feat. Lee Konitz)","Free Forms",null],
+    ["08:17","Miles Davis","On Green Dolphin Street (feat. John Coltrane, Cannonball Adderley & Bill Evans)","1958 Miles",1958],
+    ["08:27","Bill Evans","Quiet Now","Half Moon Bay (Live)",1989],
+    ["08:32","Lee Konitz & Warne Marsh","I Can't Get Started","Lee Konitz With Warne Marsh",1955],
+    ["08:36","Charlie Parker","Old Folks","The Complete Verve Master Takes",2003],
+    ["08:40","Louis Hayes","Back Yard","Louis Hayes (feat. Nat Adderley, Yusef Lateef, Barry Harris & Sam Jones)",1960],
+    ["08:46","Randy Porter & Nancy King","Every Time We Say Goodbye","Porter Plays Porter (feat. Nancy King)",2017],
+    ["08:51","Chris Anderson","A Fellow Needs A Girl","My Romance",null],
+    ["08:55","Stan Getz","O Grande Amor","Sweet Rain",1967]
+  ]
+}

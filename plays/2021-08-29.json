@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-08-29",
+  "plays": [
+    ["07:00","Toots Thielemans","Day Dream","Images",1974],
+    ["07:06","Johnny Hodges & Billy Strayhorn","Stardust","Johnny Hodges with Billy Strayhorn and the Orchestra",1961],
+    ["07:10","Lucky Thompson & Gerard Pochonet et son Quartette","You Go to My Head","Lucky Thompson & Gerard Pochonet et son Quartette",1956],
+    ["07:15","John Coltrane","Body and Soul","Coltrane's Sound",1964],
+    ["07:22","Sarah Vaughan","Wrap Your Troubles In Dreams","The Divine One",1961],
+    ["07:24","Roy Eldridge","Wrap Your Troubles In Dreams","Roy Eldridge In Paris",null],
+    ["07:27","Shelly Manne","Slowly","2-3-4",1954],
+    ["07:33","Teddy Wilson & Marian McPartland","Lover Man","Elegant Piano",null],
+    ["07:38","Thad Jones","Let's Play One","Motor City Scene",1957],
+    ["07:46","Tommy Flanagan","Chelsea Bridge","Overseas",null],
+    ["07:50","Herbie Hancock","Dolphin Dance","Maiden Voyage",1965],
+    ["08:00","George Shearing","What Is This Thing Called Love","Jazz Moments",1963],
+    ["08:05","Ahmad Jamal","Gloria","Heat Wave",null],
+    ["08:08","Wardell Gray","April Skies","Wardell Gray Memorial, Volume 2",null],
+    ["08:11","Miles Davis","Israel","Birth of the Cool",1957],
+    ["08:13","Warne Marsh","Imagination","Chet Baker Quintet: Blues for a Reason",1984],
+    ["08:21","Wayne Shorter","House of Jade","Juju",1965],
+    ["08:28","Tigran Hamasyan","Aragatz","For Gyumri - EP",2018],
+    ["08:32","Bill Evans Trio","What Are You Doing The Rest of Your Life?","Live In Paris 1972 Vol. 1",null],
+    ["08:39","Chick Corea","Quartet No. 2, Part 1 (Dedicated to Duke Ellington)","Three Quartets",1981],
+    ["08:46","Thad Jones & Mel Lewis","Come Sunday","Live In Munich",null],
+    ["08:51","Thelonious Monk","It Don't Mean a Thing (If It Ain't Got That Swing)","Plays Duke Ellington",1955],
+    ["08:57","Duke Ellington (Cootie Williams and His Rug Cutters)","Jubilesta","The Complete 1936-1940 Variety, Vocalion and Okeh Small Group Sessions",null]
+  ]
+}

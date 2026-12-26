@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-21",
+  "plays": [
+    ["07:00","Oscar Peterson Trio","Time and Again","We Get Requests",1964],
+    ["07:05","Paul Desmond Quartet","Tangerine","Like Someone In Love",1975],
+    ["07:15","Toshiko Akiyoshi","In Your Own Sweet Way","Dedications",null],
+    ["07:21","Kenny Wheeler","Gentle Piece","Music for Large and Small Ensembles",1990],
+    ["07:30","Ray Bryant","Sometimes I Feel Like a Motherless Child","Blue Moods",null],
+    ["07:36","Monty Alexander","Just Squeeze Me (with John Clayton)","The Duke Ellington Song Book (with John Clayton)",1983],
+    ["07:44","Roy Eldridge","Wrap Your Troubles In Dreams","In Paris",null],
+    ["07:47","Benny Golson","I Fall In Love Too Easily","Take a Number from 1 to 10",1958],
+    ["07:52","Les McCann","Love For Sale","How's Your Mother? (Live In New York 1967)",null],
+    ["08:00","Cannonball Adderley","The Girl Next Door","Swingin' in Seattle Live at the Penthouse 1966-1967",2020],
+    ["08:06","Chet Baker","How Long Has This Been Going On","Embraceable You",1957],
+    ["08:09","Sonny Clark","Once In a While","Jimmy Raney & Sonny Clark: Together!",null],
+    ["08:14","Tony Fruscella, Brew Moore & Stan Getz","Round-Up Time","The 1954 Unissued Atlantic Session",2013],
+    ["08:22","Thad Jones","Whisper Not","Mad Thad",1957],
+    ["08:28","Michel Graillier","Dream Drops (feat. Chet Baker)","Dream Drops",null],
+    ["08:32","Lennie Tristano","These Foolish Things","Lennie Tristano",1955],
+    ["08:38","Red Garland","You Are Too Beautiful","Equinox",null],
+    ["08:45","Thelonious Monk","'Round Midnight","The Complete Blue Note Recordings",1951],
+    ["08:49","Teddy Wilson","Ain't Misbehavin'","Isn't It Romantic",null],
+    ["08:51","Vic Dickenson","Nice Work If You Can Get It","Vic Dickenson/Urbie Green: Slidin' Swing",null],
+    ["08:56","Eubie Blake","Charleston Rag","Jazz Piano Masters: The Second Jazz Ramble at The New School April 7, 1972",1972]
+  ]
+}

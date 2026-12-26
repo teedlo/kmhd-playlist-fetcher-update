@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2022-01-08",
+  "plays": [
+    ["07:00","Randy Porter","Every Time We Say Goodbye","Porter Plays Porter (feat. Nancy King)",2017],
+    ["07:06","Oscar Peterson","Sweet Lorraine","Pastel Moods",1954],
+    ["07:09","Gerry Mulligan Sextet","Night Lights","Night Lights (Expanded Edition)",1963],
+    ["07:14","Ben Webster","Old Folks (feat. Teddy Wilson)","The Brute & The Beautiful",null],
+    ["07:21","Lee Wiley","Someone to Watch over Me","Sings the Songs of George & Ira Gershwin & Cole Porter",1989],
+    ["07:25","Houston Person & Bill Charlap","If I Ruled the World","You Taught My Heart to Sing",2006],
+    ["07:30","Wardell Gray","Easy Living","Wardell Gray Memorial, Vol. 1",1953],
+    ["07:35","Tommy Flanagan","Smooth As The Wind","Positive Intensity (with Roy Haynes & Ron Carter)",null],
+    ["07:41","Chuck Wayne","Prospecting","The Jazz Guitarist",null],
+    ["07:44","Red Mitchell & George Cables","Tangerine (Live)","Live at Port Townsend",2005],
+    ["07:51","Jim Pepper & Claudine François","Crepuscule With Nellie","Camargue",null],
+    ["07:56","Ellis Larkins","Ill Wind","Marian McPartland / Earl Hines / Teddy Wilson / Ellis Larkins: Concert In Argentina",null],
+    ["08:00","Jof Lee, Mel Brown, and Tim Gilson","Light and Lovely","Live at: Salty's",null],
+    ["08:08","Ray Bryant","Con Alma","Con Alma",null],
+    ["08:15","Ray Charles","It's Not Easy Bein' Green","Renaissance",null],
+    ["08:20","The Gary McFarland Orchestra","Tree Patterns (feat. Bill Evans)","The Gary Mcfarland Orchestra (feat. Bill Evans)",1963],
+    ["08:25","John Coltrane","Central Park West","Coltrane's Sound",1964],
+    ["08:29","Chris Anderson","My Romance","My Romance (with Bill Lee & Art Taylor)",null],
+    ["08:35","Jimmy Rowles & Stan Getz","The Peacocks","The Peacocks (with Jimmy Rowles)",1975],
+    ["08:41","Art Resnick Trio","A Gift","A Gift",null],
+    ["08:48","Joshua Redman","Lush Life","Walking Shadows",2013],
+    ["08:55","Magnus Öström","Weight of Death","Thread of Life",2011]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-12-02",
+  "plays": [
+    ["06:00","Yussef Kamaal","Remembrance","Black Focus",null],
+    ["06:00","JAS_int","JAS_intro","Black Focus",null],
+    ["06:09","Wayne Shorter","Water Babies","Super Nova",null],
+    ["06:14","Christian Scott Atunde Adjuah","New Heroes","The Emancipation Procrastination",null],
+    ["06:25","Sonny Clark","I'll Remember April","Sonny Clark Trio",null],
+    ["06:29","Don Randi Trio","Softly As In a Morning Sunrise","Last Night",null],
+    ["06:34","Alfa Mist","Keep On","Antiphon",null],
+    ["06:45","Bobby Hutcherson","Montara","Montara",null],
+    ["06:50","Matthew Halsall","Life","Oneness",null],
+    ["23:00","Tall Black Guy","We Rollin' for You","We Rollin' for You - Single",2020],
+    ["23:05","Tall Black Guy","We Rollin' for You (Ion Zaar Remix)","We Rollin' for You - Single",2020],
+    ["23:10","flamingosis","otaku mode","a groovy thing",null],
+    ["23:14","flamingosis","keep shining","a groovy thing",null],
+    ["23:17","flamingosis","come & get it","a groovy thing",null],
+    ["23:20","BusCrates","Turn It Out (feat. Brothermartino)","Blasting Off",2020],
+    ["23:25","Saib","Journey","Around the World",2016],
+    ["23:29","Saib","I Ran Around","Around the World",2016],
+    ["23:33","Saib","Casablanca Funk","Around the World (Remastered)",2019],
+    ["23:36","DJ Vitamin D","Chilling in the Land of Make Believe","Hard Times",2010],
+    ["23:40","DJ Vitamin D","That's One Sly Fox","Hard Times",2010],
+    ["23:43","DJ Vitamin D","Eminent Force","Hard Times",2010],
+    ["23:47","Frenic","Freedom to Live (Outro)","Return: Monomyth, Pt.3",2020],
+    ["23:50","Frenic","No Words","Return: Monomyth, Pt.3",2020],
+    ["23:56","ian's life","infomercials","thoughts and patterns and sequences",null],
+    ["23:57","ian's life","dollar bin","thoughts and patterns and sequences",null],
+    ["23:58","Vienna","New Pants, New Me","Some Alternate Timelines",2020]
+  ]
+}

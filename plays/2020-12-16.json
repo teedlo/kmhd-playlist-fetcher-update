@@ -1,0 +1,17 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-12-16",
+  "plays": [
+    ["06:00","Allen Toussaint","Bright Mississippi","The Bright Mississippi",null],
+    ["06:00","JAS_int","JAS_intro","The Bright Mississippi",null],
+    ["06:05","Ahmad Jamal Trio","The Awakening","The Awakening",null],
+    ["06:11","Art Blakey","Sunday","A Jazz Message",null],
+    ["06:19","Aaron Diehl","Christmas Star","It's Christmas on Mack Avenue",null],
+    ["06:22","Aaron Diehl","Sleigh Ride","It's Christmas on Mack Avenue",null],
+    ["06:27","Andre Previn","Ain't Misbehavin'","Plays Fats Waller",null],
+    ["06:31","Gene Ammons","Sweet Lorraine","Night Lights",null],
+    ["06:38","Billie Holiday","I've Got My Love To Keep Me Warm","Have Yourself A Jazzy Little Christmas",null],
+    ["06:42","Alan Lee","Love Song","An Australian Jazz Anthology",null],
+    ["06:52","Bobby Timmons","White Christmas","Holiday Soul",null]
+  ]
+}

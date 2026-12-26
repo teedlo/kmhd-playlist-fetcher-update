@@ -1,0 +1,14 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-01-13",
+  "plays": [
+    ["06:00","Joe Haider","SPANISH GROOVE","Reconciliation",null],
+    ["06:00","JAS_int","JAS_intro","Reconciliation",null],
+    ["06:10","Ron Carter","All Blues","All Blues",null],
+    ["06:20","Avishai Cohen","After The Big Rain feat. Lionel Loueke","After The Big Rain",null],
+    ["06:26","Quarteto Novo","Algodao","Quarteto Novo",null],
+    ["06:33","Dexter Gordon","How Deep Is The Ocean","True Blue",null],
+    ["06:43","The Kora Band","Cascades","Cascades",null],
+    ["06:50","Miles Davis","Freddie Freeloader","Kind Of Blue",null]
+  ]
+}

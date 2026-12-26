@@ -1,0 +1,32 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-10-22",
+  "plays": [
+    ["07:54","Young-Holt Unlimited","Queen of the Nile","Born Again",1971],
+    ["07:57","Blue In Green","Rainy Streets","The Break of Dawn (Remastered)",2015],
+    ["08:03","RJD2","Smoke & Mirrors","Deadringer",2002],
+    ["08:07","Boom Bip & DJ Osiris","Voodoo Science","The Low End Sequence",null],
+    ["08:13","Herbie Hancock","Riot","Speak Like a Child",1968],
+    ["08:18","Amanda Whiting","Just Blue (feat. Chip Wickham)","After Dark",2021],
+    ["08:23","Makaya McCraven","Autumn In New York","Deciphering The Message",null],
+    ["08:29","Chet Baker","Old Devil Moon","Chet Baker Sings: It Could Happen To You",1958],
+    ["08:32","Stanley Turrentine","Blues For Del","A Bluish Bag",2007],
+    ["08:36","John Young, Sam Kidd & Philip Thomas","Inch Worm","John Young Trios: The Complete Argo & Vee-Jay Recordings",2012],
+    ["08:43","The J.B.'s","These Are the J.B.'s","These Are the J.B.'s",2015],
+    ["08:48","James Brown","Down and Out In New York City (feat. The J.B.'s)","Black Caesar",1973],
+    ["08:53","Kashmere Stage Band","$$ Kash Register $$","Out of Gas",2009],
+    ["08:58","Monk Higgins","Sittin Duck","Extra Soul Perception",1968],
+    ["09:01","The Greg Foat Group","The Dancers Waltz","The Dancers at the Edge of Time",2015],
+    ["09:02","BADBADNOTGOOD","Unfolding (Momentum 73) [feat. Laraaji]","Talk Memory",2021],
+    ["09:07","Bei Bei & Shawn Lee","Little Sunrise","Into the Wind",2010],
+    ["09:11","Gaussian Curve","The Longest Road","Clouds",2015],
+    ["09:18","Nightmares On Wax","Imagineering","Shout Out! To Freedom...",2021],
+    ["09:23","J & K","By The Time I Get To Phoenix","Betwixt & Between",null],
+    ["09:26","Marion Williams","I Shall Be Released","The New Message",1969],
+    ["09:32","Donald Byrd","Chant","Chant",1979],
+    ["09:41","Lee Morgan","Once In A Lifetime","The Rajah",1966],
+    ["09:47","Sonny Clark","My Conception","My Conception",1959],
+    ["09:51","Pure Colors","Birdsong","Winter Soulstice 2020",2021],
+    ["09:55","The New Mastersounds","Tranquilo","Made for Pleasure",2015]
+  ]
+}

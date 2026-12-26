@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-06",
+  "plays": [
+    ["07:00","Coleman Hawkins & Ben Webster","Tangerine","Coleman Hawkins Encounters Ben Webster",1959],
+    ["07:06","Bill Charlap","Big Stuff","Somewhere - The Songs of Leonard Bernstein",2004],
+    ["07:11","The Three Sounds","Girl Talk","Groovin' Hard: Live at the Penthouse 1964-1968 (feat. Gene Harris)",2017],
+    ["07:19","Tommy Flanagan","Eclypso","Overseas",null],
+    ["07:25","Oscar Peterson","Blue Moon","Pastel Moods",1952],
+    ["07:27","Duke Pearson","Scrap Iron","The Right Touch",1967],
+    ["07:33","Freddie Hubbard","Mirrors","Breaking Point",1964],
+    ["07:39","Billie Holiday","You Don't Know What Love Is","Lady In Satin",1958],
+    ["07:43","Ezra Weiss","Blues for Shirley","The Shirley Horn Suite",2011],
+    ["07:50","Chet Baker & Paul Bley","How Deep is The Ocean","Diane",1985],
+    ["07:56","Herb Geller","Silver Rain","Herb Geller Plays",1954],
+    ["08:00","Jim Pepper","Polka Dots and Moonbeams","Dakota Song",1987],
+    ["08:07","The J.J. Johnson Quintet","It Might as Well Be Spring","J Is for Jazz",1956],
+    ["08:12","Sonny Rollins","I Can't Get Started","The Complete Night At The Village Vanguard",1957],
+    ["08:17","Jimmy Raney & Jim Hall","Morning of the Carnival","Two Jims & Zoot",1964],
+    ["08:22","Stan Getz","You're Blasé","The Steamer",1956],
+    ["08:26","Teddy Wilson","I Didn't Know What Time It Was","Three Little Words (The Definitive Black & Blue Sessions (Nice, France 1976))",1976],
+    ["08:31","Erroll Garner","Teach Me Tonight","Concert By the Sea",1955],
+    ["08:34","Andy Kirk & Mary Lou Williams","Twinklin'","Mary's Idea",null],
+    ["08:37","The King Cole Trio","What Is This Thing Called Love","V-Discs",null],
+    ["08:42","Sonny Criss","Saturday Morning (with Hampton Hawes)","The Sonny Criss Memorial Album",null],
+    ["08:46","James Moody","I'm In The Mood For Love (aka Moody's Mood for Love)","The Very Best of Prestige Records (Prestige 60th)",2009],
+    ["08:49","Charlie Ventura","There's No You","The Complete Verve/Clef Charlie Ventura & Flip Phillips Studio Sessions",null],
+    ["08:53","Wayne Shorter","House of Jade","Juju",1965]
+  ]
+}

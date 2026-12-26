@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-27",
+  "plays": [
+    ["07:00","Duke Ellington","Jumpin' Room Only","Jazz Tribune No. 60: The Indispensable Duke Ellington and The Small Groups, Vol. 9/10 (1940-1946)",null],
+    ["07:03","Urbie Green","Lullaby of Birdland","Vic Dickenson/Urbie Green: Slidin' Swing",null],
+    ["07:10","Tal Farlow","Autumn in New York","Verve Jazz Masters 41: Tal Farlow",1954],
+    ["07:15","Curtis Fuller Quintet","Love Your Spell Is Everywhere","Blues-ette (feat. Benny Golson, Tommy Flanagan, Al Harewood & Jimmy Garrison)",1959],
+    ["07:23","Miles Davis","Darn That Dream (feat. Kenny \"Pancho\" Hagood)","Birth of The Cool",1950],
+    ["07:26","Johnny Hodges and His Orchestra","Gone With the Wind","Blues-a-Plenty",1954],
+    ["07:29","Benny Carter Quartet","Summer Serenade","Summer Serenade",1980],
+    ["07:34","Erroll Garner","Rosalie","The Complete Savoy Master Takes",1998],
+    ["07:37","Billie Holiday","How Deep Is the Ocean?","The Complete Billie Holiday On Verve 1945 - 1959",1958],
+    ["07:41","Kenny Burrell & Jimmy Smith","Fever","Blue Bash",1963],
+    ["07:46","Johnny Smith","Walk, Don't Run!","Walk, Don't Run!",2005],
+    ["07:49","Lenny Breau","Beautiful Love","Lenny Breau - Last Sessions",1984],
+    ["07:55","Bill Charlap Trio","Rocker","Live At the Village Vanguard",2007],
+    ["08:00","Gary Burton & Chick Corea","Falling Grace","Crystal Silence",1972],
+    ["08:03","Bill Evans Trio & Orchestra","Granadas","Bill Evans Trio with Symphony Orchestra",1965],
+    ["08:09","Branford Marsalis","Dienda","Royal Garden Blues",1986],
+    ["08:16","Mel Brown, Jof Lee, Tim Gilson","Some Other Time","Live at Classic Pianos",null],
+    ["08:25","Joe Lovano & Hank Jones","Lotus Blossom","Lush Life",2000],
+    ["08:31","Doris Day & André Previn","My One and Only Love","Duet",1962],
+    ["08:35","Marc Johnson & Eliane Elias","Swept Away","Swept Away",2012],
+    ["08:41","Jimmy Rowles","Georgia On My Mind","We Could Make Such Beautiful Music Together (CD version)",null],
+    ["08:46","Timeless All-Stars","Christina","Timeless Heart",1983],
+    ["08:50","Ahmad Jamal Trio","I Just Can't See For Lookin","Count 'Em 88",1956],
+    ["08:53","Brad Mehldau","When It Rains","Largo",2002]
+  ]
+}

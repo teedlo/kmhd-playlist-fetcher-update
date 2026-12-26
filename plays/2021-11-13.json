@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-11-13",
+  "plays": [
+    ["07:00","Bill Evans","When I Fall In Love","The Secret Sessions: Recorded At the Village Vanguard (1966-1975) [Live]",1996],
+    ["07:05","Chet Baker","Broken Wing","Chet Baker in Tokyo (The Complete Concert)",1987],
+    ["07:15","Cannonball Adderley & Nancy Wilson","The Masquerade Is Over","Nancy Wilson & Cannonball Adderley",1962],
+    ["07:20","Duke Ellington & John Coltrane","In a Sentimental Mood","Duke Ellington & John Coltrane",1963],
+    ["07:24","Jim Pepper & Claudine François","Crepuscule With Nellie","Camargue",null],
+    ["07:29","Eddie Daniels","Passion Flower (feat. Hank Jones, Kenny Washington & Richard Davis)","Mean What You Say (feat. Hank Jones, Kenny Washington & Richard Davis)",2005],
+    ["07:35","John Coltrane","Stairway to the Stars","The Heavyweight Champion: The Complete Atlantic Recordings",1987],
+    ["07:39","Frank Morgan & George Cables","Blue In Green","Double Image",null],
+    ["07:42","Ben Webster, Jimmy Rowles, Red Mitchell, Stan Levey","Where Are You?","Bill Harris and Friends",1957],
+    ["07:47","Tommy Flanagan, Peter Washington, Albert \"Tootie\" Heath","Sunset and The Mockingbird (Sept. 24, 2001)","A Great Night In Harlem",null],
+    ["07:55","Earl Hines","It Don't Mean a Thing","Earl Hines Plays Duke Ellington, Vol. II",1972],
+    ["08:00","Teddy Charles Sextet","Stardust","Salute to Hamp",1958],
+    ["08:05","Chris Anderson","So Blue","Love Locked Out",null],
+    ["08:12","Zoot Sims","You Go To My Head","Warm Tenor (with Jimmy Rowles, George Mraz, Mousey Alexander)",null],
+    ["08:17","Frank Wess Quartet","Gone With The Wind","The Frank Wess Quartet",null],
+    ["08:24","Chet Baker","Sad Walk","Chet In Paris, Vol. 1: Featuring Dick Twardzik",1988],
+    ["08:29","Lester Young & Oscar Peterson Trio","Indiana","Verve Jazz Masters",1994],
+    ["08:36","Bobby Hutcherson, George Cables, Herbie Lewis & Philly Joe Jones","All of You","Four Seasons",1983],
+    ["08:42","Brad Mehldau","Dear Prudence","Largo",2002],
+    ["08:47","Dave Braham","That's All","Blue Gardenia Featuring Eric Johnson",2007],
+    ["08:53","Pat Martino","Eyes","Starbright",1976],
+    ["08:56","Eliane Elias","Chega de Saudade","Bossa Nova Stories",2008]
+  ]
+}

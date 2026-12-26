@@ -1,0 +1,29 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-18",
+  "plays": [
+    ["07:00","Grant Green","Idle Moments","Idle Moments",1965],
+    ["07:15","Lucky Thompson","Tricotism","Tricotism",null],
+    ["07:20","Mel Lewis","A Child Is Born","Mel Lewis and Friends",null],
+    ["07:26","The George Shearing Trio","Old Folks","The MPS Trio Sessions",null],
+    ["07:31","Barry Harris","My Ideal","The Bird of Red and Gold",null],
+    ["07:35","J.J. Johnson & Marian McPartland","The Christmas Song","An NPR Jazz Christmas with Marian McPartland and Friends",null],
+    ["07:38","Donald Byrd","Cristo Redentor","A New Perspective",1963],
+    ["07:44","Miles Davis","All Blues","Kind of Blue",1959],
+    ["07:56","Ellis Marsalis","Christmas Time Is Here","A New Orleans Christmas Carol",2011],
+    ["08:00","Ben Webster Quintet","Makin' Whoopee","Soulville",1957],
+    ["08:05","Lester Young","Polka Dots And Moonbeams","Pres",1956],
+    ["08:08","Sir Roland Hanna","In a Sentimental Mood","Duke Ellington Piano Solos",1991],
+    ["08:12","Benny Carter","When Your Lover Has Gone","3,4,5: The Verve Small Group Sessions",1991],
+    ["08:17","Bill Charlap, Sean Smith & Bill Stewart","'39 Worlds Fair","Distant Star",1997],
+    ["08:23","Bill Evans","Santa Claus Is Coming to Town","Have Yourself a Jazzy Little Christmas",1989],
+    ["08:27","Earl Hines","You Took Advantage of Me","The Complete Master Jazz Piano Series",null],
+    ["08:30","Darrell Grant","Silent Night","An NPR Jazz Christmas with Marian McPartland and Friends",null],
+    ["08:34","Art Farmer","Darn That Dream","Modern Art",1956],
+    ["08:38","Eddie Daniels","Passion Flower (feat. Hank Jones, Kenny Washington & Richard Davis)","Mean What You Say (feat. Hank Jones, Kenny Washington & Richard Davis)",2005],
+    ["08:45","Chet Baker & Christopher Mason","The First Noel","Silent Nights",1986],
+    ["08:47","Kenny Drew","Afternoon in Paris","Svend Asmussen: Prize Winners  (feat. Niels-Henning Ørsted Pedersen & Kenny Drew)",2013],
+    ["08:52","Flip Phillips","Stompin' at The Savoy","A Melody From The Sky",null],
+    ["08:56","Ray Bryant","'Round Midnight","Con Alma",null]
+  ]
+}

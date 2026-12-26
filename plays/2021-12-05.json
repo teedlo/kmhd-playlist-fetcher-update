@@ -1,0 +1,32 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-05",
+  "plays": [
+    ["07:00","Ronnell Bright","Gone With The Wind (feat. Kenny Burrell, Leonard Gaskin)","Bright's Spot",null],
+    ["07:04","Teddy Wilson","Stars Fell On Alabama","I Got Rhythm",1956],
+    ["07:07","Cannonball Adderley Quintet","Stars Fell On Alabama","Cannonball Adderley Quintet In Chicago",1956],
+    ["07:14","Lee Konitz","I Remember You","Tenorlee",1978],
+    ["07:21","Stan Getz","Summertime","Nobody Else But Me",1994],
+    ["07:28","André Previn","Ain't Misbehavin'","André Previn Plays Fats Waller",null],
+    ["07:32","Chet Baker","Love Nest","Chet Baker Quarter Featuring Russ Freeman",1994],
+    ["07:37","Russ Freeman","Yesterday's Gardenias","Mosaic Select 19: The Pacific Jazz Piano Trios",null],
+    ["07:40","Kenny Burrell","Soft Winds","A Night At the Vanguard",1958],
+    ["07:44","Ahmad Jamal","Gloria","Heat Wave",null],
+    ["07:47","The Modern Jazz Quartet","But Not for Me","Django",1955],
+    ["07:50","George Shearing","In Your Own Sweet Way","The MPS Trio Sessions",null],
+    ["07:57","Joe Williams","Honeysuckle Rose","Something Old, New and Blue (also released as One More For My Baby)",1998],
+    ["08:00","George Cables","Morning Song","Cables' Vision",1979],
+    ["08:07","Jimmy Rowles","We Could Make Such Beautiful Music Together","We Could Make Such Beautiful Music Together",null],
+    ["08:13","Urbie Green","Love Locked Out","East Coast Jazz/6",1955],
+    ["08:16","Ella Fitzgerald","I Concentrate on You","Ella Fitzgerald Sings the Cole Porter Songbook (Expanded Edition)",1956],
+    ["08:20","Tommy Flanagan","Sunset and The Mockingbird","A Great Night In Harlem",null],
+    ["08:27","Frank Morgan","Crescendo Blues","Frank Morgan",1955],
+    ["08:33","The Shorty Rogers Quintet","I've Never Been In Love Before","The Shorty Rogers Quintet (With Guest Vocalist Jeri Southern)",1962],
+    ["08:37","Toots Thielemans","Day Dream","Images",1974],
+    ["08:43","Sarah Vaughan","I Could Write a Book","You're Mine You",1962],
+    ["08:46","Chris Anderson","I Could Write a Book","My Romance",null],
+    ["08:50","The Nat \"King\" Cole Trio","How High The Moon","The Complete Capitol Recordings of the Nat King Cole Trio",1992],
+    ["08:52","Wild Bill Davis","Come Sunday","Guy Lafitte & Wild Bill Davis: Lotus Blossom",null],
+    ["08:56","Dave Frishberg","Willie The Weeper","Solo and Trio",null]
+  ]
+}

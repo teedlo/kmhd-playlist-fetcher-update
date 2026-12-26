@@ -1,0 +1,27 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-19",
+  "plays": [
+    ["07:00","Barry Harris","Sweet and Lovely","The Bird of Red and Gold",null],
+    ["07:05","Bob Brookmeyer","Santa Claus Blues","The Capitol Vaults Jazz Series: Bob Brookmeyer",2004],
+    ["07:11","Thelonious Monk","Ruby, My Dear (feat. John Coltrane)","The Complete 1957 Riverside Recordings",1961],
+    ["07:18","Herb Ellis","Detour Ahead (feat. Johnny Frigo & Melvin Rhyne)","Roll Call",null],
+    ["07:27","Randy Porter","It Came Upon a Midnight Clear","Midnight Clear",2007],
+    ["07:31","Bill Evans","What Are You Doing The Rest of Your Life","Live In Paris 1972 Vol. 1",null],
+    ["07:37","Grant Green","Street of Dreams","Street of Dreams",1964],
+    ["07:46","Chet Baker & Christopher Mason","Silent Night, Pt. 2","Silent Nights",1986],
+    ["07:51","Mary Lou Williams","Baby Man","Free Spirits",1976],
+    ["08:00","Wayne Shorter","502 Blues","Adam's Apple",1966],
+    ["08:07","Eddie Harris","The Shadow of Your Smile","The In Sound",1966],
+    ["08:12","Ben Webster","Days of Wine and Roses","The Jeep Is Jumping",1965],
+    ["08:17","Billie Holiday","More Than You Know (with Teddy Wilson and His Orchestra)","Lady Day: The Complete Billie Holiday On Columbia (1933-1944)",1999],
+    ["08:21","Teddy Wilson","How High The Moon","Central Avenue Blues: The Complete All-Star Sextette & V-Disc Sessions",null],
+    ["08:24","Ella Fitzgerald","Lush Life (feat. Oscar Peterson)","Ella Fitzgerald Sings the Duke Ellington Song Book (feat. Duke Ellington and His Orchestra)",1957],
+    ["08:28","George Shearing","Away In a Manger","An NPR Jazz Christmas with Marian McPartland and Friends",null],
+    ["08:31","Oscar Peterson","Christmas Waltz","An Oscar Peterson Christmas",1995],
+    ["08:38","Chet Baker","Sleeping Susan","On a Misty Night",1996],
+    ["08:47","Paul Desmond","You Go To My Head","First Place Again",1959],
+    ["08:53","Mary Lou Williams","Amy","A Keyboard History",1955],
+    ["08:58","Don Byron","Bounce of The Sugar Plum Fairies","Bug Music",1996]
+  ]
+}

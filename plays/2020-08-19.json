@@ -1,0 +1,30 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2020-08-19",
+  "plays": [
+    ["23:00","Natural Order","Tempest","Shibuya",2020],
+    ["23:02","Natural Order","Nights","Shibuya",2020],
+    ["23:05","Natural Order","Shibuya","Shibuya",2020],
+    ["23:09","steps","moonlight steps","mizu",null],
+    ["23:11","steps","ocean life","mizu",null],
+    ["23:13","steps","backstroke","mizu",null],
+    ["23:14","Sixfingerz","Footprints","Silent Storm",2020],
+    ["23:16","Sixfingerz","Breeze","Silent Storm",2020],
+    ["23:21","Sixfingerz","Sol","Silent Storm",2020],
+    ["23:24","ian'slife","for starters","thoughts in patterns and sequences",null],
+    ["23:26","ian'slife","up late","thoughts in patterns and sequences",null],
+    ["23:28","ian'slife","thought loops","thoughts in patterns and sequences",null],
+    ["23:30","The Expert","Ravensdale","Excursions",2019],
+    ["23:32","The Expert","Violet Sun","Excursions",2019],
+    ["23:34","The Expert","Vacuum","Excursions",2019],
+    ["23:37","2 Mello","Dirty Intro","Mindstreaming, Vol. 1",2018],
+    ["23:38","2 Mello","Kaiju Things","Mindstreaming, Vol. 1",2018],
+    ["23:42","2 Mello","Cruise in Neon","Mindstreaming, Vol. 1",2018],
+    ["23:44","Pig Pen","Showbiz Kid","Vino",2020],
+    ["23:46","Pig Pen","Roulette of Love","Vino",2020],
+    ["23:48","Pig Pen","Vino","Vino",2020],
+    ["23:50","Poldoore","A Higher Intelligence","The Day After",2016],
+    ["23:54","Poldoore","A Beautiful Eve","The Day After",2016],
+    ["23:59","Poldoore","Corn Syrup","The Day After",2016]
+  ]
+}

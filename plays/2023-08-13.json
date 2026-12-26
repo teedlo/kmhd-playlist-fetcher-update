@@ -1,0 +1,17 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2023-08-13",
+  "plays": [
+    ["06:00","Toshiko Akiyoshi","In Your Own Sweet Way","Dedications",null],
+    ["06:06","Benny Carter Quartet","Summer Serenade","Summer Serenade",1980],
+    ["06:10","Bill Evans Trio","Gloria's Step (Take 2)","Sunday at The Village Vanguard",1959],
+    ["06:16","Chet Baker","My Funny Valentine","Chet Baker in Tokyo (The Complete Concert)",1987],
+    ["06:30","Hank Jones","Favors","Favors (Live in Osaka, Japan, May 1996)",1997],
+    ["06:36","Chico Hamilton Trio","Blues On The Rocks","Chico Hamilton Trio",null],
+    ["06:39","Sonny Criss","Saturday Morning","Saturday Morning",null],
+    ["06:45","Wardell Gray","Easy Living","Wardell Gray Memorial, Vol. 1",1953],
+    ["06:49","Chris Anderson","So In Love","My Romance",null],
+    ["06:54","James P. Johnson","Over The Bars","Snowy Morning Blues",1991],
+    ["06:57","Willie \"The Lion\" Smith","That's a Plenty","Chronological Classics: 1937-1938",null]
+  ]
+}

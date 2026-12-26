@@ -1,0 +1,25 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2021-12-28",
+  "plays": [
+    ["19:02","Jessica J Williams, pianist and composer","Soldaji","Touch",2010],
+    ["19:09","The Don Sickler Quintet","Gone But Not Forgotten","Reflections",2002],
+    ["19:14","Nick Finzer","Steadfast","The Chase",2015],
+    ["19:21","David Watson's Re-Birthing the Cool, Bebop N Beyond","Early Autumn","The Ludlow Affair",2020],
+    ["19:27","Michael Dease","The Release","Coming Home",2013],
+    ["19:33","Clifford Brown","Easy Living","The Best of Clifford Brown",1953],
+    ["19:36","Project Trio","Sloeberry Jam","Instrumental",2014],
+    ["19:40","Danilo Perez","Rays and Shadows","Across the Crystal Sea",null],
+    ["19:51","Roberto Occhipinti","Another Star","Stabilimento",2016],
+    ["19:56","Steve Sandberg","Eusebio","Alaya",2017],
+    ["20:04","Thelonious Monk","Ugly Beauty (Take 4)","Underground",1968],
+    ["20:12","The Ocular Concern","Biannual / Biennial","The Lost Album",2020],
+    ["20:19","Andy Sheppard Quartet","Romaria","Romaria",2018],
+    ["20:25","David Friesen & Glen Moore","Return","Bactrian",2015],
+    ["20:34","Mike Longo Trio","Still Water","To My Surprise",2011],
+    ["20:40","Stanley Turrentine","God Bless the Child","The Best of...: The Blue Note Years",1989],
+    ["20:44","Dominick Farinacci","Midnight Embrace","Dawn of Goodbye",2011],
+    ["20:51","Kevin Mahogany","I Can't Get Next to You","Pride and Joy",2002],
+    ["20:57","Brother Jack McDuff","Tough 'Duff","Tough 'Duff",1960]
+  ]
+}

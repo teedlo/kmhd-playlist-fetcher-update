@@ -1,0 +1,28 @@
+{
+  "note": "Built by scripts/build-show-stats.js: one day of KMHD's playlist, compact. Each play is [HH:MM Pacific, artist, title, album, KMHD release year or null]. Build cache for show-stats/, not deployed. Do not edit by hand.",
+  "date": "2022-01-02",
+  "plays": [
+    ["07:00","Barry Harris","It's The Talk of The Town","Preminado",null],
+    ["07:05","Clifford Brown","Falling In Love With Love","Memorial (Prestige)",null],
+    ["07:11","Lester Young","These Foolish Things","The Complete Aladdin Recordings of Lester Young",null],
+    ["07:14","Tony Bennett","Fly Me To The Moon (In Other Words)","If I Ruled the World: Songs for the Jet Set",1965],
+    ["07:19","Ben Webster","Danny Boy","Valentines Day 1964 Live!",2018],
+    ["07:24","Charlie Parker","Old Folks","The Complete Verve Master Takes",2003],
+    ["07:28","Zoot Sims","Ill Wind","Zoot Sims Goes To Jazzville",null],
+    ["07:33","Benny Golson","I Fall In Love Too Easily","Take a Number from 1 to 10",1958],
+    ["07:39","Milt Jackson & The Monty Alexander Trio","3000 Miles Ago","Soul Fusion",1977],
+    ["07:47","Mike Nock Quartet","The Gift","In Out and Around (feat. Michael Brecker, George Mraz & Al Foster)",1978],
+    ["07:55","Avishai Cohen","Ani Maamin","Continuo",2006],
+    ["08:00","John Abercrombie, Mark Feldman, Joey Baron & Marc Johnson","Soundtrack","Cat 'n' Mouse",2002],
+    ["08:09","Joe LoCascio","Old and Lost Rivers","Sleepless (feat. Chet Baker)",null],
+    ["08:13","Art Farmer","The Summary","Ph. D",1989],
+    ["08:20","Clare Fischer","Strayhorn","Surging Ahead",1962],
+    ["08:25","Bill Evans Trio","My Foolish Heart","Consecration",2002],
+    ["08:31","Shelly Manne","Slowly","2-3-4",1954],
+    ["08:36","Horace Silver","Peace","Blowin' The Blues Away",1959],
+    ["08:43","Benny Carter Quartet","Summer Serenade","Summer Serenade",1980],
+    ["08:47","Russ Freeman","Steeplechase","Mosaic Select 19: The Pacific Jazz Piano Trios",null],
+    ["08:51","Sarah Vaughan","Time After Time","Tenderly",null],
+    ["08:54","Janice Scroggins","The Easy Winners (A Ragtime Two Step)","Janice Scroggins Plays Scott Joplin",1987]
+  ]
+}
