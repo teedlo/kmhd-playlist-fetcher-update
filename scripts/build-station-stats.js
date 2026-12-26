@@ -26,8 +26,8 @@ const buildEnrich = require('./build-enrich.js');
 const { vote, withId, addDecadeTrack, decadeFile } = require('./build-show-stats.js');
 
 const ROOT = path.resolve(__dirname, '..');
-// Station-wide stats use every day in plays/ from here (2015 is the first backfilled year).
-const STATS_START = '2015-01-01';
+// Station-wide stats use every day in plays/ from here (KMHD's archive begins in December 2013).
+const STATS_START = '2013-01-01';
 const PLAYS_DIR = path.join(ROOT, 'plays');
 const OUT_DIR = path.join(ROOT, 'station-stats');
 const TOP_ARTISTS = 100, TOP_TRACKS = 200, TOP_ALBUMS = 100;
