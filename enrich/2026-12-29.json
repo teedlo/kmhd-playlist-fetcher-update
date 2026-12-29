@@ -1,0 +1,9 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-29",
+  "complete": true,
+  "tracks": {
+    "harold johnson sextet|moses": null,
+    "joão gilberto|pra que discutir com madame? (live 9/12/03)": {"t":1443348753,"c":1443348735,"r":43976,"a":"Music118/v4/b9/49/7a/b9497aaf-6818-17a1-27d1-73f891dc9548/00602498168479.rgb.jpg","h":1,"g":"MPB","y":2004}
+  }
+}
