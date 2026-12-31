@@ -1,0 +1,21 @@
+{
+  "note": "Built by scripts/build-enrich.js: iTunes Search results for every track KMHD played this day, keyed \"artist|title\" (lowercased). null means iTunes found no Apple Music match. Entries are compact (t: track id, c: album id, r: artist id, a/h: artwork path and host, g: genre, y: year; see PlaylistUtils.expandEntry). Do not edit by hand; rerun the script instead.",
+  "date": "2026-12-31",
+  "complete": true,
+  "tracks": {
+    "bill evans trio|sweet & lovely": {"t":1443218452,"c":1443217826,"r":151188147,"a":"Music124/v4/1b/ab/89/1bab89a5-ebad-9534-55e3-a5699daeb173/00888072330443.rgb.jpg","h":1,"g":"Jazz","y":1961},
+    "coleman hawkins & oscar peterson|the world is waiting for the sunrise": {"t":1444379175,"c":1444378965,"r":52475,"a":"Music128/v4/a5/b6/af/a5b6afac-fc85-9acd-3035-2ac3bc2d08e5/00602577307225.rgb.jpg","h":1,"g":"Jazz","y":1957},
+    "freddie hubbard|up jumped spring": {"t":76147185,"c":76147210,"r":30703,"a":"Music125/v4/dd/a2/38/dda2381d-c3c1-ffee-0db9-462e1639dd3e/mzi.ryqcfkpj.jpg","h":1,"g":"Jazz","y":1967},
+    "grover washington jr|open up your mind (wide)": {"t":310527535,"c":310527525,"r":485819,"a":"Music114/v4/74/bc/84/74bc8404-2438-8dea-8e55-1be0d7d68149/mzi.slifsmno.jpg","h":1,"g":"Jazz","y":1980},
+    "jackie mclean|hipnosis": null,
+    "john coltrane|after the rain": {"t":1445098833,"c":1445098823,"r":120199,"a":"Music112/v4/32/9a/35/329a3550-a24b-16e7-2520-b0199f0d8675/06UMGIM15023.rgb.jpg","h":1,"g":"Jazz","y":1963},
+    "mario castro neves & samba sa|vem balançar": {"t":401861158,"c":401860468,"r":129672154,"a":"Music/be/d0/03/mzi.rjyxbjjr.jpg","h":1,"g":"Brazilian","y":1967},
+    "mongo santamaria|now is forever": {"t":1550203099,"c":1550203094,"r":1474096163,"a":"Music124/v4/37/63/e3/3763e3d2-50dd-4831-42da-d95a579cfbd8/20CRGIM25048.rgb.jpg","h":1,"g":"Jazz","y":1989},
+    "quincy jones|a sleepin' bee": {"t":1443161488,"c":1443161480,"r":49436,"a":"Music128/v4/4c/1c/12/4c1c123d-311a-4f50-4592-d9864ec5a3bd/00602547785190.rgb.jpg","h":1,"g":"Jazz","y":1957},
+    "roy ayers|green and gold": {"t":1444447711,"c":1444447477,"r":1373769335,"a":"Music118/v4/4d/84/02/4d8402e8-f424-c66f-c928-e1d2d5bdabbf/193483215099.jpg","h":1,"g":"Jazz","y":2004},
+    "sonny stitt|calling card": {"t":1443142227,"c":1443141559,"r":3379243,"a":"Music118/v4/67/f0/69/67f06953-c201-ff64-f618-070f041a1bf4/00025218516921.rgb.jpg","h":1,"g":"Jazz","y":1996},
+    "stanton moore (ft. charlie hunter & skerik)|blues for ben": {"t":49566248,"c":49566620,"r":1017692,"a":"Music114/v4/80/c4/36/80c4364a-6d43-2ece-224e-79f0f3b57b7a/s05.eoetemyw.tif","h":1,"g":"Jazz","y":1998},
+    "the deidre wilson tabac|i can't keep from cryin' sometimes": {"t":1544386391,"c":1544386252,"r":1544386254,"a":"Music124/v4/b2/c0/a0/b2c0a0ae-5aee-dbde-ae11-2d4c749f1571/886448861324.jpg","h":1,"g":"Rock","y":1969},
+    "the three sounds|book of slim": {"t":716251850,"c":716251274,"r":1098644,"a":"Music125/v4/6b/ef/0a/6bef0a11-8eaa-95a3-8bc0-2aa084abed86/05099952238550.jpg","h":1,"g":"Jazz","y":1968}
+  }
+}
